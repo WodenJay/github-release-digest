@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GitHub Release Digest — 2026-12-06</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <a class="site-title" href="../index.html">GitHub Release Digest</a>
+      <h1>2026-12-06</h1>
+      <p class="totals">14 repositories · 19 releases</p>
+    </header>
+
+    <nav class="date-nav" aria-label="Daily reports">
+      <a class="nav-link" href="2026-12-05.html">← 2026-12-05</a>
+      <span class="nav-placeholder"></span>
+    </nav>
+
+    <div class="filters" role="group" aria-label="Release type filter">
+      <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-button" data-filter="stable" aria-pressed="false">Stable</button>
+      <button type="button" class="filter-button" data-filter="prerelease" aria-pressed="false">Prerelease</button>
+    </div>
+
+    <div id="repositories">
+<details class="repo-block" data-repo="can1357/oh-my-pi">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/can1357/oh-my-pi" rel="noopener noreferrer">can1357/oh-my-pi <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">2 releases · 2 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v19.4.6</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T13:07:33Z">2026-12-06T13:07:33Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>@oh-my-pi/pi-ai</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed <code>SqliteAuthCredentialStore.unlock()</code> and <code>rekey()</code> holding the database write lock while waiting on the OS credential vault, which a pending keyring prompt could stretch indefinitely (<a href="https://github.com/can1357/oh-my-pi/issues/21953">#21953</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>Fixed</h3>
+<ul>
+<li>QwenCloud Token Plan's <code>qwen4-max</code> now shows its context window, max output, image input and thinking levels, and <code>glm-5.3</code>, <code>glm-5.4</code> and <code>deepseek-v4.1-flash</code> show their limits (<a href="https://github.com/can1357/oh-my-pi/pull/21899">#21899</a> by <a href="https://github.com/qazz92">@qazz92</a>)</li>
+<li>Fixed <code>compat.signingEndpoint: true</code> in <code>models.yml</code> still sending another model's thinking to the endpoint as unsigned <code>thinking</code> blocks (<a href="https://github.com/can1357/oh-my-pi/issues/21933">#21933</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed <code>/tree</code>'s Branches graph and the rewind page's branch map counting usage records, sampling changes and extension state (subagent spend, session exits) as branches, which buried a session's real branches under dozens of empty &quot;nothing new yet&quot; lanes</li>
+<li>Fixed the eval <code>commit</code> docs describing <code>commit()</code>'s result as <code>{ id, head, scope }</code>; it returns <code>sha</code>, <code>parent</code>, <code>subject</code>, <code>paths</code>, <code>indexNotes</code> and <code>remaining</code> (<a href="https://github.com/can1357/oh-my-pi/pull/21979">#21979</a> by <a href="https://github.com/alphastorm">@alphastorm</a>)</li>
+<li>Fixed the rewind page's sibling column stopping at a prompt when a usage record was journaled under it after the reply</li>
+<li>Fixed a session waiting on a keyring prompt (e.g. an unanswered Secret Service unlock dialog) holding <code>agent.db</code>'s write lock for as long as the prompt stayed open, so every other omp start failed with <code>database is locked</code>; that failure now also says to close older omp sessions (<a href="https://github.com/can1357/oh-my-pi/issues/21953">#21953</a>)</li>
+<li>Fixed auto-compaction replaying a failed Anthropic server-side (<code>remote</code>) compaction several times, each after the provider's own retries, before trying the next method in <code>compaction.methodOrder</code>; it now moves to the next method after the first failure, instead of blocking the session for minutes (<a href="https://github.com/can1357/oh-my-pi/issues/21885">#21885</a>)</li>
+<li>Fixed pasting a Windows path (Explorer's quoted &quot;Copy as path&quot;, <code>~\…</code>, <code>notes\mem\…</code>) or an <code>@</code> file mention of one opening the &quot;Secret detected&quot; dialog (<a href="https://github.com/can1357/oh-my-pi/issues/21949">#21949</a>, <a href="https://github.com/can1357/oh-my-pi/issues/21965">#21965</a>)</li>
+<li>Reading a bare <code>mcp://</code> now lists every connected MCP server's resources and URI templates instead of failing with <code>mcp:// URL requires a resource URI</code> (<a href="https://github.com/can1357/oh-my-pi/issues/21957">#21957</a>)</li>
+<li>Fixed a <code>find.enabled: auto</code> judge rejection that lands while the first request is in flight rewriting the system prompt on prefix-bound thinking models, which failed the next request with <code>Invalid signature in thinking block</code> (<a href="https://github.com/can1357/oh-my-pi/issues/21918">#21918</a>)</li>
+<li>Fixed Ghidra analysis on Windows opening a console window for each database when it uses the managed PyGhidra environment (<a href="https://github.com/can1357/oh-my-pi/issues/21895">#21895</a>)</li>
+<li>Fixed <code>agent://</code> saying &quot;No final output yet&quot; for a main agent, which never publishes one (<a href="https://github.com/can1357/oh-my-pi/pull/21947">#21947</a> by <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>Fixed <code>agent://</code> for a finished <code>/tan</code> showing its progress and &quot;No final output yet&quot; instead of its report (<a href="https://github.com/can1357/oh-my-pi/pull/21946">#21946</a> by <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>Fixed an agent's report being replaced by its closing &quot;marked the todo done&quot; line when a todo reminder arrived after it reported (<a href="https://github.com/can1357/oh-my-pi/pull/21945">#21945</a> by <a href="https://github.com/JustasMasiulis">@JustasMasiulis</a>)</li>
+<li>Fixed the macOS <code>computer</code> tool's <code>apps.open</code> returning no sign that the app it opened without <code>activate</code> came in front of yours anyway: the result now holds your app in <code>inFrontOf</code> and the run output names both apps, so a script opening several items can stop at the first that does (<a href="https://github.com/can1357/oh-my-pi/pull/21929">#21929</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed resuming large sessions being slow on Windows (<a href="https://github.com/can1357/oh-my-pi/pull/21922">#21922</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed &quot;Background job limit reached&quot; not saying which agents hold the running jobs: it now lists them with a count each (<a href="https://github.com/can1357/oh-my-pi/pull/21834">#21834</a> by <a href="https://github.com/itskaism">@itskaism</a>)</li>
+<li>Fixed the shared browser's start error showing Chrome's &quot;Failed to create a ProcessSingleton&quot; output when another browser, such as an older omp version's shared browser, still holds the project's browser profile; the error now names that browser and its pid (not on Windows) (<a href="https://github.com/can1357/oh-my-pi/pull/21847">#21847</a> by <a href="https://github.com/tuschla">@tuschla</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Added</h3>
+<ul>
+<li>Added <code>startConsoleInputReader</code>: reads the Windows stdin console's input in batches on a native thread, with its resizes</li>
+<li>Added <code>OpenedApplication.inFrontOf</code> on macOS: the application that was in front when an open without <code>activate</code> or <code>reveal</code> started, when the opened application is in front instead once the open returns (<a href="https://github.com/can1357/oh-my-pi/pull/21929">#21929</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed macOS <code>computer.focusedWindow()</code> and the <code>focused</code> flag of <code>windows()</code> following the app that was in front earlier in the omp session instead of the one in front now: after you switched apps they returned that app's window, or <code>null</code> when it had no listed window. They now follow the app in front, as do <code>display(&quot;active&quot;)</code> and the <code>foreground</code> takeover mode (<a href="https://github.com/can1357/oh-my-pi/pull/21919">#21919</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Windows takeover refusals reporting <code>Timeout</code> when you released a held mouse button or modifier just after the admission deadline; they now report <code>UserIntervened</code>, with nothing sent, even if the final poll sees it released (<a href="https://github.com/can1357/oh-my-pi/pull/21896">#21896</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Windows WPF background scrolls partially applying oversized requests: either axis exceeding 273 steps after applying wheel settings now refuses before sending input, leaving the whole request to the real-wheel fallback (<a href="https://github.com/can1357/oh-my-pi/pull/21893">#21893</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed shell <code>read -t</code> timing out partway through a regular file, where bash ignores the timeout and reads the whole line (<a href="https://github.com/can1357/oh-my-pi/pull/21864">#21864</a> by <a href="https://github.com/itskaism">@itskaism</a>)</li>
+<li>Fixed the macOS shell <code>open -R</code> exiting 0 without revealing the file in Finder (<a href="https://github.com/can1357/oh-my-pi/issues/21871">#21871</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed terminal input on Windows arriving at about 100 KB/s, which made an image pasted through the terminal (OSC 5522, e.g. Tern's Paste) take seconds; the console is now read in batches</li>
+<li>Fixed the mouse wheel recalling composer history instead of scrolling the terminal in inline sessions on terminals that honor alternate scroll (DEC 1007) on the normal screen, such as Kaku: it is now set only while the alternate screen is up (<a href="https://github.com/can1357/oh-my-pi/issues/21897">#21897</a>)</li>
+</ul>
+<h2>What's Changed</h2>
+<ul>
+<li>fix(coding-agent): kept an agent's report when a todo reminder only gets its todos marked done by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/21945</li>
+<li>fix(coding-agent): published a finished /tan's report to agent:// by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/21946</li>
+<li>fix(coding-agent): stopped agent:// promising output from main agents by @JustasMasiulis in https://github.com/can1357/oh-my-pi/pull/21947</li>
+<li>fix(coding-agent): added every missing frecency column to v7 usage tables by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/21948</li>
+<li>fix(browser): named the process holding the shared browser profile by @tuschla in https://github.com/can1357/oh-my-pi/pull/21847</li>
+<li>fix(natives): refuse oversized WPF scrolls before sending input by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21893</li>
+<li>fix(catalog): cover qwen4-max and newer models on alibaba-token-plan by @qazz92 in https://github.com/can1357/oh-my-pi/pull/21899</li>
+<li>perf(coding-agent): load large sessions faster on Windows by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21922</li>
+<li>fix(coding-agent): named the agents holding the running jobs when the background job limit refuses one by @itskaism in https://github.com/can1357/oh-my-pi/pull/21834</li>
+<li>fix(shell): ignored read -t on regular files, as bash does by @itskaism in https://github.com/can1357/oh-my-pi/pull/21864</li>
+<li>docs: sync zh-CN README with English README by @bigHippoZz in https://github.com/can1357/oh-my-pi/pull/21879</li>
+<li>test(coding-agent): pin DeepSeek's text view over a re-render after a model switch by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21882</li>
+<li>fix(natives): remember held input at the Windows takeover deadline by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21896</li>
+<li>fix(natives): follow the app in front in macOS computer.focusedWindow() and windows() by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21919</li>
+<li>fix(natives,coding-agent): report when an app opened in the background came in front of the user's by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21929</li>
+<li>fix(commit): document the fields commit() returns by @alphastorm in https://github.com/can1357/oh-my-pi/pull/21979</li>
+<li>ci(ci): triggered CI when only the shared TypeScript config changes by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/21981</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li>@qazz92 made their first contribution in https://github.com/can1357/oh-my-pi/pull/21899</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/can1357/oh-my-pi/compare/v19.4.5...v19.4.6</p>
+
+    <p class="release-link"><a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.6" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v19.4.5</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T20:09:08Z">2026-12-05T20:09:08Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>@oh-my-pi/pi-ai</h2>
+<h3>Added</h3>
+<ul>
+<li>Added <code>AuthStorage.usage.setRefreshInterval()</code>: sets how long fetched usage reports stay fresh, or turns background usage polling off with <code>null</code> (<a href="https://github.com/can1357/oh-my-pi/issues/21208">#21208</a>, <a href="https://github.com/can1357/oh-my-pi/issues/20812">#20812</a>)</li>
+<li>Added version exchange between auth-broker clients and the broker: clients log a warning when the broker runs a different omp version, and the broker logs each client's version and records it per client (<a href="https://github.com/can1357/oh-my-pi/pull/19592">#19592</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed account selection skipping a Claude or Codex account after a saved reset was spent on it when the follow-up usage refresh failed: the pre-reset quota no longer gates the recovered account (<a href="https://github.com/can1357/oh-my-pi/issues/21839">#21839</a>)</li>
+</ul>
+<h2>@oh-my-pi/browser-relay</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed a relay tab keeping a password manager's frame visible when its page finished loading after omp emptied it</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>Added</h3>
+<ul>
+<li>Added the <code>snapcompact-frame-size</code> catalog rule and moved snapcompact's remaining per-model frame shapes into <code>snapcompact-variant</code> and <code>snapcompact-frame-size</code> rules, so a model line or host sets its frames in KDL (<a href="https://github.com/can1357/oh-my-pi/pull/19880">#19880</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Added the opt-in <code>snapcompact-text-archive</code> rule, set for DeepSeek V4.1 Flash on every host: it reads its snapcompact archive as text instead of image frames whose 8px glyphs it can barely read (<a href="https://github.com/can1357/oh-my-pi/pull/21647">#21647</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Devin's Gemini 4 Carbon and Hydrogen now get 1568px snapcompact frames instead of Gemini's 2048px, which they read back more exactly (<a href="https://github.com/can1357/oh-my-pi/pull/21623">#21623</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Explicitly dated model IDs no longer inherit intelligence or speed scores from a different dated snapshot (<a href="https://github.com/can1357/oh-my-pi/pull/21816">#21816</a> by <a href="https://github.com/yyydddkkk">@yyydddkkk</a>)</li>
+<li>Grok and Xiaomi MiMo get their reasoning-effort handling on every host, custom gateways included: Grok models without an effort dial (grok-4, grok-4-fast, grok-4.1-fast, grok-4.20, grok-code-fast, grok-build) no longer send <code>reasoning_effort</code>, and <code>minimal</code>/<code>xhigh</code> map to the levels each model serves</li>
+<li>Venice's <code>xiaomi-mimo-*</code> models are recognized as MiMo</li>
+<li>Models listed under a bare id (e.g. OpenCode Go's <code>deepseek-v4.1-flash</code>) show the intelligence score of their dated snapshot (<code>deepseek-v4.1-flash-1017</code>) when it is the only snapshot of that model</li>
+<li>Fixed LiteLLM models whose metadata does not list <code>supported_openai_params</code> sending no <code>reasoning_effort</code> when another provider's bundled row for the same model does not take it (<a href="https://github.com/can1357/oh-my-pi/pull/21664">#21664</a> by <a href="https://github.com/byhow">@byhow</a>)</li>
+<li>Added <code>from=&quot;&lt;instant&gt;&quot;</code> to the auth <code>disabled &quot;&lt;reason&gt;&quot;</code> rule: a provider can be scheduled to turn off at a set time (for announced shutdowns), including in sessions already running</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Added</h3>
+<ul>
+<li>Every saved-reset spend attempt, automatic or from <code>/usage reset</code> and <code>omp usage reset</code>, is now recorded in the omp log, so it shows which process spent an account's reset and why (<a href="https://github.com/can1357/oh-my-pi/pull/19626">#19626</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Added the local omp version to <code>omp auth-broker status</code>, flagging a broker that runs a different version (<a href="https://github.com/can1357/oh-my-pi/pull/19592">#19592</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Added <code>usage.refreshInterval</code> (<code>30s</code>, <code>1m</code>, <code>5m</code>, <code>off</code>): how often omp polls provider usage endpoints for the status-line quota and account ranking; <code>off</code> stops background polls (<a href="https://github.com/can1357/oh-my-pi/issues/21208">#21208</a>, <a href="https://github.com/can1357/oh-my-pi/issues/20812">#20812</a>)</li>
+<li>Added <code>fallbackImageCountBudget</code> to <code>models.yml</code>: the per-request image limit for models no catalog rule or <code>imageCountBudget</code> covers (default 5), or <code>off</code> to send every image (<a href="https://github.com/can1357/oh-my-pi/issues/20477">#20477</a>)</li>
+<li><code>/resume</code> folds a conversation's rewinds, edits and retries into one row that resumes its newest branch (<a href="https://github.com/can1357/oh-my-pi/issues/21826">#21826</a>)</li>
+<li><code>/tree</code> has a Branches graph of where the session's branches part and end, and opens on it once a session has branched; Alt+B (<code>app.tree.graph</code>) swaps between it and the entry list, keeping the selection, and Tern shows the graph beside every tab (<a href="https://github.com/can1357/oh-my-pi/issues/21826">#21826</a>)</li>
+<li>In Tern, <code>/rewind</code> docks a clickable map of the current branch's split points, each counting the branches (and forked sessions) that leave it; fork columns count the branches under them (<a href="https://github.com/can1357/oh-my-pi/issues/21826">#21826</a>)</li>
+<li>Alt+E in <code>/resume</code> unfolds a conversation into its tree: the prompt each branch split after, and each resumable branch named by what it asked next (<a href="https://github.com/can1357/oh-my-pi/issues/21826">#21826</a>)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><code>/</code> command autocomplete ranks commands by frecency: recent uses count more than old ones, so commands you have stopped using drift down</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed the browser's in-page dialog watcher renewing the page's user activation twice a second during runs, which let pages open popups and pass other activation checks no one made</li>
+<li>Fixed a PDF a link opened in a relay tab not being saved as the tab's download when Chrome's viewer took longer than 1.5s to show it</li>
+<li>Fixed <code>pty</code> commands and services ended by a signal exiting before the programs they ended were gone</li>
+<li>Fixed eval cells on a slow machine dropping file changes from their result while the change tracker was still starting</li>
+<li>Fixed pasting a Chinese or other non-Latin sentence with an English word in it (<code>为什么我的Docker容器启动之后马上就退出了</code>) opening the &quot;Secret detected&quot; dialog as a high-entropy token (<a href="https://github.com/can1357/oh-my-pi/issues/21845">#21845</a>)</li>
+<li>Fixed folded <code>ask</code> questions highlighting the options you did not pick; the picked option now carries the highlight (<a href="https://github.com/can1357/oh-my-pi/issues/21602">#21602</a>)</li>
+<li>Fixed the browser <code>tab.frame()</code> miss listing a malformed iframe URL with its raw control characters, and log redaction keeping credentials in an unparseable URL whose password holds <code>/</code> or <code>@</code></li>
+<li>Fixed a saved reset the provider applied being recorded and reported as an error when omp then failed to write its reset marker</li>
+<li>Fixed isolated runs outside Git rejecting their own patch when a file's timestamp changed but its contents did not (<a href="https://github.com/can1357/oh-my-pi/pull/21818">#21818</a> by <a href="https://github.com/jchanghong023">@jchanghong023</a>)</li>
+<li>Fixed two Evals starting together on Windows failing or hanging while both set up the touch hook (<a href="https://github.com/can1357/oh-my-pi/pull/21819">#21819</a> by <a href="https://github.com/jchanghong023">@jchanghong023</a>)</li>
+<li>Fixed ACP <code>session/new</code>, <code>session/load</code> and <code>session/resume</code> failing on Windows when the client passes a <code>\\?\</code>-prefixed cwd (<a href="https://github.com/can1357/oh-my-pi/issues/21783">#21783</a>, <a href="https://github.com/can1357/oh-my-pi/pull/21788">#21788</a> by <a href="https://github.com/koeria">@koeria</a>)</li>
+<li>Bash utility builtins (<code>touch</code>, <code>cp</code>, <code>mkdir</code>, …) keep non-UTF-8 file name operands as the bytes the shell expanded instead of replacing them with U+FFFD (<a href="https://github.com/can1357/oh-my-pi/issues/21785">#21785</a>, <a href="https://github.com/can1357/oh-my-pi/pull/21786">#21786</a> by <a href="https://github.com/zhaob1n">@zhaob1n</a>)</li>
+<li>Sessions launched with flags are resumed again after a Rex restart: the OSC 7577 resume report puts <code>--restore</code> right after the command (<a href="https://github.com/can1357/oh-my-pi/issues/21769">#21769</a>, <a href="https://github.com/can1357/oh-my-pi/pull/21787">#21787</a> by <a href="https://github.com/koeria">@koeria</a>)</li>
+<li>A kept-alive subagent restarted by an advisor now delivers its revised result to the parent when it consumed a parent steer (<a href="https://github.com/can1357/oh-my-pi/issues/21768">#21768</a>, <a href="https://github.com/can1357/oh-my-pi/pull/21806">#21806</a> by <a href="https://github.com/koeria">@koeria</a>)</li>
+<li>A new session whose memory context reset fails (Mnemopi, Hindsight) keeps answering prompts instead of going silent (<a href="https://github.com/can1357/oh-my-pi/pull/21762">#21762</a> by <a href="https://github.com/sjawhar">@sjawhar</a>)</li>
+<li>Fixed a background job or subagent's status chip appearing inside longer words in replies (a job named <code>run</code> chipped &quot;running&quot;), and inside code, paths and links</li>
+<li>Fixed macOS background drags reporting success when their slider or scroll bar did not move; a web slider finished by a press at the release has its value named in the drag's output (<a href="https://github.com/can1357/oh-my-pi/pull/19195">#19195</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed <code>computer</code> results repeating the macOS secure-input note on every run while a password field kept focus; it now comes in full with the first run after secure input turns on or its holder changes, and later runs while it holds carry a one-line reminder (<a href="https://github.com/can1357/oh-my-pi/pull/21667">#21667</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed <code>eval</code> results leaving out the cell's <code>log()</code> lines, which reached only the user's status display, so a cell that only logged read as <code>(no output)</code> to the model; the result now carries them after the printed text, in Python and JavaScript (<a href="https://github.com/can1357/oh-my-pi/pull/21678">#21678</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed browser <code>tab.waitFor</code> and <code>tab.waitForSelector</code> (and their frame versions) given a <code>timeout</code> waiting it out on a selector Chromium cannot parse; they fail at once, as without one (<a href="https://github.com/can1357/oh-my-pi/pull/21662">#21662</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed the browser tool's <code>tab.frame()</code> refusing a miss without saying which frames exist on Chromium, WebKit and Tern tabs: the refusal lists the page's child frames by name and URL, without each URL's query or fragment, and names the <code>iframe[src*=&quot;…&quot;]</code> selector that picks a frame by part of its <code>src</code> (<a href="https://github.com/can1357/oh-my-pi/pull/21795">#21795</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed DeepSeek V4.1 Flash getting its snapcompact archive as image frames whose 8px glyphs it can barely read: it now reads the archive's text, as a model without image input does, and its own snapcompact compaction sizes the archive by that text. Screenshots and other images it is sent still go as images (<a href="https://github.com/can1357/oh-my-pi/pull/21647">#21647</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed the compaction check before a resumed session's first request, and the fit check for a retry or switch onto a model on another compaction boundary, counting a snapcompact archive's frames for a model that reads its text instead (a model without image input, or DeepSeek V4.1 Flash) (<a href="https://github.com/can1357/oh-my-pi/pull/21647">#21647</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>A snapcompact archive is now re-rendered in the frame shape of the model reading it after a model switch, from its kept text, instead of sending the frames drawn for the model that compacted: a Gemini model after GPT gets Gemini's 2048 px frames, and a model given its own <code>snapcompactShape</code> gets that shape. Switching back sends the original frames. When no installed font can draw that model's frames, it reads the archive as text within its share of the window, as compaction falls back to text (<a href="https://github.com/can1357/oh-my-pi/pull/19620">#19620</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed a subagent's <code>browser.open</code> taking over a tab another agent opened under the same name: it drove the other agent's page, or, on another browser, was told to close it. The open is now refused and names the agent that holds the tab; a subagent can still reuse a tab its parent opened, as it is (<a href="https://github.com/can1357/oh-my-pi/pull/21676">#21676</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>The <code>computer</code> tool's guidance now says <code>UserIntervened</code> also comes from Windows takeovers, which wait for you to pause before they start (<a href="https://github.com/can1357/oh-my-pi/pull/20019">#20019</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed quitting printing the &quot;Resume this session with&quot; hint before omp finished handing the terminal back, so the last screen update and terminal resets landed after the hint; <code>/restart</code> likewise waits for the hand-back before starting the new process (<a href="https://github.com/can1357/oh-my-pi/pull/21829">#21829</a> by <a href="https://github.com/oshinop">@oshinop</a>)</li>
+<li>Fixed Auto-Learn capture running indefinitely in the background: each capture stops after <code>autolearn.maxTurns</code> model requests (default 10), or earlier when it keeps repeating a tool call, and shows a notice saying why (<a href="https://github.com/can1357/oh-my-pi/issues/21828">#21828</a>)</li>
+<li>Fixed Node and Bun programs run from the bash tool in an interactive Windows session reporting <code>process.connected</code> as <code>true</code>, because they inherited omp's restart-supervisor IPC channel (<a href="https://github.com/can1357/oh-my-pi/issues/21748">#21748</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Breaking Changes</h3>
+<ul>
+<li><code>DesktopCapabilities.displayCount</code> is now <code>displayCount?: number</code>, absent while the backend cannot tell how many displays it can use; it was always a number (<a href="https://github.com/can1357/oh-my-pi/pull/19618">#19618</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed macOS background drags reporting success when their slider or scroll bar did not move; a Chrome or Electron slider the drag left short is finished with a press at the release, and one that still cannot be confirmed throws <code>InputFailed</code> (<a href="https://github.com/can1357/oh-my-pi/pull/19195">#19195</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed stale native addon caches never being reclaimed on Linux hosts running a systemd user session, such as most desktops and WSL</li>
+<li>Fixed Wayland <code>capabilities()</code> reporting zero displays before the first capture; the count is now absent until known (<a href="https://github.com/can1357/oh-my-pi/pull/19618">#19618</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Windows <code>computer</code> takeovers starting while you type, so your keys went into the target: a takeover now waits until the session has had no input for 5 s (pointer moves included) and you hold no mouse button or modifier, and returns <code>UserIntervened</code> with nothing sent if that does not come before the call's deadline; once started, a takeover still runs to the end if you type (<a href="https://github.com/can1357/oh-my-pi/pull/20019">#20019</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Wayland window screenshots on Hyprland and wlroots cropping the wrong pixels after a monitor was moved or rescaled while the screen share stayed open, and a coordinate check there swapping in a new share that could time out the next still-screen screenshot</li>
+<li>Fixed Wayland screenshots of a still screen failing after 5 s with <code>PipeWire frame timed out</code> on Hyprland and the wlroots compositors sway, river, labwc and wayfire: on those compositors the screen share now stays open between screenshots and closes after 120 s without a screenshot or coordinate input. Other compositors, GNOME and KDE included, still open and close a share for each screenshot (<a href="https://github.com/can1357/oh-my-pi/pull/19615">#19615</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Windows <code>setValue</code> to set a WPF slider to a number in its range (at most 15 significant digits) or a combo box/list to the exact name of an exposed item, then read it back. The app must already be in front; these writes are refused behind other windows (<a href="https://github.com/can1357/oh-my-pi/pull/20178">#20178</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Windows WPF <code>scroll</code> silently dropping posted wheel input: a WPF window in front with no Chromium/WebView2 child window scrolls the UI Automation scroll container under the point; other WPF scrolls throw <code>BackgroundUnavailable</code> with nothing sent, which the default background fallback reruns in takeover; a sent step whose movement cannot be read back throws <code>AxUnconfirmed</code>, and one that left the content in place throws <code>InputFailed</code> (<a href="https://github.com/can1357/oh-my-pi/pull/19870">#19870</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed non-finite desktop scroll deltas reaching platform input; WPF UI Automation scrolls now refuse requests outside the posted wheel's signed 16-bit range before sending any input (<a href="https://github.com/can1357/oh-my-pi/pull/19870">#19870</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Fixed Windows <code>computer</code> <code>press()</code> on a WPF button or check box behind other windows being refused: it now requests the control's default action without bringing the window forward; a check box changes state without running its <code>Click</code> handler (<a href="https://github.com/can1357/oh-my-pi/pull/20179">#20179</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h2>@oh-my-pi/snapcompact</h2>
+<h3>Added</h3>
+<ul>
+<li>Added <code>setFallbackProviderImageBudget()</code>: overrides the 5-image budget for deployments no catalog rule names, or lifts it with <code>&quot;off&quot;</code> (<a href="https://github.com/can1357/oh-my-pi/issues/20477">#20477</a>)</li>
+<li>Added <code>readerTakesArchiveText()</code>: whether a model reads an archive's kept text in place of its frames (catalog <code>snapcompact-text-archive</code>) (<a href="https://github.com/can1357/oh-my-pi/pull/21647">#21647</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+<li>Added <code>archiveInShape()</code>, which tells whether an archive's frames are drawn in a given shape (<a href="https://github.com/can1357/oh-my-pi/pull/19620">#19620</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Snapcompact frame shapes now follow the catalog's classification of the reading model instead of matching its id: a custom model gets its lineage's (one classified as Gemini gets Gemini's 2048px frames), and OpenAI o-series models on Anthropic and Bedrock wires and Abliteration's GLM models now get their lineage's grid instead of their wire's (<a href="https://github.com/can1357/oh-my-pi/pull/19880">#19880</a> by <a href="https://github.com/will-bogusz">@will-bogusz</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Added</h3>
+<ul>
+<li>Native surfaces send program stylesheets registered with <code>installNativeStylesheet</code> to terminals with the <code>styles</code> feature, for the <code>el</code> nodes components describe; <code>nativeFeature(name)</code> reports a native terminal's features</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed closing the terminal producing a spurious &quot;Cleanup callback failed: setRawMode failed&quot; error on exit (<a href="https://github.com/can1357/oh-my-pi/issues/21755">#21755</a>, <a href="https://github.com/can1357/oh-my-pi/pull/21774">#21774</a> by <a href="https://github.com/koeria">@koeria</a>)</li>
+</ul>
+<h2>@oh-my-pi/pi-wire</h2>
+<h3>Added</h3>
+<ul>
+<li><code>el</code> node kind (<code>TspElProps</code>: plain HTML elements styled by program stylesheets) and the <code>s</code> stylesheet verb (<code>TspStylesheet</code>)</li>
+</ul>
+<h2>What's Changed</h2>
+<ul>
+<li>fix(natives): stop macOS background drags reporting moves that did not happen by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19195</li>
+<li>fix(cli): kept the restart supervisor's ipc env out of child processes by @roboomp in https://github.com/can1357/oh-my-pi/pull/21750</li>
+<li>feat(ai,coding-agent): exchanged omp versions between auth-broker clients and the broker by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19592</li>
+<li>fix(natives): keep the Wayland ScreenCast stream open between screenshots on Hyprland and wlroots by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19615</li>
+<li>fix(natives): report the Wayland display count as unknown before the first capture by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19618</li>
+<li>fix(snapcompact,coding-agent): re-render a snapcompact archive in the frame shape of the model reading it by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19620</li>
+<li>feat(coding-agent): log every saved-reset spend attempt at info by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19626</li>
+<li>fix(natives): scroll WPF windows through UI Automation and report a scroll that moved nothing by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/19870</li>
+<li>fix(natives): wait for the user to pause before a Windows takeover by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/20019</li>
+<li>fix(natives): set WPF sliders and combo boxes through RangeValue and SelectionItem by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/20178</li>
+<li>fix(natives): press WPF controls behind other windows through their default action by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/20179</li>
+<li>fix(browser): refuse an unparseable selector at once when a wait is given a timeout by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21662</li>
+<li>fix(coding-agent): send the macOS secure-input note in full once per holder, then one line per computer run by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21667</li>
+<li>fix(browser): refuse opening a tab name another agent holds by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21676</li>
+<li>fix(coding-agent): show a cell's log() lines in eval results by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21678</li>
+<li>fix(coding-agent): list the page's frames when tab.frame() finds none by @will-bogusz in https://github.com/can1357/oh-my-pi/pull/21795</li>
+<li>fix(coding-agent): await in-flight Shell.stop() before exiting or restarting by @oshinop in https://github.com/can1357/oh-my-pi/pull/21829</li>
+<li>fix(tui): tolerate Bun's codeless setRawMode errno error on closed terminals by @koeria in https://github.com/can1357/oh-my-pi/pull/21774</li>
+<li>fix(builtins): preserve non-UTF-8 operand bytes in utility builtins by @zhaob1n in https://github.com/can1357/oh-my-pi/pull/21786</li>
+<li>fix(coding-agent): put --restore before launch flags in OSC 7577 resume report by @koeria in https://github.com/can1357/oh-my-pi/pull/21787</li>
+<li>fix(coding-agent): strip Windows extended-length cwd prefix for session dirs by @koeria in https://github.com/can1357/oh-my-pi/pull/21788</li>
+<li>fix(coding-agent): observe agent-initiated continuation turns on kept-alive subagents by @koeria in https://github.com/can1357/oh-my-pi/pull/21806</li>
+<li>fix(catalog): keep dated snapshot metrics separate by @yyydddkkk in https://github.com/can1357/oh-my-pi/pull/21816</li>
+<li>fix(iso): skip unchanged text entries in isolation diffs by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21818</li>
+<li>fix(eval): reuse an already published touch-hook script on Windows by @jchanghong023 in https://github.com/can1357/oh-my-pi/pull/21819</li>
+<li>fix(coding-agent): kept a new session answering when its memory context reset fails by @sjawhar in https://github.com/can1357/oh-my-pi/pull/21762</li>
+<li>feat(coding-agent): fold rewind families in /resume with a fork graph by @H4vC in https://github.com/can1357/oh-my-pi/pull/21835</li>
+<li>fix(coding-agent): stopped flagging non-ascii pasted prose as secrets by @roboomp in https://github.com/can1357/oh-my-pi/pull/21846</li>
+<li>fix(ai): dropped restored limits from a reset account's cached usage report by @roboomp in https://github.com/can1357/oh-my-pi/pull/21843</li>
+<li>fix(autolearn): bounded the capture turn by @roboomp in https://github.com/can1357/oh-my-pi/pull/21830</li>
+<li>fix(mnemopi): shared the recall word pattern and pinned the coverage ordering of query-centered previews by @itskaism in https://github.com/can1357/oh-my-pi/pull/21851</li>
+<li>feat(coding-agent): rank slash-command autocomplete by frecency by @H4vC in https://github.com/can1357/oh-my-pi/pull/21877</li>
+<li>feat(coding-agent): conversation tree in /tree and /rewind by @H4vC in https://github.com/can1357/oh-my-pi/pull/21876</li>
+<li>fix(coding-agent): fix the races behind CI timing flakes by @H4vC in https://github.com/can1357/oh-my-pi/pull/21884</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li>@zhaob1n made their first contribution in https://github.com/can1357/oh-my-pi/pull/21786</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/can1357/oh-my-pi/compare/v19.4.4...v19.4.5</p>
+
+    <p class="release-link"><a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.4.5" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="tt-a1i/archify">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/tt-a1i/archify" rel="noopener noreferrer">tt-a1i/archify <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v3.3.5</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T12:27:08Z">2026-12-06T12:27:08Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>What's Changed</h2>
+<ul>
+<li>release: publish v3.3.4 stable update manifest by @tt-a1i in https://github.com/tt-a1i/archify/pull/1551</li>
+<li>chore: sync dev with main and start v3.3.5-dev.1 cycle by @tt-a1i in https://github.com/tt-a1i/archify/pull/1552</li>
+<li>feat(seo): add source-verified open-source agent-skill chooser to compare pages by @tt-a1i in https://github.com/tt-a1i/archify/pull/1582</li>
+<li>feat(seo): add source-verified open-source agent-skill chooser to compare pages by @tt-a1i in https://github.com/tt-a1i/archify/pull/1583</li>
+<li>feat(website): search contributor cards by name and link them from the homepage by @tt-a1i in https://github.com/tt-a1i/archify/pull/1584</li>
+<li>feat(website): search contributor cards by name and link them from the homepage (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1585</li>
+<li>feat(website): add a Contributors nav section and make the author card searchable by @tt-a1i in https://github.com/tt-a1i/archify/pull/1586</li>
+<li>feat(website): add a Contributors nav section and make the author card searchable (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1587</li>
+<li>feat(renderers,explainer,code-analysis): planarize 10-family layouts, verify one-turn repairs, and support shadow DOM export by @tt-a1i in https://github.com/tt-a1i/archify/pull/1588</li>
+<li>feat(skill): poll the update manifest from archify.si (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1590</li>
+<li>feat(skill): poll the update manifest from archify.si by @tt-a1i in https://github.com/tt-a1i/archify/pull/1589</li>
+<li>docs: 修正网站本地开发地址说明 by @Jay1023CN in https://github.com/tt-a1i/archify/pull/1564</li>
+<li>docs: 修复代码分析文档的调用转发链接 by @Jay1023CN in https://github.com/tt-a1i/archify/pull/1533</li>
+<li>fix(visual-check): send Browser.close before signalling Chrome by @sx4im in https://github.com/tt-a1i/archify/pull/1578</li>
+<li>docs: 补全代码分析的 C 和 C++ 用法 by @Jay1023CN in https://github.com/tt-a1i/archify/pull/1565</li>
+<li>refactor(explainer): reject declarative shadow DOM and remove shadow checker simulation by @tt-a1i in https://github.com/tt-a1i/archify/pull/1593</li>
+<li>refactor(explainer): simplify reader.js pageImage export to light DOM by @tt-a1i in https://github.com/tt-a1i/archify/pull/1595</li>
+<li>refactor(explainer): replace static media prediction with lexical candidate and CSS offline checks by @tt-a1i in https://github.com/tt-a1i/archify/pull/1596</li>
+<li>fix(explainer): reject off-document or file SVG resource references and update changelog by @tt-a1i in https://github.com/tt-a1i/archify/pull/1601</li>
+<li>refactor(workflow): decompose compiler into stage modules and name constants by @tt-a1i in https://github.com/tt-a1i/archify/pull/1602</li>
+<li>refactor(architecture): decompose renderer and shared router into stage modules by @tt-a1i in https://github.com/tt-a1i/archify/pull/1603</li>
+<li>fix(explainer): ignore @supports feature queries in external-style checks by @tt-a1i in https://github.com/tt-a1i/archify/pull/1605</li>
+<li>refactor(visual-check): decompose visual-check into focused subsystem modules by @tt-a1i in https://github.com/tt-a1i/archify/pull/1606</li>
+<li>refactor(cli): decompose archify CLI and delivery transaction subsystems by @tt-a1i in https://github.com/tt-a1i/archify/pull/1607</li>
+<li>chore: fix doc drift, doctor parity check, and test scope hints by @tt-a1i in https://github.com/tt-a1i/archify/pull/1610</li>
+<li>refactor(viewer): externalize embedded fonts and split viewer.css into fragments by @tt-a1i in https://github.com/tt-a1i/archify/pull/1611</li>
+<li>refactor(renderers): split svg and diagram semantics out of shared/cli.mjs by @tt-a1i in https://github.com/tt-a1i/archify/pull/1612</li>
+<li>refactor(renderers): modularize ERD and Dataflow compilers into stage modules by @tt-a1i in https://github.com/tt-a1i/archify/pull/1613</li>
+<li>docs(product): keep authored chart scope wording flexible by @tt-a1i in https://github.com/tt-a1i/archify/pull/1615</li>
+<li>test(ci): balance root test shards and harden viewer/CLI/release tests by @tt-a1i in https://github.com/tt-a1i/archify/pull/1616</li>
+<li>ci(package): pass candidate archify.zip artifact across package-smoke and consumers by @tt-a1i in https://github.com/tt-a1i/archify/pull/1617</li>
+<li>perf(renderers): remove hot-loop allocations and pre-reject occluded route trials by @tt-a1i in https://github.com/tt-a1i/archify/pull/1622</li>
+<li>docs(readme): link demo PR walkthrough and searchable contributor cards by @tt-a1i in https://github.com/tt-a1i/archify/pull/1620</li>
+<li>docs(readme): link demo PR walkthrough and searchable contributor cards (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1621</li>
+<li>feat(seo): optimize non-brand CTR metadata, archify-pr prerequisite, and 200K+ badges (P0-2) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1623</li>
+<li>feat(seo): optimize non-brand CTR metadata, archify-pr prerequisite, and 200K+ badges (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1624</li>
+<li>feat(website): add SSOT task-answer case pages bound to verified gallery proofs (P0-3) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1628</li>
+<li>feat(website): add SSOT task-answer case pages bound to verified gallery proofs (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1629</li>
+<li>fix(browser): handle pipe EOF after Browser.close and stop showcase Chrome gracefully by @tt-a1i in https://github.com/tt-a1i/archify/pull/1625</li>
+<li>feat(scripts): add cross-revision deterministic corpus replay tool by @tt-a1i in https://github.com/tt-a1i/archify/pull/1626</li>
+<li>perf(explainer): reuse pinned file reads across citations by @CaoYuhaoCarl in https://github.com/tt-a1i/archify/pull/1592</li>
+<li>feat(website): add on-demand Markdown citation copy and clarify original export SHA-256 (P0-5) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1630</li>
+<li>feat(website): add on-demand Markdown citation copy and clarify original export SHA-256 (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1631</li>
+<li>docs: fix references that dangle in the packaged skill by @Carlo1911 in https://github.com/tt-a1i/archify/pull/1544</li>
+<li>feat(website): redesign the contributor wall as ranked flip cards with a spotlight (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1633</li>
+<li>feat(locales): bundle Thai (th) Viewer catalog by @thititongumpun in https://github.com/tt-a1i/archify/pull/1513</li>
+<li>feat(website): redesign the contributor wall as ranked flip cards with a spotlight by @tt-a1i in https://github.com/tt-a1i/archify/pull/1632</li>
+<li>feat(website): ship pinned-commit Astron &amp; Cobra source cases and fix P0-5 review findings (main) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1637</li>
+<li>docs: 补全代码分析帮助中的 PR 用法 by @Jay1023CN in https://github.com/tt-a1i/archify/pull/1600</li>
+<li>feat(website): ship pinned-commit Astron &amp; Cobra source cases and fix P0-5 review findings (P0-4) by @tt-a1i in https://github.com/tt-a1i/archify/pull/1636</li>
+<li>seo(website): publish Wave 2 install commands, ZH compare alignment, and Dify source case by @tt-a1i in https://github.com/tt-a1i/archify/pull/1642</li>
+<li>release: promote dev and prepare v3.3.5 by @tt-a1i in https://github.com/tt-a1i/archify/pull/1638</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li>@Jay1023CN made their first contribution in https://github.com/tt-a1i/archify/pull/1564</li>
+<li>@CaoYuhaoCarl made their first contribution in https://github.com/tt-a1i/archify/pull/1592</li>
+<li>@Carlo1911 made their first contribution in https://github.com/tt-a1i/archify/pull/1544</li>
+<li>@thititongumpun made their first contribution in https://github.com/tt-a1i/archify/pull/1513</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/tt-a1i/archify/compare/v3.3.4...v3.3.5</p>
+
+    <p class="release-link"><a href="https://github.com/tt-a1i/archify/releases/tag/v3.3.5" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="upstash/context7">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/upstash/context7" rel="noopener noreferrer">upstash/context7 <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">4 releases · 4 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">mcpb-v4.9.6</span><span class="release-name">context7.mcpb 4.9.6</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T11:09:03Z">2026-12-06T11:09:03Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>MCP Bundle for <a href="https://github.com/upstash/context7/releases/tag/%40upstash%2Fcontext7-mcp%404.9.6">@upstash/context7-mcp@4.9.6</a></p>
+
+    <p class="release-link"><a href="https://github.com/upstash/context7/releases/tag/mcpb-v4.9.6" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">@upstash/context7-mcp@4.9.6</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T11:08:37Z">2026-12-06T11:08:37Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h3>Patch Changes</h3>
+<ul>
+<li>25091db: The instructions A/B test's treatment arm now starts with a first line that says when to call Context7 and when to skip it, which Codex shows for deferred tools.</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/upstash/context7/releases/tag/%40upstash/context7-mcp%404.9.6" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">mcpb-v4.9.5</span><span class="release-name">context7.mcpb 4.9.5</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T21:48:05Z">2026-12-05T21:48:05Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>MCP Bundle for <a href="https://github.com/upstash/context7/releases/tag/%40upstash%2Fcontext7-mcp%404.9.5">@upstash/context7-mcp@4.9.5</a></p>
+
+    <p class="release-link"><a href="https://github.com/upstash/context7/releases/tag/mcpb-v4.9.5" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">@upstash/context7-mcp@4.9.5</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T21:47:40Z">2026-12-05T21:47:40Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h3>Patch Changes</h3>
+<ul>
+<li>67e9334: The hosted HTTP server counts a team skill as loaded (<code>load</code>) when an agent reads its <code>SKILL.md</code>, which is how hosts load a listed skill. Reads of the skill's other files are still file reads (<code>read</code>), and <code>skills/get</code> calls are still counted as <code>get</code>.</li>
+<li>12a2f20: The treatment arm of the hosted instructions A/B test also gets new first sentences in the <code>resolve-library-id</code> and <code>query-docs</code> descriptions. They say when to call the tool and when to skip it, so clients that hide the server instructions (Copilot CLI, Cursor, Antigravity) still see when to call. The control arm, stdio and self-hosted servers keep the current descriptions.</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/upstash/context7/releases/tag/%40upstash/context7-mcp%404.9.5" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="ranxianglei/billion-context">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/ranxianglei/billion-context" rel="noopener noreferrer">ranxianglei/billion-context <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.1.219</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T10:27:54Z">2026-12-06T10:27:54Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>What's Changed</h2>
+<ul>
+<li>[PR] kernel: Remove crush tool result rewriter (owner directive) — mark config keys as INERT, synchronously remove invariant- | kernel: 移除 crush 工具结果重写器（owner 指令）— 配置键 INERT 化，invariant-judge 豁免同步删除 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/7966</li>
+<li>[PR] ci: every PR must include a close/fix object, otherwise CI will always fail (two exemptions: release branches and the no | ci: 每个 PR 必须带 close/fix 对象否则 CI 一律失败（release 分支与 no-close-object 标志两个豁免） by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/7973</li>
+<li>[PR] eg_debug: wire evidence table — one row per request (IN/OUT headers + upstream status/headers + id channels) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/7976</li>
+<li>[PR] Remove the auto image-shed — oversized frames draw the upstream's own verdict (#7693) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/7916</li>
+<li>[PR] fix(relay): record eg_debug responses with verbose logging off by @wkkstr in https://github.com/ranxianglei/billion-context/pull/7987</li>
+<li>[PR] kernel: add a WHEN NOT TO COMPRESS gate to all compression prompts by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8028</li>
+<li>[PR] [dsh] On host exit/self-update: local send refusal + restart prompt, replacing silent bare send; in-process rebuild auto | [dsh] 宿主退出/自更新时:本地拒发 + 重启提示,替代静默裸发;进程内重建自动恢复 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8056</li>
+<li>[PR] opencode: send each fold summary once and drop pre-compress reasoning | fix: opencode 长会话约 6 成上下文是重复内容（摘要发两份 + compress 前的思考从不丢弃），两处一起修 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8072</li>
+<li>[PR] fix: reconcilePluginFoldCallIds recognizes line-format compress args (#7486) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/7498</li>
+<li>[PR] legacy fold records are repaired on every plugin lane, not only on the Responses wire | fix: 升级前的旧折叠记录在所有插件车道都会修好，不再只限 Codex Responses 协议 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8094</li>
+<li>[PR] fix(snapshot): Fix the issue where the cache goes completely cold every two folds after a dsh upgrade in long sessions,  | fix(snapshot): 长会话升级 dsh 后每折两次缓存全冷的问题,一轮收敛 (#7981) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8067</li>
+<li>[PR] Plugin Envelope: A single id protocol replaces all msgid side channels (envelope v2, anchorId) | 插件信封:一个 id 协议替掉全部 msgid 外挂通道(envelope v2, anchorId) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/7983</li>
+<li>[PR] plugin install supports pinned versions: bili plugin install &lt;agent&gt; [spec] (opencode/pi/dsh, aligned with bili install  | plugin install 支持钉版本：bili plugin install &lt;agent&gt; [spec]（opencode/pi/dsh，对齐 bili install 参数） by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8071</li>
+<li>[PR] fix: headroom output fallback reads the build-time snapshot floor, not the mutable runtime cache by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8113</li>
+<li>[PR] fix(test): wait for a real fold before the persona perturbation (e2e-codex-persona #8091) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8092</li>
+<li>[PR] fix(storage): keep failed snapshots out of backup retention by @wkkstr in https://github.com/ranxianglei/billion-context/pull/8052</li>
+<li>[PR] fix: raise Happy Eyeballs per-attempt connect budget for upstream dispatchers (#8065) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8066</li>
+<li>[PR] fix(storage): report egress session size and deletion counts by @wkkstr in https://github.com/ranxianglei/billion-context/pull/8054</li>
+<li>[PR] fix: egress-on fork on a fresh 7-table store — guard unguarded messages reads (KDD #25) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8064</li>
+<li>[PR] fix: dedupe dist bundles — shared code once, engine lazy (62MB → 7.8MB, #8074) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8131</li>
+<li>[PR] egress plane: freeze accepted bytes, fail loud on identity swaps (#8098) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8114</li>
+<li>[PR] fix(server): log the envelope 400 reject surface (gate #8117) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8140</li>
+<li>[PR] egress fold coverage determination per element rather than per row — fix second compression 500 hang (#8152) | egress 折叠覆盖判定按元素而非按行——修复第二次压缩 500 卡死 (#8152) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8157</li>
+<li>[PR] fix: opencode v2 /acp panel visible cap 1024 → 16 KiB (#8171) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8172</li>
+<li>[PR] kernel: keep the signature anchor when hiding a consumed compress call by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8124</li>
+<li>[PR] Three fixes for &quot;compression stuck&quot; in late-stage long conversations: nudge percentage threshold recalculated over the f | 长会话后期「压缩不动」三修复:nudge 百分比线改按全窗口算、70–75% 带点名可蒸馏目标、旧 compress 回执清理 (Closes #8153 #8118) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8155</li>
+<li>[PR] fix: storage lockfile lifetime belongs to the first writer; test runners never resolve the production sessions dir by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8174</li>
+<li>[PR] fix: armed breaker — short refusal for gate-rejected compress + one-shot emergency nudge rescue (#8193) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8196</li>
+<li>[PR] Fix: prompt cache hit drops to 0 mid-conversation in long tool-call sessions and fails to recover + Gate: add post-compr | 修「含工具调用的长会话中途 prompt 缓存命中塌 0 不恢复」+ gate 新增压缩后缓存命中门禁(Lane C) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8195</li>
+<li>[PR] paths: Non-release builds use an isolated data root (billion-context-&lt;channel&gt;); the production database is reserved exc | paths: 非发布构建走独立数据根(billion-context-&lt;channel&gt;),生产库只留给正式发布 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8198</li>
+<li>[PR] fix: carry the skipped-proxy hint through the circuit-open window (Windows + Clash fake-ip) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8175</li>
+<li>[PR] fix: one-shot rescue grant follows the kernel nudge decision, not only the host emergency arm (#8205) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8207</li>
+<li>[PR] test: bili gate regression matrix — 928-cell data (232 effective after 4×4 ruling), metric ledger, 6-host drivers, S0–S6, findings archive by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8055</li>
+<li>[PR] fix: self-heal idle streak now resets on any-round compression evidence (#4578) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/6194</li>
+<li>[PR] fix: egress pin — register a head-trimmed element at its first live row, not just its ordinal-0 head (#8208) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8233</li>
+<li>[PR] kernel: preserve absent call IDs in Responses notifications by @huaixv in https://github.com/ranxianglei/billion-context/pull/8005</li>
+<li>[PR] kernel: record the covered frontier on auto-split folds (Fixes #8015) by @resec in https://github.com/ranxianglei/billion-context/pull/8020</li>
+<li>[PR] kernel: default warn sink is now per-core, not a process singleton (#8016) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8024</li>
+<li>[PR] fix: de-hedge the fold-reconcile drift warn and surface the client-pruned meter row by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8226</li>
+<li>[PR] perf: stop re-deriving steady-state work on a clean resend | 干净重发不再重算稳态工作 by @ssakuh in https://github.com/ranxianglei/billion-context/pull/8109</li>
+<li>[PR] fix: salvage de-dups duplicate b-tree rows instead of aborting the run or losing whole WITHOUT ROWID tables by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8212</li>
+<li>[PR] feat: bili install supports repo URL + end-to-end display of install source/build time | feat: bili install 支持仓库 URL + 安装出处/构建时间全链路显示 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8236</li>
+<li>[PR] Fix egress_block_flow: spurious U per round + folded block coordinates getting corrupted (freeze coordinates at birth +  | 修 egress_block_flow 每轮 spurious U + 折叠块坐标被写坏（坐标出生冻结 + fresh fold 豁免） by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8243</li>
+<li>[PR] ⚠️ MODEL-FACING TEXT CHANGE: standing compress prompt prices a proactive fold in cache re-bills — a nudged range deserves a whole fold, not a sliver (#8218) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8224</li>
+<li>[PR] Default-on 3-day retention for debug dump dirs, plus a boot-time sweep (#2412) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8244</li>
+<li>[PR] Envelope Protocol: full coverage across all four routes — anthropic/google/responses clients no longer silently fall bac | 信封协议四线路全覆盖:anthropic/google/responses 客户端不再静默退回 legacy 指纹比对 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8225</li>
+<li>[PR] Envelope x opencode: V1 rides the proven anthropic-wire turns, V2 covers all four lanes; egressplane gate now asserts the egress_debug database — and caught a live dsh side-lane leak | opencode 接上信封协议(V1 走证得出的 anthropic 线、V2 四线全接);egressplane gate 补… by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8264</li>
+<li>[PR] proxy openai lane: tag tool-result refs — the prompt promised it by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8260</li>
+<li>[PR] test: gate Tier-1 — model-free stub cell (dsh S0 × IC/IR/AM) + Matrix v3 GA reclassification | test: gate Tier-1 — 无模型 stub 格(dsh S0 × IC/IR/AM)+ 矩阵 v3 GA 重分类 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8229</li>
+<li>[PR] fix: escalate ingest-failure streak + log sidecar exit (#8210) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8214</li>
+<li>[PR] fix(dsh): media-only oversize byte refusal is retryable:false by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8149</li>
+<li>[PR] fix(#8163): use the biliMsgIds envelope in the OpenAI chat lane membership probe by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8165</li>
+<li>[PR] fix: attachExternal with no attachable instance refuses the spawn (#8002) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8008</li>
+<li>[PR] storage repair --from loses committed rows in the source that haven't been flushed to disk yet, yet reports success — ch | storage repair --from 会丢源库里没落盘的已提交行却报成功——改为源带 WAL 时走一致快照 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8220</li>
+<li>[PR] fix: default index.db to auto_vacuum=0; one-time migration SOP for existing files (#8215) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8250</li>
+<li>[PR] fix: egress_debug ids plane observes the body.biliMsgIds channel (#8100) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8102</li>
+<li>[PR] fix(external-summary): a caller that gives up stops the summary work and counts as a compress failure (#8146) by @tcflying in https://github.com/ranxianglei/billion-context/pull/8148</li>
+<li>[PR] docs: client-session-id-survey——各家受支持 agent 是否发送/复用 session id、共享 id 时如何区分(矩阵+证据) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8284</li>
+<li>[PR] fix: freeze the async persistence view before SQL awaits (#8239) by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8309</li>
+<li>[PR] fix: capture the dsh deepseek route at /anthropic, not the bare root by @Galiverking in https://github.com/ranxianglei/billion-context/pull/8112</li>
+<li>[PR] fix(persist): adopt orphaned pre-#7525 fork lane on cold-load (#8206) by @lalitjeevanrao in https://github.com/ranxianglei/billion-context/pull/8209</li>
+<li>[PR] 身份接线核查修复:过时文档/注释改正、jcode 限制记录、抓包回放工具入库 by @ranxianglei in https://github.com/ranxianglei/billion-context/pull/8311</li>
+<li>[PR] release v0.1.219 by @github-actions[bot] in https://github.com/ranxianglei/billion-context/pull/8349</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li>@wkkstr made their first contribution in https://github.com/ranxianglei/billion-context/pull/7987</li>
+<li>@huaixv made their first contribution in https://github.com/ranxianglei/billion-context/pull/8005</li>
+<li>@ssakuh made their first contribution in https://github.com/ranxianglei/billion-context/pull/8109</li>
+<li>@tcflying made their first contribution in https://github.com/ranxianglei/billion-context/pull/8148</li>
+<li>@Galiverking made their first contribution in https://github.com/ranxianglei/billion-context/pull/8112</li>
+<li>@lalitjeevanrao made their first contribution in https://github.com/ranxianglei/billion-context/pull/8209</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/ranxianglei/billion-context/compare/v0.1.218...v0.1.219</p>
+
+    <p class="release-link"><a href="https://github.com/ranxianglei/billion-context/releases/tag/v0.1.219" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="simple-icons/simple-icons">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/simple-icons/simple-icons" rel="noopener noreferrer">simple-icons/simple-icons <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">16.40.0</span><span class="release-name">Release 16.40.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T06:36:36Z">2026-12-06T06:36:36Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h3>1 new icon</h3>
+<ul>
+<li>Brave Origin (#15206) (@aguscruiz)</li>
+</ul>
+<h3>1 updated icon</h3>
+<ul>
+<li>Google Earth Engine (#15190) (@12rambau)</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/simple-icons/simple-icons/releases/tag/16.40.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="trycua/cua">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/trycua/cua" rel="noopener noreferrer">trycua/cua <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 prerelease</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="true">
+  <summary>
+    <span class="release-title"><span class="release-tag">nightly-cua-driver-rs-v0.73.2-nightly.20261206.47607791400</span></span>
+    <span class="release-meta"><span class="badge prerelease">Prerelease</span><time datetime="2026-12-06T05:36:20Z">2026-12-06T05:36:20Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Driver 0.73.2-nightly.20261206.47607791400 (nightly)</h1>
+<p>Automated immutable nightly built from an exact <code>main</code> commit. Nightlies are
+opt-in, may be less stable than regular releases, and never replace stable
+update discovery.</p>
+<h2>Source</h2>
+<ul>
+<li>Commit: <a href="https://github.com/trycua/cua/commit/0b7a14ae514900f65eae7da871795c2e09a86823"><code>0b7a14ae514900f65eae7da871795c2e09a86823</code></a></li>
+<li>Changes: <a href="https://github.com/trycua/cua/compare/nightly-cua-driver-rs-v0.73.2-nightly.20261205.47478217242...0b7a14ae514900f65eae7da871795c2e09a86823">nightly-cua-driver-rs-v0.73.2-nightly.20261205.47478217242…<code>0b7a14ae5149</code></a></li>
+</ul>
+<h2>Changes</h2>
+<p>No conventional pull-request changes matched this component's paths.</p>
+<h2>Contributors</h2>
+<p>This nightly contains maintainer changes only.</p>
+<h2>Exact installation</h2>
+<pre><code class="language-bash">CUA_DRIVER_RS_VERSION=nightly-cua-driver-rs-v0.73.2-nightly.20261206.47607791400 /bin/bash -c &quot;$(curl -fsSL https://cua.ai/driver/install.sh)&quot;
+</code></pre>
+<h2>SHA256 checksums</h2>
+<pre><code class="language-text">879da29e7c4d07728af021fd4c4d678d1dd87bd627a423a38fe46e996112022c  _install-rust.sh
+486e9489aefb030f54d9608a563584c49276de6375fc828e51062820a7fdbee0  checksums.txt
+73adaee9e8c5094c1fd7dd3ea43177f937e3f835350e24e5aed464a6d2a72a4b  cua-driver-rs-0.73.2-nightly.20261206.47607791400-darwin-arm64.tar.gz
+59ebf2c89f4b1bab3a707f4eba1d93ec3b603973bf7b3f5e8a31f7a28c346444  cua-driver-rs-0.73.2-nightly.20261206.47607791400-darwin-universal-binary.tar.gz
+193d55b92fc7a754554e75adf1b35bf6117794c08b12efc18e2f9be926c0fe59  cua-driver-rs-0.73.2-nightly.20261206.47607791400-darwin-universal.tar.gz
+e040746694d1e312aa0ae253fb2de50844107e887e8a0235fcb6ba770d9f1efa  cua-driver-rs-0.73.2-nightly.20261206.47607791400-darwin-x86_64.tar.gz
+bd3c6a775722058f7fd092f7321f77f580674ca7e702d2c9854c992b511b1580  cua-driver-rs-0.73.2-nightly.20261206.47607791400-linux-arm64-binary.tar.gz
+a4ee113b12158c2b5cd57742cc54d4cc02e0100e92b48465ba5a82d7cfec92c6  cua-driver-rs-0.73.2-nightly.20261206.47607791400-linux-arm64.tar.gz
+6ec08292567b86dc89f30d001b47328cf27161b0e4a93a9881c143fde560ef59  cua-driver-rs-0.73.2-nightly.20261206.47607791400-linux-x86_64-binary.tar.gz
+e28d71922999d93bf539ec4ad59f131712fa7bff0000e3264af9c8bce4b7b1e4  cua-driver-rs-0.73.2-nightly.20261206.47607791400-linux-x86_64.tar.gz
+23602ab2a0e572c5ac86c1aeba1875aba4a6ed7e69ee93d398baa820ef4d424a  cua-driver-rs-0.73.2-nightly.20261206.47607791400-windows-arm64-binary.zip
+444217cfd9ab4d3a34c28e43e07eaab9c34d4e8670b8f6381b082587c39e0c45  cua-driver-rs-0.73.2-nightly.20261206.47607791400-windows-arm64.zip
+4115a041178b3ce2c4c40f1d5226e3a1ac47abb973b53463809ea64ff3c14cec  cua-driver-rs-0.73.2-nightly.20261206.47607791400-windows-x86_64-binary.zip
+17d3f2f4768b6ae057dfc5a3b12368c8677177ed66f0c8b222863bf6a84dcf66  cua-driver-rs-0.73.2-nightly.20261206.47607791400-windows-x86_64.zip
+dc64c297c7181fad27f88cc0d21af0e4b31f6b3d9180d30f9e5babceb11ecf8d  cua-driver-rs-v0.73.2-nightly.20261206.47607791400-skills.tar.gz
+64242575c9ba944d7ffca31585330760ee4b129229d5bad6f4b4e86b7582861d  install.ps1
+c9056eea6dbbb11749059d5eb506ea800ec761d5337685ec9b307baf72399c51  install.sh
+1bde1d55e0220fda853c262b5732ecd9b9bd9b181c7db3ee4013ca4be70a93ce  uninstall.ps1
+ecb2cb7af6b40c0fc9bf218a803d6d2cb667e08f9b35739813ce9dc5481d820f  uninstall.sh
+</code></pre>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/nightly-cua-driver-rs-v0.73.2-nightly.20261206.47607791400" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="ayghri/i-have-adhd">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/ayghri/i-have-adhd" rel="noopener noreferrer">ayghri/i-have-adhd <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.5.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T05:08:41Z">2026-12-06T05:08:41Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>What's Changed</h2>
+<ul>
+<li>Add Devin plugin integration by @TsivataKateryna in https://github.com/ayghri/i-have-adhd/pull/256</li>
+<li>fix: guard status theme for non-interactive sessions by @chrisjbray in https://github.com/ayghri/i-have-adhd/pull/260</li>
+<li>fix(kimi): update plugin manifest and install docs for Kimi Code v2.3+ by @commie70 in https://github.com/ayghri/i-have-adhd/pull/290</li>
+<li>fix(docs): correct Copilot personal skill paths by @ridermw in https://github.com/ayghri/i-have-adhd/pull/216</li>
+<li>fix:fallback to args for SessionStart when CLAUDE_PLUGIN_ROOT env is … by @meet987654 in https://github.com/ayghri/i-have-adhd/pull/177</li>
+<li>OpenCode: declare a package entry point so <code>opencode plugin add</code> works by @rizal72 in https://github.com/ayghri/i-have-adhd/pull/259</li>
+<li>fix(omp): restore ADHD mode after /new, /resume and /fork by @Camof1ow in https://github.com/ayghri/i-have-adhd/pull/292</li>
+<li>fix(pi): await SessionManager reads for async OMP session API by @longngo0924 in https://github.com/ayghri/i-have-adhd/pull/309</li>
+<li>agent-plugins: package the plugin for VS Code and Copilot CLI by @felipecrs in https://github.com/ayghri/i-have-adhd/pull/269</li>
+<li>fix(codex): declare hooks under extensions.com.openai and add Codex CI by @ayghri in https://github.com/ayghri/i-have-adhd/pull/311</li>
+<li>ci: add scoped security scan and harden workflows (99/100) by @ayghri in https://github.com/ayghri/i-have-adhd/pull/312</li>
+<li>fix(evals): reject unenforceable unmetered budgets by @tahazarif10 in https://github.com/ayghri/i-have-adhd/pull/185</li>
+<li>fix(hooks): resolve config dir from script path when CLAUDE_CONFIG_DIR is scrubbed by @vardhans07 in https://github.com/ayghri/i-have-adhd/pull/273</li>
+<li>Add Burmese README translation by @agkyawpai in https://github.com/ayghri/i-have-adhd/pull/284</li>
+<li>docs: add German README translation by @dersch81 in https://github.com/ayghri/i-have-adhd/pull/289</li>
+<li>docs: add Turkish README translation by @laderhad in https://github.com/ayghri/i-have-adhd/pull/234</li>
+<li>fix(hooks): emit the ruleset as UTF-8 from the PowerShell hook by @SurefireStudios in https://github.com/ayghri/i-have-adhd/pull/219</li>
+<li>docs: sync always-on snippets and Gemini command with canonical rules by @chintanjv in https://github.com/ayghri/i-have-adhd/pull/253</li>
+<li>chore(deps): bump the actions group with 3 updates by @dependabot[bot] in https://github.com/ayghri/i-have-adhd/pull/313</li>
+<li>docs(install): drop ~/.claude/skills/ from Copilot paths in ar and id by @Teaz7 in https://github.com/ayghri/i-have-adhd/pull/304</li>
+<li>docs(hermes): fix skill activation instructions by @Lukyyyyy in https://github.com/ayghri/i-have-adhd/pull/204</li>
+<li>docs: add Contributing section to README by @cyberspace-cs in https://github.com/ayghri/i-have-adhd/pull/220</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li>@TsivataKateryna made their first contribution in https://github.com/ayghri/i-have-adhd/pull/256</li>
+<li>@chrisjbray made their first contribution in https://github.com/ayghri/i-have-adhd/pull/260</li>
+<li>@ridermw made their first contribution in https://github.com/ayghri/i-have-adhd/pull/216</li>
+<li>@meet987654 made their first contribution in https://github.com/ayghri/i-have-adhd/pull/177</li>
+<li>@rizal72 made their first contribution in https://github.com/ayghri/i-have-adhd/pull/259</li>
+<li>@Camof1ow made their first contribution in https://github.com/ayghri/i-have-adhd/pull/292</li>
+<li>@longngo0924 made their first contribution in https://github.com/ayghri/i-have-adhd/pull/309</li>
+<li>@felipecrs made their first contribution in https://github.com/ayghri/i-have-adhd/pull/269</li>
+<li>@tahazarif10 made their first contribution in https://github.com/ayghri/i-have-adhd/pull/185</li>
+<li>@agkyawpai made their first contribution in https://github.com/ayghri/i-have-adhd/pull/284</li>
+<li>@dersch81 made their first contribution in https://github.com/ayghri/i-have-adhd/pull/289</li>
+<li>@laderhad made their first contribution in https://github.com/ayghri/i-have-adhd/pull/234</li>
+<li>@SurefireStudios made their first contribution in https://github.com/ayghri/i-have-adhd/pull/219</li>
+<li>@chintanjv made their first contribution in https://github.com/ayghri/i-have-adhd/pull/253</li>
+<li>@dependabot[bot] made their first contribution in https://github.com/ayghri/i-have-adhd/pull/313</li>
+<li>@Teaz7 made their first contribution in https://github.com/ayghri/i-have-adhd/pull/304</li>
+<li>@Lukyyyyy made their first contribution in https://github.com/ayghri/i-have-adhd/pull/204</li>
+<li>@cyberspace-cs made their first contribution in https://github.com/ayghri/i-have-adhd/pull/220</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/ayghri/i-have-adhd/compare/v0.4.1...v0.5.0</p>
+
+    <p class="release-link"><a href="https://github.com/ayghri/i-have-adhd/releases/tag/v0.5.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="pbakaus/impeccable">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/pbakaus/impeccable" rel="noopener noreferrer">pbakaus/impeccable <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">2 releases · 2 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">engine-v0.1.38</span><span class="release-name">impeccable engine engine-v0.1.38</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T00:20:01Z">2026-12-06T00:20:01Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>Prebuilt impeccable engine binaries (engine-v0.1.38). The launcher, the npm shim and impeccable install download these on first run. Docs: https://impeccable.style</p>
+
+    <p class="release-link"><a href="https://github.com/pbakaus/impeccable/releases/tag/engine-v0.1.38" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">loop-v0.2.5</span><span class="release-name">Loop 0.2.5</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T22:20:01Z">2026-12-05T22:20:01Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>Live pages open inside a card, Peek and Shine arrive, hovering a card no longer jumps, and Talk and paste are steadier.</p>
+
+    <p class="release-link"><a href="https://github.com/pbakaus/impeccable/releases/tag/loop-v0.2.5" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="openclaw/openclaw">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/openclaw/openclaw" rel="noopener noreferrer">openclaw/openclaw <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v2026.10.35</span><span class="release-name">openclaw 2026.10.35</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-06T00:11:19Z">2026-12-06T00:11:19Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>This is a gateway-only <code>extended-stable</code> release, which is our current equivalent to LTS. This release is OpenClaw from the end of October 2026, plus critical security updates, reliability and performance fixes, and features like new model support. The latest version of OpenClaw at the time of this release is <a href="https://github.com/openclaw/openclaw/releases#release-v2026.12.3">2026.12.3</a></p>
+<h2>2026.10.35</h2>
+<p>This extended-stable patch updates the Gateway and official npm plugins from 2026.10.34. It includes the core npm package and Gateway Docker images, but no native-app releases.</p>
+<h3>Highlights</h3>
+<ul>
+<li>Updates: keep Doctor from restarting the Gateway mid-update, and let healthy Gateways pass verification after a protocol change or when using Tailscale Serve or Funnel. (#205743, #182399, #205443) Authored by @steipete. Thanks @fuller-stack-dev and @e-jung.</li>
+<li>Conversations: keep the selected model when subagent results arrive, keep queued Codex follow-ups on the subscription route, and recover complete ACP replies after disconnects. (#204896, #208294, #210342, #210414) Thanks @jalehman, @brandon-julio-t, @obviyus, and @daniel-lxs.</li>
+<li>Channels: keep WhatsApp connected when an old client version is retired, deliver plain Slack thread replies to a running turn, and restore live ACP replies in Telegram. (#209693, #211261, #197191) Thanks @saladinyao-cyber, @obviyus, @aleps001, and @bach205.</li>
+<li>Model selection: let <code>/model</code> switch to a discovered native model, refresh expiring OpenAI sign-ins during catalog refresh, and keep the catalog available when one configured provider is incomplete. (#210583, #208576, #206390) Thanks @daniel-lxs, @obviyus, and @monxas.</li>
+<li>Control UI: start idle chats normally when history finishes loading during a send, stop idle tabs from repeatedly loading models, and warn before a reload discards file edits. (#210350, #206122, #187234) Thanks @daniel-lxs, @DonnieFi, @obviyus, and @shakkernerd.</li>
+</ul>
+<h3>Changes</h3>
+<p>This patch focuses on reliability and security fixes rather than new features.</p>
+<h3>Fixes</h3>
+<ul>
+<li>Security hardening for agent progress narration. Thanks @obviyus.</li>
+<li>Managed nodes: restore reliable startup in restricted environments. (#198760) Thanks @Kimiyu-186.</li>
+<li>Gateway: report crashes after automatic restarts, resume startup with retained databases, and clean up orphaned Gateway and Codex processes when their owner exits. (#194492, #198145, #195291, #176578) Authored by @steipete.</li>
+<li>Chat and tools: preserve the first input in a new conversation, stop active ACP turns with <code>/acp cancel</code>, and keep configured MCP tools available to spawned agent runs. (#196278, #211037, #211136) Thanks @RomneyDa, @joshavant, @obviyus, @vyctorbrzezowski, and @kitiyeung.</li>
+<li>Automation: avoid timing out successful child handoffs and keep one-time watchers armed when required delivery fails. (#197695, #208193) Thanks @obviyus and @daniel-lxs.</li>
+<li>Install and update: keep the installed CLI during private Node repair, respect the selected Git target's Node requirements, avoid filling RAM-backed temporary storage on Linux, and finish updates on hosts without native process ancestry information. (#209217, #187635, #199689, #186871) Authored by @steipete. Thanks @RomneyDa, @daniel-lxs, @McgAtom, @kitiyeung, and @SunnyShu0925.</li>
+<li>Doctor and storage: preserve SQLite artifacts during inspections and recover cold session archives before reimporting sessions. (#185561, #205011) Authored by @steipete. Thanks @SunnyShu0925 and @yasharne.</li>
+<li>Provider requests: keep Gemini 2.5 tool turns working, recover stalled Responses streams, avoid sending empty tool lists to Chat Completions, and keep long Claude sessions working on Bedrock. (#205301, #175733, #206988, #208704) Authored by @steipete. Thanks @obviyus, @enki, and @michaeljgood71.</li>
+<li>Ollama: preserve installed model namespaces and keep images attached for compatible Ollama Cloud vision models. (#208793, #208531) Thanks @daniel-lxs.</li>
+<li>Codex: prevent missed or duplicate follow-up turns when a background worker replies. (#206529) Thanks @freeqaz-openai.</li>
+<li>Plugins: keep the legacy session-agent resolver aliases and credential-prompt string argument available while published plugins migrate. (#210943) Thanks @RomneyDa.</li>
+<li>Codex: keep sign-in links usable in chats without buttons. (#204900) Thanks @shu-chen-dot-ca, @obviyus, and @DougButdorf.</li>
+<li>Channel delivery: retain incoming messages when database cleanup encounters a lock, keep the Gateway responsive for long Feishu messages, restore Mattermost button clicks, and use the selected agent's media paths for Teams replies. (#186430, #211225, #206228, #204026) Thanks @yousan, @obviyus, @hannnnn-l, and @pgondhi987.</li>
+<li>Browser: restore Chrome downloads through WSL2. (#204396) Thanks @labishbardiya and @obviyus.</li>
+<li>Memory: keep wiki search responsive during large imports and avoid oversized chunks in heading-only files. (#188256, #198996) Thanks @Baumus, @obviyus, and @RileyJJY.</li>
+<li>Worktrees and execution: finish cleanup for large managed repositories and settle exec sessions after the root process exits. (#208775, #191632) Thanks @RomneyDa, @obviyus, @garrytan, and @Decent9967.</li>
+</ul>
+<h3>Complete contribution record</h3>
+<p>This audited record covers the complete v2026.10.34..de59408c048ccb9d7a0dbf651398b890091751cc history: 272 in-range PRs + 0 retained seed-only PRs = 272 unique PRs. The generation manifest also supplies direct commits as editorial input; the grouped notes above prioritize user impact.</p>
+<h4>Pull requests</h4>
+<ul>
+<li><strong>PR #198760</strong> Thanks @Kimiyu-186.</li>
+<li><strong>PR #197119</strong> Thanks @zeroaltitude and @obviyus.</li>
+<li><strong>PR #208736</strong> Thanks @obviyus.</li>
+<li><strong>PR #163268</strong> Thanks @scotthuang and @obviyus.</li>
+<li><strong>PR #177411</strong> Authored by @steipete.</li>
+<li><strong>PR #210097</strong> Thanks @eleqtrizit.</li>
+<li><strong>PR #191181</strong> Authored by @steipete. Thanks @fuller-stack-dev.</li>
+<li><strong>PR #158849</strong> Related #158281. Authored by @steipete. Thanks @hannesrudolph.</li>
+<li><strong>PR #202288</strong> Related #202040. Thanks @deepujain, @sallyom, and @anmol0b.</li>
+<li><strong>PR #206137</strong> Thanks @freeqaz-openai.</li>
+<li><strong>PR #210083</strong> Thanks @eleqtrizit.</li>
+<li><strong>PR #177372</strong> Thanks @MarMarLabs and @obviyus.</li>
+<li><strong>PR #166720</strong> Related #166651. Thanks @he-yufeng, @obviyus, and @juanmanuelramallo.</li>
+<li><strong>PR #186834</strong> Related #186753. Thanks @yousan, @obviyus, and @beezly.</li>
+<li><strong>PR #149336</strong> Related #149332. Thanks @dclosefuturex and @obviyus.</li>
+<li><strong>PR #208704</strong> Related #208675. Thanks @obviyus and @michaeljgood71.</li>
+<li><strong>PR #136782</strong> Authored by @steipete.</li>
+<li><strong>PR #196262</strong> Thanks @PollyBot13 and @sallyom.</li>
+<li><strong>PR #211225</strong> Thanks @obviyus.</li>
+<li><strong>PR #205301</strong> Thanks @obviyus.</li>
+<li><strong>PR #211239</strong> Thanks @obviyus.</li>
+<li><strong>PR #206905</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #188521</strong> Authored by @steipete.</li>
+<li><strong>PR #211242</strong> Thanks @obviyus.</li>
+<li><strong>PR #210246</strong> Thanks @KrishnaVarma024 and @vincentkoc.</li>
+<li><strong>PR #185310</strong> Related #185286. Thanks @ericcaiwx-star, @obviyus, and @WG-Mojo.</li>
+<li><strong>PR #196062</strong> Related #196061. Thanks @aatreya and @obviyus.</li>
+<li><strong>PR #156764</strong> Authored by @steipete.</li>
+<li><strong>PR #178852</strong> Authored by @steipete.</li>
+<li><strong>PR #205321</strong> Related #205277. Thanks @obviyus and @bpdhuyve.</li>
+<li><strong>PR #174809</strong> Thanks @eleqtrizit.</li>
+<li><strong>PR #205968</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #205871</strong> Thanks @fuller-stack-dev.</li>
+<li><strong>PR #204396</strong> Thanks @labishbardiya and @obviyus.</li>
+<li><strong>PR #182423</strong> Related #42803. Authored by @steipete. Thanks @Chowei11.</li>
+<li><strong>PR #176654</strong> Authored by @steipete.</li>
+<li><strong>PR #202277</strong> Thanks @ceckert and @vincentkoc.</li>
+<li><strong>PR #190812</strong> Related #187772. Thanks @hannnnn-l, @obviyus, and @scarabone.</li>
+<li><strong>PR #185568</strong> Thanks @obviyus.</li>
+<li><strong>PR #210350</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #187234</strong> Related #187221. Thanks @shakkernerd.</li>
+<li><strong>PR #198380</strong> Thanks @fuller-stack-dev.</li>
+<li><strong>PR #175948</strong> Authored by @steipete.</li>
+<li><strong>PR #186938</strong> Related #186918. Thanks @shakkernerd.</li>
+<li><strong>PR #208090</strong> Thanks @vyctorbrzezowski.</li>
+<li><strong>PR #194638</strong> Thanks @mmaps.</li>
+<li><strong>PR #190674</strong> Thanks @MertBasar0.</li>
+<li><strong>PR #194636</strong> Related #194621. Thanks @wr-web and @sennyhoney.</li>
+<li><strong>PR #187934</strong> Related #187903. Authored by @steipete. Thanks @gibranrubio.</li>
+<li><strong>PR #176831</strong> Authored by @steipete.</li>
+<li><strong>PR #181842</strong> Related #181810. Authored by @steipete. Thanks @nxmxbbd.</li>
+<li><strong>PR #204983</strong> Thanks @jalehman.</li>
+<li><strong>PR #175551</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #208193</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #208403</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #175686</strong> Authored by @steipete. Thanks @yxshee.</li>
+<li><strong>PR #179552</strong> Thanks @Patrick-Erichsen.</li>
+<li><strong>PR #190813</strong> Related #190460. Thanks @zhangguiping-xydt and @yetval.</li>
+<li><strong>PR #173795</strong> Thanks @obviyus.</li>
+<li><strong>PR #191224</strong> Related #191149. Authored by @steipete. Thanks @etzelm.</li>
+<li><strong>PR #192084</strong> Thanks @VACInc.</li>
+<li><strong>PR #183378</strong> Authored by @steipete.</li>
+<li><strong>PR #193179</strong> Thanks @obviyus.</li>
+<li><strong>PR #138688</strong> Authored by @steipete.</li>
+<li><strong>PR #171081</strong> Thanks @sallyom.</li>
+<li><strong>PR #198353</strong> Thanks @pgondhi987.</li>
+<li><strong>PR #200069</strong> Related #199439. Thanks @ericcurtin, @jalehman, and @hpyhandsome.</li>
+<li><strong>PR #187561</strong> Related #187359. Thanks @yousan, @obviyus, and @fonchaves.</li>
+<li><strong>PR #204554</strong> Thanks @pgondhi987.</li>
+<li><strong>PR #210112</strong> Thanks @eleqtrizit.</li>
+<li><strong>PR #206221</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #188010</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #206527</strong> Related #206524.</li>
+<li><strong>PR #184964</strong> Thanks @eleqtrizit.</li>
+<li><strong>PR #206815</strong> Related #206776. Thanks @obviyus and @davidzuluaga5.</li>
+<li><strong>PR #211174</strong> Related #211169. Thanks @daniel-lxs.</li>
+<li><strong>PR #175973</strong> Authored by @steipete.</li>
+<li><strong>PR #204672</strong> Related #202936. Thanks @SunnyShu0925 and @Wakko13.</li>
+<li><strong>PR #208598</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #201327</strong> Authored by @steipete.</li>
+<li><strong>PR #177130</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #203177</strong> Related #203124. Thanks @daniel-lxs.</li>
+<li><strong>PR #199918</strong> Authored by @steipete.</li>
+<li><strong>PR #194230</strong> Related #194208. Authored by @steipete. Thanks @GoatInAHat.</li>
+<li><strong>PR #178747</strong> Related #169842. Authored by @steipete. Thanks @libaojiang and @zhzgao.</li>
+<li><strong>PR #210342</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #210994</strong> Related #210939. Thanks @obviyus and @brandon-julio-t.</li>
+<li><strong>PR #204027</strong> Thanks @pgondhi987.</li>
+<li><strong>PR #211201</strong> Thanks @obviyus.</li>
+<li><strong>PR #186493</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #209217</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #187564</strong> Related #187519. Authored by @steipete. Thanks @RomneyDa.</li>
+<li><strong>PR #197819</strong> Authored by @steipete.</li>
+<li><strong>PR #183454</strong> Related #183416. Authored by @steipete. Thanks @lonexreb and @travellingsoldier85.</li>
+<li><strong>PR #208999</strong> Related #208904. Thanks @daniel-lxs and @anyech.</li>
+<li><strong>PR #187635</strong> Related #187613. Authored by @steipete. Thanks @McgAtom.</li>
+<li><strong>PR #183080</strong> Thanks @shakkernerd.</li>
+<li><strong>PR #173342</strong> Authored by @steipete.</li>
+<li><strong>PR #210414</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #211136</strong> Related #185303. Thanks @vyctorbrzezowski and @kitiyeung.</li>
+<li><strong>PR #145741</strong> Related #145636. Thanks @ZengWen-DT, @obviyus, and @bricelb.</li>
+<li><strong>PR #198145</strong> Authored by @steipete.</li>
+<li><strong>PR #204071</strong> Thanks @TheAngryPit.</li>
+<li><strong>PR #205749</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #172194</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #206228</strong> Related #206226. Thanks @hannnnn-l and @obviyus.</li>
+<li><strong>PR #166499</strong> Related #162714. Thanks @alkor2000, @jacobtomlinson, and @abacha.</li>
+<li><strong>PR #198996</strong> Thanks @RileyJJY.</li>
+<li><strong>PR #187429</strong> Thanks @Baumus and @obviyus.</li>
+<li><strong>PR #188256</strong> Thanks @Baumus and @obviyus.</li>
+<li><strong>PR #132296</strong> Related #132077. Thanks @obviyus and @etzelm.</li>
+<li><strong>PR #166329</strong> Related #166303. Thanks @obviyus and @etzelm.</li>
+<li><strong>PR #175101</strong> Authored by @steipete.</li>
+<li><strong>PR #204026</strong> Thanks @pgondhi987.</li>
+<li><strong>PR #179321</strong> Authored by @steipete.</li>
+<li><strong>PR #199930</strong> Related #199928. Thanks @kybrcore and @obviyus.</li>
+<li><strong>PR #208239</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #208401</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #198202</strong> Related #198189. Thanks @Marvinthebored and @obviyus.</li>
+<li><strong>PR #208793</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #208531</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #208971</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #209108</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #209058</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #210469</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #206385</strong> Related #206303. Thanks @name5566.</li>
+<li><strong>PR #208582</strong> Thanks @daniel-lxs.</li>
+<li><strong>PR #178757</strong> Authored by @steipete.</li>
+<li><strong>PR #192429</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #204444</strong> Thanks @pgondhi987.</li>
+<li><strong>PR #197191</strong> Related #195899. Thanks @bach205 and @obviyus.</li>
+<li><strong>PR #208821</strong> Thanks @leapdragon and @obviyus.</li>
+<li><strong>PR #192028</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #207441</strong> Related #146433. Thanks @ericcurtin, @jalehman, and @aniruddhaadak80.</li>
+<li><strong>PR #209693</strong> Related #209690. Thanks @saladinyao-cyber, @obviyus, and @aleps001.</li>
+<li><strong>PR #187382</strong> Authored by @steipete.</li>
+<li><strong>PR #179944</strong> Authored by @steipete. Thanks @DonnieFi and @vyctorbrzezowski.</li>
+<li><strong>PR #210230</strong> Thanks @fuller-stack-dev.</li>
+<li><strong>PR #182619</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #211065</strong> Related #211019. Thanks @obviyus and @davidzuluaga5.</li>
+<li><strong>PR #206988</strong> Thanks @obviyus.</li>
+<li><strong>PR #187489</strong> Thanks @VACInc.</li>
+<li><strong>PR #197547</strong> Thanks @LeizhenZhang.</li>
+<li><strong>PR #182399</strong> Authored by @steipete.</li>
+<li><strong>PR #198224</strong> Related #195431. Thanks @obviyus and @mdarapour.</li>
+<li><strong>PR #205443</strong> Related #205405. Thanks @e-jung.</li>
+<li><strong>PR #206218</strong> Related #206215. Thanks @DasX.</li>
+<li><strong>PR #183807</strong> Thanks @Mirr0ch1 and @obviyus.</li>
+<li><strong>PR #186977</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #192083</strong> Authored by @steipete.</li>
+<li><strong>PR #174973</strong> Related #174913. Authored by @steipete. Thanks @vishnusenthil-16.</li>
+<li><strong>PR #190571</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #198880</strong> Related #196381. Thanks @RomneyDa and @dananotech.</li>
+<li><strong>PR #206122</strong> Related #206097. Thanks @DonnieFi and @obviyus.</li>
+<li><strong>PR #207277</strong> Thanks @obviyus.</li>
+<li><strong>PR #210578</strong> Related #210502. Thanks @daniel-lxs and @obviyus.</li>
+<li><strong>PR #206806</strong> Thanks @VACInc.</li>
+<li><strong>PR #206782</strong> Thanks @VACInc.</li>
+<li><strong>PR #210583</strong> Related #210530. Thanks @daniel-lxs and @obviyus.</li>
+<li><strong>PR #177990</strong> Authored by @steipete.</li>
+<li><strong>PR #185569</strong> Authored by @steipete.</li>
+<li><strong>PR #197695</strong> Thanks @obviyus.</li>
+<li><strong>PR #208622</strong> Related #208339. Thanks @obviyus and @ezniumu.</li>
+<li><strong>PR #83004</strong> Related #82911. Thanks @joshavant and @joeykrug.</li>
+<li><strong>PR #172982</strong> Related #172877. Authored by @steipete. Thanks @Oldrich333.</li>
+<li><strong>PR #197590</strong> Related #197552. Thanks @wr-web and @primepal2.</li>
+<li><strong>PR #207417</strong> Authored by @steipete.</li>
+<li><strong>PR #187405</strong> Thanks @wr-web and @obviyus.</li>
+<li><strong>PR #180922</strong> Related #207683. Thanks @obviyus and @abacha.</li>
+<li><strong>PR #107735</strong> Related #102206. Thanks @joshavant and @solavrc.</li>
+<li><strong>PR #139037</strong> Thanks @hartmark and @obviyus.</li>
+<li><strong>PR #120056</strong> Related #116731. Thanks @NarahariRaghava and @warren2008-2020-spec.</li>
+<li><strong>PR #174951</strong> Thanks @obviyus.</li>
+<li><strong>PR #173855</strong> Authored by @steipete.</li>
+<li><strong>PR #205476</strong> Thanks @ederign and @obviyus.</li>
+<li><strong>PR #208674</strong> Related #208632. Thanks @daniel-lxs and @garrytan.</li>
+<li><strong>PR #208775</strong> Related #208632. Thanks @obviyus and @garrytan.</li>
+<li><strong>PR #211037</strong> Thanks @obviyus.</li>
+<li><strong>PR #180603</strong> Related #180602, #197181. Thanks @masatohoshino, @obviyus, and @Suiah98.</li>
+<li><strong>PR #149131</strong> Thanks @shakkernerd.</li>
+<li><strong>PR #198427</strong> Related #158421. Thanks @obviyus, @alkor2000, and @HerbertHuerto.</li>
+<li><strong>PR #178053</strong> Authored by @steipete.</li>
+<li><strong>PR #172669</strong> Authored by @steipete.</li>
+<li><strong>PR #108457</strong> Related #108445. Authored by @steipete.</li>
+<li><strong>PR #109147</strong> Authored by @steipete.</li>
+<li><strong>PR #108543</strong> Related #108535. Authored by @steipete.</li>
+<li><strong>PR #112663</strong> Authored by @steipete.</li>
+<li><strong>PR #110392</strong> Authored by @steipete.</li>
+<li><strong>PR #161219</strong> Authored by @steipete.</li>
+<li><strong>PR #114063</strong> Authored by @steipete.</li>
+<li><strong>PR #123349</strong> Authored by @steipete.</li>
+<li><strong>PR #168094</strong> Authored by @steipete.</li>
+<li><strong>PR #134737</strong> Thanks @LeizhenZhang and @obviyus.</li>
+<li><strong>PR #130003</strong> Related #129906. Authored by @steipete.</li>
+<li><strong>PR #135911</strong> Authored by @steipete.</li>
+<li><strong>PR #162301</strong> Authored by @steipete.</li>
+<li><strong>PR #162177</strong> Thanks @jalehman.</li>
+<li><strong>PR #121157</strong> Authored by @steipete.</li>
+<li><strong>PR #158113</strong> Authored by @steipete.</li>
+<li><strong>PR #138694</strong> Authored by @steipete.</li>
+<li><strong>PR #119607</strong> Thanks @fuller-stack-dev.</li>
+<li><strong>PR #110372</strong> Authored by @steipete.</li>
+<li><strong>PR #134003</strong> Authored by @steipete. Thanks @edenfunf and @obviyus.</li>
+<li><strong>PR #161124</strong> Authored by @steipete.</li>
+<li><strong>PR #164744</strong> Authored by @steipete.</li>
+<li><strong>PR #146732</strong> Authored by @steipete.</li>
+<li><strong>PR #163264</strong> Authored by @steipete.</li>
+<li><strong>PR #162227</strong> Authored by @steipete.</li>
+<li><strong>PR #146792</strong> Related #146692. Authored by @steipete. Thanks @desksk.</li>
+<li><strong>PR #198645</strong> Authored by @steipete.</li>
+<li><strong>PR #198653</strong> Authored by @steipete.</li>
+<li><strong>PR #206570</strong> Related #206556, #206708. Thanks @stealthybear, @obviyus, and @Nocha12.</li>
+<li><strong>PR #186430</strong> Related #186428. Thanks @yousan and @obviyus.</li>
+<li><strong>PR #192546</strong> Authored by @steipete. Thanks @vincentkoc.</li>
+<li><strong>PR #194492</strong> Authored by @steipete.</li>
+<li><strong>PR #176578</strong> Authored by @steipete.</li>
+<li><strong>PR #195331</strong> Authored by @steipete.</li>
+<li><strong>PR #206439</strong> Related #135955. Thanks @JD8855122.</li>
+<li><strong>PR #175733</strong> Authored by @steipete. Thanks @enki.</li>
+<li><strong>PR #176296</strong> Thanks @obviyus.</li>
+<li><strong>PR #208357</strong> Thanks @obviyus.</li>
+<li><strong>PR #199689</strong> Thanks @kitiyeung.</li>
+<li><strong>PR #195291</strong> Authored by @steipete.</li>
+<li><strong>PR #201086</strong> Related #200590. Thanks @ruel225, @vincentkoc, and @inercia.</li>
+<li><strong>PR #191632</strong> Thanks @Decent9967.</li>
+<li><strong>PR #176274</strong> Authored by @steipete.</li>
+<li><strong>PR #198132</strong> Related #198130. Thanks @EmilienM and @sallyom.</li>
+<li><strong>PR #184359</strong> Related #184358. Thanks @guhyun9454.</li>
+<li><strong>PR #185750</strong> Related #185712. Thanks @geomagilles and @obviyus.</li>
+<li><strong>PR #205743</strong> Thanks @fuller-stack-dev.</li>
+<li><strong>PR #196278</strong> Thanks @joshavant.</li>
+<li><strong>PR #186871</strong> Related #186817. Authored by @steipete. Thanks @SunnyShu0925.</li>
+<li><strong>PR #172857</strong> Authored by @steipete.</li>
+<li><strong>PR #205011</strong> Related #204834. Thanks @SunnyShu0925 and @yasharne.</li>
+<li><strong>PR #185561</strong> Authored by @steipete.</li>
+<li><strong>PR #206399</strong> Related #206121. Thanks @daniel-lxs and @alexph-dev.</li>
+<li><strong>PR #204896</strong> Thanks @jalehman.</li>
+<li><strong>PR #208435</strong> Thanks @obviyus.</li>
+<li><strong>PR #142746</strong> Related #142616. Thanks @ruel225, @obviyus, and @KevinAmmerman.</li>
+<li><strong>PR #207080</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #187633</strong> Thanks @VACInc.</li>
+<li><strong>PR #198029</strong> Thanks @jason-allen-oneal and @obviyus.</li>
+<li><strong>PR #176964</strong> Related #176944. Thanks @Marvinthebored, @Peetiegonzalez, and @obviyus.</li>
+<li><strong>PR #177763</strong> Authored by @steipete.</li>
+<li><strong>PR #197108</strong> Related #197024. Thanks @harjothkhara, @obviyus, and @migelizaga-rgb.</li>
+<li><strong>PR #204751</strong> Related #204649. Thanks @obviyus.</li>
+<li><strong>PR #211205</strong> Thanks @obviyus.</li>
+<li><strong>PR #206403</strong> Thanks @obviyus.</li>
+<li><strong>PR #208578</strong> Thanks @obviyus.</li>
+<li><strong>PR #122909</strong> Authored by @steipete.</li>
+<li><strong>PR #133076</strong> Related #131553. Authored by @steipete.</li>
+<li><strong>PR #175845</strong> Thanks @enki.</li>
+<li><strong>PR #184030</strong> Related #155707. Authored by @steipete. Thanks @ghowkay.</li>
+<li><strong>PR #208294</strong> Related #208293. Thanks @brandon-julio-t and @obviyus.</li>
+<li><strong>PR #176862</strong> Authored by @steipete.</li>
+<li><strong>PR #204900</strong> Related #204846. Thanks @shu-chen-dot-ca, @obviyus, and @DougButdorf.</li>
+<li><strong>PR #205787</strong> Related #205781. Thanks @hannesrudolph.</li>
+<li><strong>PR #199039</strong> Related #198970. Thanks @MoerAI, @obviyus, and @sangwf.</li>
+<li><strong>PR #207806</strong> Thanks @vyctorbrzezowski.</li>
+<li><strong>PR #182867</strong> Thanks @LeoStehlik.</li>
+<li><strong>PR #182435</strong> Related #142003. Authored by @steipete. Thanks @mick-lu-lingyue.</li>
+<li><strong>PR #208391</strong> Thanks @VACInc.</li>
+<li><strong>PR #206672</strong> Thanks @vincentkoc.</li>
+<li><strong>PR #176403</strong> Authored by @steipete.</li>
+<li><strong>PR #206390</strong> Thanks @obviyus.</li>
+<li><strong>PR #205380</strong> Related #205211. Thanks @xilopaint and @obviyus.</li>
+<li><strong>PR #208576</strong> Related #208410. Thanks @daniel-lxs and @monxas.</li>
+<li><strong>PR #211269</strong> Thanks @obviyus.</li>
+<li><strong>PR #211276</strong> Thanks @obviyus.</li>
+<li><strong>PR #211261</strong> Thanks @obviyus.</li>
+<li><strong>PR #206529</strong> Thanks @freeqaz-openai.</li>
+<li><strong>PR #210943</strong> Thanks @RomneyDa.</li>
+</ul>
+<h3>Release verification</h3>
+<ul>
+<li>npm package: https://www.npmjs.com/package/openclaw/v/2026.10.35</li>
+<li>registry tarball: https://registry.npmjs.org/openclaw/-/openclaw-2026.10.35.tgz</li>
+<li>integrity: <code>sha512-HJUAz6OeMrpeBVR+ERQqDM0yFBrIJX67RBLi/OKZyaap+TssZrcs3ziHsTIEpUogKBrnrTI2Z2Pi3dvt3hOFpw==</code></li>
+<li>release SHA: <code>eff307fab400f14a0021b55edf63401d748cd5a7</code></li>
+<li>full release CI report: https://github.com/openclaw/releases/blob/main/evidence/2026.10.35/release-evidence.md</li>
+<li>release publish: https://github.com/openclaw/openclaw/actions/runs/47481683191</li>
+<li>npm preflight: https://github.com/openclaw/openclaw/actions/runs/47392262535</li>
+<li>full release validation: https://github.com/openclaw/openclaw/actions/runs/47456445748</li>
+<li>plugin npm publish: https://github.com/openclaw/openclaw/actions/runs/47483659953</li>
+<li>ClawHub: not published for extended-stable releases.</li>
+<li>OpenClaw npm publish: https://github.com/openclaw/openclaw/actions/runs/47478445270/attempts/1</li>
+<li>npm Telegram beta E2E: not supplied</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.35" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="kajisho5/ffmpeg-skill">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/kajisho5/ffmpeg-skill" rel="noopener noreferrer">kajisho5/ffmpeg-skill <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v4.40.9</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T21:39:05Z">2026-12-05T21:39:05Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p><em>Automated release: version and notes generated from pull requests merged since 4.40.8.</em></p>
+<h3>Added</h3>
+<ul>
+<li>Pin the cached Android screen recording and check its decoded frame intervals in an optional offline release check. (#851)</li>
+<li>test: check a cached Android recording with variable frame intervals (#874)</li>
+</ul>
+<h2>What's Changed</h2>
+<ul>
+<li>test: check a cached Android recording with variable frame intervals by @rayw-lab in https://github.com/kajisho5/ffmpeg-skill/pull/874</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/kajisho5/ffmpeg-skill/compare/v4.40.8...v4.40.9</p>
+
+    <p class="release-link"><a href="https://github.com/kajisho5/ffmpeg-skill/releases/tag/v4.40.9" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="herdrdev/herdr">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/herdrdev/herdr" rel="noopener noreferrer">herdrdev/herdr <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 prerelease</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="true">
+  <summary>
+    <span class="release-title"><span class="release-tag">preview-2026-12-05-47171967debc</span><span class="release-name">Preview build 2026-12-05-47171967debc</span></span>
+    <span class="release-meta"><span class="badge prerelease">Prerelease</span><time datetime="2026-12-05T21:06:08Z">2026-12-05T21:06:08Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>Preview build 2026-12-05-47171967debc</p>
+<p><a href="https://github.com/herdrdev/herdr/compare/v0.9.0...47171967debcccb0d1997e645df6247261b3cbaa">View changes</a></p>
+
+    <p class="release-link"><a href="https://github.com/herdrdev/herdr/releases/tag/preview-2026-12-05-47171967debc" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="redhat-et/ripwire">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/redhat-et/ripwire" rel="noopener noreferrer">redhat-et/ripwire <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.7.1</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T21:05:36Z">2026-12-05T21:05:36Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>[0.7.1] — 2026-12-05</h2>
+<p><strong>ripwire 0.7.1 is about answers meant to spare an agent its follow-on calls, a quality gate that sees coupling, and fewer processes and passes per call.</strong> A <code>--for</code> lookup question is now answered by the verb that settles it, on the subject the question names; an exact answer says it is complete; page 1 is capped by question class and held under an agent's inline limit. Per answer, that is fewer bytes where the question allows it: a lookup's page 1 is about half the size (-50.8 % on the lookup questions of our 130-question development set, every graded item kept), a question that names one symbol gets about 1-2 KB, and a whole-repo orient question about 4.5 KB instead of about 15 KB. These are per-answer numbers, not session savings: an answer is only part of what an agent reads in a session, and the saving we expect in a session comes mostly from the searches and file reads it no longer makes after a complete answer. We measure that in full sessions after this release. Release against release on llvm-project (Release + LTO + PGO, one machine), a cold index takes 20.8 s instead of 28.9 s (-28 %; -38 % without writing the cache).</p>
+<p>136 pull requests since 0.7.0: 104 merged on main (#694 to #995), the 17 that the train-071 landing train (#984) carried, and the 15 that train-072 (#995) carried. What a user sees (each entry below states its own measurement and its floors; the README's comparison tables are re-measured separately and are not restated here):</p>
+<ul>
+<li><strong>Answers that settle the question.</strong>
+<ul>
+<li><code>--for</code> routes a lookup question by its subject: &quot;where is <code>X</code> defined&quot; to <code>--defs</code> (every definition the name binds, with its file and line), a quoted text to <code>--grep</code>, and the who-calls, what-breaks and dead-code routes take the subject the question names. Page 1 names that subject (<code>subject=</code>); <code>--qsubject=report</code> keeps the earlier routing and <code>--qsubject=off</code> turns both off.</li>
+<li>A question that names one symbol gets a named-location answer of about 1-2 KB (<code>shape=&quot;tiny&quot;</code>, <code>RIPWIRE_TINY_SHAPE=0</code> turns it off, #742); a whole-repo orient question gets the directory skeleton on page 1, about 4.5 KB instead of about 15 KB of ranked rows.</li>
+<li><code>--callers</code>, <code>--defs</code> and <code>--grep</code>, and the callers and definitions blocks of <code>--for</code>, grade whether they hold the whole set (<code>set=&quot;exact&quot;</code>, or <code>set=&quot;floor&quot;</code> with <code>why=</code>); an exact answer says so in words (<code>stop=</code>) and leaves out what reads as &quot;keep looking&quot;; <code>--impact</code> says how far it provably covers (<code>covered_d=</code>, <code>stop=</code>); a <code>--defs</code> row carries its signature (<code>sig=</code>), and <code>RIPWIRE_DEFS_DECL=typed</code> adds the declaration and one type hop (off by default).</li>
+<li>Page sizes: a paged page 1 obeys the <code>budget_bytes=</code> it states; a lookup's page 1 is capped at 7,000 B (page-1 bytes -50.8 % on the dev-130 set, every graded item kept); a <code>--legend=full</code> answer pages at 28,000 B when stdout is not a terminal (13 of 15 measured answers had reached the agent only as a preview); the default page 1 carries a core legend and more rows, and lists where the question's own words occur. <code>--callers=FILE</code>, <code>--defs=FILE</code> and a Go receiver spelling are answered in the call that missed.</li>
+<li>An exploratory <code>--for</code> question (how something works, what to change) gets a page 1 capped at 10,000 B, and the cap cuts in a question-led order. Page-1 bytes fall 33.1 % against the uncapped page on the 171 exploratory dev rows (median 15,225 B to 9,980 B). A page over the cap swaps the core legend for a pointer and bodies for pointer rows first; if it still has to cut rows, it keeps the rows for files the page already names and files where the question's words occur, then the rest in rank order, and moves the question-sites block to page 2 (<code>deferred=&quot;qs&quot;</code>). 120 of the 171 rows are complete on page 1 (123 uncapped); three (cu-02, cu-12, cu-19) lose one item from page 1, each back within one or two <code>next=</code> calls (0.05 extra calls per question); 138 of 171 are complete with continuations, the same as uncapped. One row, mf2-nest-07, is graded wrong on page 1 under every capped arm and is complete on page 2. <code>RIPWIRE_EXPLORATORY_CAP=0</code> turns the cap off, <code>RIPWIRE_CAP_ORDER=0</code> turns the order off (<code>RIPWIRE_EXPLORATORY_CAP=12000</code> with it gives the 12,000 B plain cut). <code>src/forpagebudgetswitch.h</code> <code>kExploratoryCapBytes</code>, <code>src/foranswerfirst.h</code> <code>capOrderTail</code>.</li>
+<li>One-subject questions get more of the 7,000 B lookup page: one code-shaped name asked for its definition, its callers, what breaks if it changes, or only the name (<code>src/lookupgate.h</code>). 10 dev rows move, page-1 bytes 145,836 B to 69,353 B, no complete row lost; 9 of 106 real exploratory agent calls would move. A question with two wh-words, a how/why/trace word, an import form or an add request stays exploratory and is not routed to <code>--defs</code>; a routed where-defined answer says <code>stop=</code> only on a one-part question. <code>RIPWIRE_LOOKUP_WIDEN=0</code> restores the old answers byte for byte.</li>
+<li>Spelling <code>--legend=compact</code> (or <code>--legend=dict</code>) gets the same <code>--for</code> page 1 as the flagless call, byte for byte, with its core legend and class cap. 75 of 117 real agent <code>--for</code> calls spelled it, so before this the lookup cap never fired on a real lookup. <code>--legend=last</code> keeps its whole legend under the cap; only <code>--legend=full</code> opts out.</li>
+<li>The default (compact) legend defines only what the page prints: a <code>set=&quot;exact&quot;</code> page carries the exact reading, not the floor one; <code>bodyless=1</code>, <code>hop_tested=</code> and the map's module-scope and C++/Go row-kind comments ride only when a row prints them. The honesty readings stay on every page; <code>--legend=full</code> is byte-identical.</li>
+</ul>
+</li>
+<li><strong>Smaller answers from the navigation verbs.</strong>
+<ul>
+<li><code>--expand=NAME</code> on one definition over 80 lines serves a window: lines 1-40, then its branch, loop, return, throw/raise, yield and <code>#if</code> lines, its nested definition heads and the last line, each elided run one <code>... lines A-B elided</code> line. The body carries <code>win=&quot;K/T&quot;</code> and a <code>next=</code> that prints lines 41-T; the root's <code>full_next=</code> prints every body whole. Median answer 9,490 B to 8,148 B (-14.1 %), p90 17,592 B to 13,974 B (-20.6 %) on 40 symbols across ripwire, simplejson and a JavaScript package; every other answer is byte-identical. Why: agents piped 41 of 93 <code>--expand</code> answers through <code>head</code>. A branch without a keyword (<code>?:</code>, a dispatch table) is elided like any other line.</li>
+<li>A cut <code>--impact</code> page keeps rows 1-10 in full and names rows 11-40 as one <code>&lt;t p=&quot;FILE&quot; sym=&quot;name:L,…&quot;/&gt;</code> row per file. Only page 1 folds (no <code>--offset</code>, no <code>--limit</code>); every <code>--offset</code> page is unfolded. -10.1 % of <code>--impact</code> bytes on 60 pages across simplejson, mancode and ripwire (median 10,364 B to 8,986 B), with every function name, line and file kept and <code>stop=</code> unchanged on all 60. The pointer rows drop each row's <code>d=</code>, <code>tested=</code>, <code>test=</code>, <code>via=</code> and <code>of_def=</code>; the root's <code>rows_next=</code> is the one pasteable call that serves them as full rows (<code>--impact=X --limit=30 --offset=10</code>), and <code>RIPWIRE_IMPACT_PTR=0</code> turns the fold off. The MCP <code>impact</code> tool follows the same rule.</li>
+<li>A cut <code>--uses</code> or <code>--graph-query</code> page now carries <code>next=</code>, the one pasteable call for the next page (<code>--uses=SYM --offset=K</code>, <code>--graph-query=EXPR --offset=K</code>, keeping a spelled <code>--limit</code> and <code>--top-k</code>, <code>--format=columnar</code> and the crawl-scope flags), as <code>--callers</code>, <code>--impact</code> and <code>--grep</code> already did. The <code>--graph-query</code> grammar takes single-quoted literals, so the call pastes as printed. The MCP <code>uses</code> tool carries the same <code>next=</code>. Any page that is not cut, and <code>--json</code>, are byte-identical.</li>
+</ul>
+</li>
+<li><strong>The text an agent re-reads every request.</strong>
+<ul>
+<li>A Claude Code install registers the session-start workflow hook by default (<code>--no-hook-workflow</code> skips it, <code>RIPWIRE_WORKFLOW_HOOK=0</code> turns it off), and the workflow text asks for the user's question word for word and single-quotes its command templates, so a <code>$(...)</code> an agent pastes stays text; the hook names the lines of a ripwire-ranged file on its first whole-file Read; the skill bodies are 14 % shorter and the CLAUDE.md block is shorter; <code>ripwire wrap claude</code> starts a new CLAUDE.md with an <code>@AGENTS.md</code> import, so Claude Code still loads the repository's AGENTS.md.</li>
+<li>The workflow text opens with &quot;ripwire is on PATH: no --version or which check.&quot;: 15 of 153 measured sessions spent a whole request, about 32K tokens, on <code>ripwire --version</code> or <code>which ripwire</code> before their first real call. The hook speaks only when <code>ripwire</code> is on PATH, so the claim holds whenever the text arrives.</li>
+<li>It also tells agents to quote their own globs under zsh (<code>grep -r --include='*.h'</code>, <code>find -name '*.py'</code>): an unmatched glob aborts the whole chained command, which happened 1,215 times in 609 of 1,243 measured sessions (49 %), about 0.87 % of all session cost. The workflow text is 1,881 B (1,711 B in 0.7.0) and is re-sent with every request. The probe and glob-failure rates after the change are not measured yet.</li>
+<li>The MCP tool list is 180 B shorter (<code>tools/list</code> 40,163 B to 39,983 B, descriptions only; every schema byte-identical), and <code>quality_baseline</code> says its snapshot covers every kind except coupling.</li>
+</ul>
+</li>
+<li><strong>Speed.</strong>
+<ul>
+<li>Release against release (0.7.0 and 0.7.1 each built Release + LTO + PGO, one machine, 2026-12-05; full tables in <a href="docs/EVALS.md#2c-ripwire-071-against-070-measured-2026-12-05">docs/EVALS.md §2c</a>): llvm-project cold index 28.9 s to 20.8 s (-28 %; -38 % without writing the cache); the first question after an index about twice as fast (llvm-project 35.6 s to 16.6 s); a warm <code>--for</code> 39-49 % faster; <code>--quality-delta</code> 6-23 % slower warm because it is doing more (coupling, api-surface in every language, tangle); index-time peak memory 15-19 % higher on envoy and vscode (the resolve pool adds a worker only while the memory limit leaves room for it), while llvm-project's whole-session peak falls from 5.1 GB to 4.6 GB.</li>
+<li>The call-graph build resolves references on up to eight worker threads, capped by the memory they would cost: llvm-project (about 80,600 of its 180,650 git files parsed) cold index 29.55 s to 18.55 s (-37.2 %) and peak resident 3.711 GiB to 4.653 GiB (+25.4 %), Release + LTO + PGO, medians of six runs; the answers are byte-identical from 1 to 18 workers, warm runs are unchanged, and <code>RIPWIRE_RESOLVE_THREADS=1</code> runs one worker.</li>
+<li>Fewer git process starts. Every one-shot verb that indexes the working tree asks each git fact once (not yet the <code>--quality-delta=A..B</code> range form, <code>--index-out</code> or the CLI edit verbs): <code>--for</code> starts 11 git processes cold instead of 15 on ripwire's own tree, <code>--merge-scout</code> 16 instead of 20 (<code>RIPWIRE_NO_GIT_MEMO=1</code> turns it off). Wall time on a loaded 16 GB Apple M2 (Release + LTO, five interleaved runs each): a cold <code>--for</code> on ripwire's own tree 8.0 s to 6.2 s, and a warm <code>--merge-scout</code> 16.4 s to 12.8 s; most other verbs moved within noise, and each git process saved is worth more on a busier machine. A bare <code>--quality-delta</code> starts 15 cold instead of 23 and 11 warm instead of 18 on restic, and overlaps the HEAD archive with the ingest (#980). A warm <code>--for</code> starts one git process instead of seven. Output is byte-identical in each.</li>
+<li>Super-linear scans made linear, measured in counted steps and instructions retired rather than wall clock (the host was loaded): four rescans in <code>--quality-delta</code> (the largest was 18.3 % of the verb's instructions on its 4,000-site driver; output byte-identical), and two nested ingest scans that now answer from a hash (2.98-3.00 % fewer instructions on angular's minified bundle, 1.58-1.62 % on cpython's <code>executor_cases.c.h</code>).</li>
+<li>A served warm <code>--for</code> no longer re-reads the corpus (llvm-project 5.02 s to 4.00 s on an M5 Pro, Release without PGO), and the literal scan behind <code>--grep</code> finds a pattern 2-9x faster.</li>
+<li>Warm answers are gated never to mix revisions: right after a file is renamed, moved or deleted, a symbol is renamed or lines shift, the CLI warm snapshot and a long-lived MCP server answer <code>--for</code>, <code>--callers</code>, <code>--defs</code> and <code>--impact</code> byte-identically to a cold build (2,880 answers probed, 0 mixed, 0 stale; <code>test/warmrevcheck.sh</code>).</li>
+</ul>
+</li>
+<li><strong>Quality-delta (<code>--quality-delta</code>).</strong>
+<ul>
+<li><code>coupling</code> is the fourteenth kind, class first (<code>cbo=</code>, <code>rfc=</code>, then file and directory): growth is reported and a new import cycle gates (#845). There is nothing to configure. A Python import under <code>if TYPE_CHECKING:</code> or in a function body closes no new cycle (<code>coupling_deferred_edges=N</code>); on textual it set aside 16 of the 42 new-cycle flags in the coupling backtest, and all 12 of those that were labeled were noise.</li>
+<li>api-surface reads every code language this build parses but Protobuf, not only C/C++ headers; a row gates for C/C++/Objective-C (CUDA, Metal), TypeScript/JavaScript and C#, and is <code>sev=&quot;minor&quot;</code> elsewhere until each language's precision is measured.</li>
+<li><code>tangle</code> gates a new, crossing or growing tangle; Lua gets <code>steer=</code> (#960) and essential complexity (#972).</li>
+<li>Fewer rows that say what the code does not do: a braceless nested <code>if</code> nests, <code>default:</code> is no cyclomatic decision, one clone or one line makes one row; overlapping exact and near clone reports merge, and clone rows carry <code>sim=</code> and <code>cover=</code> (#809); a dead-code row no longer gates on an untouched file because a script in another language stopped calling the same name (#955). New defect shapes: <code>borrowed-verdict</code>, <code>zero-evidence</code> and <code>count-drift</code>.</li>
+<li>A clone row gives every member's <code>path:line</code> (<code>at=</code>) and, on a reuse row, the reused helper's name (<code>helper=</code>), so an agent opens each copy without a grep per member; each member is judged by its own body, so C++ overloads that share a name are told apart (#996 follow-up). A reuse row of a two-member group in one-word files is 48 B longer.</li>
+<li>cx, ccx and nest count the same logic the same way in 15 languages (Python, TypeScript, JavaScript, Java, C++, C#, Go, Rust, Kotlin, Swift, Ruby, PHP, Lua, Elixir and Clojure; one convention beside <code>isDecisionType</code> in <code>src/ingest_metrics.h</code>): the same three-case switch plus <code>if (a &amp;&amp; b)</code> used to score from cx 2 (Swift) to cx 7 (Rust). Numbers rise for switch-heavy Python, TypeScript/JavaScript, Java and Swift code and for <code>??</code>: 12.7 % to 24.6 % of functions move on three Python/TypeScript corpora, C/C++ 0 of 4,601. Both trees are counted the same way, so an untouched function never gains a row; a touched one may cross the bar partly through the new counting. Dart and GDScript are unchanged. Gate: <code>test/cxparitycheck.sh</code>.</li>
+</ul>
+</li>
+<li><strong>Languages and fixes.</strong> <code>--lego</code> reads a Go interface's method contract (#404); route registrations are captured by the tags queries, so a Hono or Koa server registers its routes (#516); a Swift <code>@main</code> type is a program entry (#486); the call that is the whole body of a Clojure <code>#(f %)</code> is recorded (#747); a Rust turbofish call is a call; <code>--scan-skills</code> net-exfil names the host a literal curl URL sends to (#353); source builds on AppleClang 16 (#854); a Java enhanced <code>for</code> counts in cx, ccx, nest and ev (#993), and a Ruby block is a nesting level (#965), so those metrics rise on methods built that way (not measured on a corpus).
+<ul>
+<li>Clojure control forms count in the control metrics (#997, closes #874), and the cx-parity convention applies on top of them (<code>and</code>/<code>or</code>, <code>catch</code>, <code>for</code> as a comprehension, <code>cond-&gt;</code> arms).</li>
+<li><code>--dump-graph --role=import</code> prints the whole file-to-file import graph that <code>--deps</code> and <code>--arch</code> count as one uncapped, versioned JSON document for a tool: no ranking, no cap, no paging. A run that cannot emit the whole document exits 1 with nothing on stdout; <code>languages</code> says per language whether edges were resolved (Go, Java and Swift are <code>unmeasured</code>, not zero). <code>--role=call</code> and <code>--role=all</code> parse and refuse until call edges land (#986, thanks @jflowers).</li>
+<li><code>--defs</code> reads an uninitialised CUDA <code>__constant__</code> variable (and an indexed <code>__device__</code> or <code>__managed__</code> one) as a definition, not <code>decl_only=&quot;1&quot;</code>: on NVIDIA/cuda-samples that was every <code>--defs=cudaParams</code> and <code>--defs=c_Kernel</code> row. <code>extern __constant__</code> stays a declaration; only CUDA rows change.</li>
+</ul>
+</li>
+</ul>
+<p>Thanks to @toasterbook88 (the net-exfil analysis: #353), @sharmis-tp (Go <code>--lego</code> contract: #404), @SeddonShen (route captures and Swift <code>@main</code>: #516, #486), @THEjacob1000 (merged clone reports: #809), @thebrownhuman (the steering-locals walk for Lua: #960), @HelloItsJustin (Lua essential complexity and the Clojure control forms: #972, #997), @pt-act (the cross-language dead-code report and bisect behind #955, the langfacts slice 6d, the audit regression gate, the ack clean-up after #955: #939, #903, #940, #840, #992), @IG-ABHINAV (Clojure <code>#(f %)</code>: #747), @Aadithya-kl (the fuzz sweep read from CMake: #771), @asxxb (the AppleClang 16 build: #854), @jflowers (the Bash scope-fold rows and <code>--dump-graph --role=import</code>: #738, #986), @inverteum (Java enhanced <code>for</code>: #993), @rdxrahul12 (Ruby block nesting: #965) and @shmuelremax870-dot (the near-clone wrapper report and its patch: #996).</p>
+<hr />
+<p>Every entry of this release, with its measurement and its floors, is in <a href="https://github.com/redhat-et/ripwire/blob/d0d7aabfa8251b7c3dba4806d5b1a162a3c24fbf/CHANGELOG.md">CHANGELOG.md</a>.</p>
+<h2>What's Changed</h2>
+<ul>
+<li>docs(readme): the field report's bottom line shows; the full report stays behind a click by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/733</li>
+<li>fix(tidy): the 31 non-swappable #681 clang-tidy rows — 21 fixed byte-identical, 10 baselined by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/734</li>
+<li>fix(for): an apply/invoke word led by &quot;how do|does|did&quot; is not a where-used cue (R1) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/736</li>
+<li>fix(flags): Bash scope honesty and oversize-file disclosure (#699, #700, #701) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/720</li>
+<li>fix: CodeRabbit's six #693 findings (order-free walk stats, disclosed alias depth cut, watchdog sampling failure) + oneside unsigned wrap by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/694</li>
+<li>CALLERS-TWO-COPY-BIND: --callers binds the source copy of a two-copy method and names the copy by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/735</li>
+<li>docs(readme): shorter Latest line and field report summary by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/737</li>
+<li>foranswerfirst: a small subject --callers answer goes ahead of &lt;tail&gt; by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/739</li>
+<li>scan-skills: net-exfil names the host a literal curl URL sends to (dest=, owner=); a credential sent to a literal local host is WARN (#353) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/722</li>
+<li>hooks: the Claude Code SessionStart primer skips a block CLAUDE.md already holds by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/744</li>
+<li>for: θ11 question-sites block inside page 1's root, behind RIPWIRE_THETA11=1 (default OFF) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/746</li>
+<li>θ17: RIPWIRE_BODIES_EDIT — an edit task's top-file bodies become act ranges (default off) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/745</li>
+<li>for: the default page 1 carries the core legend and refills with rows (θ5) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/740</li>
+<li>ratchet E0 step 1: the ASCII case folds share strkern's lowerFoldedEquals by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/749</li>
+<li>refactor: GE train 3 — run-qd, capture tags, serialize and lexical tiers as named steps, plus a stricter tangle gate (answers byte-identical) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/721</li>
+<li>warmsnap: key --ignore-tests and the build that wrote the snapshot (0.7.1) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/751</li>
+<li>for: file-gap ground for confidence=high; edit-file body form on by default (RIPWIRE_ROUTING=0 off) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/753</li>
+<li>ingest: one build writes one warm snapshot, however its parse pool was scheduled (DET-INCLUDES) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/760</li>
+<li>TANGLE-RULE: cap the tangle score at its worst block plus cross locals (R-D) + QD-RATCHET-BASE one rule by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/743</li>
+<li>perf(verbfs): a served --for answers its literal scan, clone pass and manifest probe from a per-index record by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/754</li>
+<li>perf(gitstamp): a warm --for starts one git process instead of seven by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/752</li>
+<li>perf(warmsnap): a served run skips re-reading config files whose settled signature is unchanged by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/755</li>
+<li>docs(lineage): refresh LINEAGE against the 2026-11-26 audits; scope readmedriftcheck H2 to Work cells by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/767</li>
+<li>perf(verbfs): a served --for answers QMetrics and the purity mask from a per-index record by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/756</li>
+<li>docs: refresh the counts snapshot (gates.scripts 912 -&gt; 924) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/799</li>
+<li>docs(prompts): every prompt re-checked against main; eight kits solved, a kit for the slice issues by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/761</li>
+<li>skills: shorter SKILL.md bodies against current Agent Skills guidance, routing unchanged by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/762</li>
+<li>train/m5-1126-1: #757 slotreg persist, #794 warm snapshot serves call 2, #791 narrow index base by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/802</li>
+<li>fix(warmsnap): from a fresh cache, call 2 is served (cold run records; NUL-byte files no longer force a re-parse) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/794</li>
+<li>GE3-FOLLOWUP: shell_cut legend, CDATA-aware &lt;graph&gt; pad, stale qd example legends (CodeRabbit #721) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/808</li>
+<li>train/m5-1126-2: #766 #779 #781 hooks, #768 eval accounting, #773 no-cache evict, #785 whereis no graph by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/804</li>
+<li>fix(hooks): the tool-call router hook no longer auto-approves the call it comments on by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/766</li>
+<li>agentloop: cache-split cost accounting, pass^k, and a history-leakage gate by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/768</li>
+<li>fix(cache): a --no-cache run no longer evicts other roots' cache blobs by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/773</li>
+<li>WHEREIS-NO-GRAPH: --whereis skips the call-graph build it never reads by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/785</li>
+<li>--for: tiny named-location answer with an edges line (default on; RIPWIRE_TINY_SHAPE=0 turns it off) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/742</li>
+<li>qd defect-shape: zero-evidence and count-drift facets (report-only, default on) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/750</li>
+<li>strkern: rw::strkern::find, the first/last-byte string find; the literal scan uses it by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/795</li>
+<li>strkern-adopt: ciFindLiteral and five sites on the strkern kernels by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/798</li>
+<li>ONE-PARSE: one parse cache blob serves both verb classes (#729 stage 1, cache 56) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/819</li>
+<li>docs: the PGO figure names the build it is measured against, in the table and in the prose by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/823</li>
+<li>perf(mcp): the at= stamp's two small git answers come from the STAMP record by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/829</li>
+<li>for: define a module-scope owner that only the tail (or a later page) prints by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/830</li>
+<li>train/m5-1126-4: #777 history honesty, #786 pack-task partners, #796 co-change floor, #803 situ bulk by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/812</li>
+<li>fix(legend,arch): tested= reads reached-not-asserted, cbo= reads out-coupling, --arch says UNKNOWN over unread files by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/770</li>
+<li>history: leave bot commits out of churn and co-change; an exact move is no churn by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/777</li>
+<li>fix(objc++): a std::-qualified .mm call takes the std guard by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/778</li>
+<li>fix(batch): the CLI --batch pages under the output ceiling by whole &lt;q&gt; sub-answers by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/780</li>
+<li>ci(gates): binoverridecheck and mcpframehonestycheck never share a shard; binoverridecheck dispatches longest-first by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/782</li>
+<li>fix(mcp): an edit on a non-git root starts no git child by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/783</li>
+<li>bench/cochange: time-ordered backtest of co-change partners vs two baselines by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/787</li>
+<li>perf(edit-check): a new HEAD seeds its baseline parse from the previous HEAD; the preview parses the edited file once by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/789</li>
+<li>perf(ingest): a re-ingest in one process reuses the tags queries it already compiled by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/792</li>
+<li>docs(locbench): the split is train 254/77, held-out 306/88 under the pinned salt by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/800</li>
+<li>perf(stray-content): skip the call-graph build --stray-content never reads by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/801</li>
+<li>perf(edit-check): read the at= stamp once per answer, not once per candidate by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/805</li>
+<li>train/m5-1126-3: #770 #784 metric labels + asserted, #780 batch ceiling, #782 gate split, #789 edit-check seed, #792 query cache by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/806</li>
+<li>train/m5-1126-6: #800 docs split, #801 stray-content no graph, #805 edit-check stamp once by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/807</li>
+<li>train/m5-1126-5: #769 #778 parser renumber to 350, #783 no-repo git, #787 co-change backtest by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/811</li>
+<li>fix(rust): a turbofish scan skips comments and takes an array type (CR follow-up; v1 landed in #811) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/769</li>
+<li>hooks: the Codex primer skips a block an AGENTS.md Codex loads already holds (θ20 trim 1) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/831</li>
+<li>RANK-SPEED step 1: serve the --for lens pass's query-invariant work (byte-identical) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/841</li>
+<li>RECORD-FIRST: every parsing run records the warm snapshot; sectioned, mapped, streamed (#729 stage 2, warmsnap 12) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/825</li>
+<li>edges: a C# generic member call keeps its receiver; a C/C++ macro body's <code>name&lt;T&gt;(</code> is a call by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/842</li>
+<li>ci: scale the per-gate timeout budget per OS — 8 on macOS, 4 elsewhere by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/834</li>
+<li>test(showcase): seed the --at / --callers=@ / ASan-trace demos in a small stable file (SEED-STABLE) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/848</li>
+<li>Keep the --for data notes through the core-legend cut (fixes a θ5 disclosure regression) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/839</li>
+<li>docs(clones): --clones discloses that a group can span languages by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/827</li>
+<li>resolve.h: IdentityNarrower class walks take their state explicitly (FILE-PILE stage A) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/837</li>
+<li>--situ: name the changed files and symbols first, and the last commit by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/833</li>
+<li>portablebuildcheck #7: a local variable is not a declaration, and a call cannot mean an arity it never passes by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/844</li>
+<li>perf: four quadratic hoists — dispatch owners, recall lines, handler readers, one-side reach by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/853</li>
+<li>CALLEE-GAP: --callees names in-tree calls left with no edge and no decline (&lt;unres&gt;) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/826</li>
+<li>for: the θ11 question-sites block is on by default (RIPWIRE_THETA11=0 turns it off) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/748</li>
+<li>docs(showcase): re-record the capture against main; captions match the core legend by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/813</li>
+<li>where-else: one helper family for where-else lookups (src/whereelse.h) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/838</li>
+<li>SIZE-PAGE: a paged --for page 1 obeys the budget_bytes= it states; the question is written once by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/759</li>
+<li>Re-capture the showcase for main's legend dict — clears docscommandscheck (G), red since #759 by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/863</li>
+<li>docs: re-take the counts snapshot — the drift bound is full, so every gate-adding lane is red by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/865</li>
+<li>serialize.h: three audit super-linear rows measured — all three COLD, two descriptions corrected by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/869</li>
+<li>Two nested ingest scans answer membership from a hash; two audited rows measured COLD (audit rows 12-16) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/870</li>
+<li>Q2-C: one implementor-closure walk per base class; H3-B measured and left alone by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/862</li>
+<li>docs: counts_snapshot.py stops telling a feature PR to refresh the snapshot by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/877</li>
+<li>TRAIN V: verb shapes (#850, #846, #849) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/856</li>
+<li>docs: refresh the counts snapshot on main (958 → 964 gates, 492 → 495 caps) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/884</li>
+<li>test(flags): pin the Bash scope fold with the #720 review's rows by @jflowers in https://github.com/redhat-et/ripwire/pull/738</li>
+<li>HASHSET-GATE-NONDETERMINISM: classify in the scan's own language, not one pipe per site by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/886</li>
+<li>feat(quality-delta): defect=&quot;borrowed-verdict&quot; — a test arm whose PASS line can print FAIL by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/855</li>
+<li>ci(xplat): pin the git walk by commit count, not by its clock by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/899</li>
+<li>Fix TRAIN V's CodeRabbit findings (#856 follow-up) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/891</li>
+<li>Two super-linear fixes: MCP handle resolution and the value-ref decl membership test by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/861</li>
+<li>measure(graph,resolve): scope the resolve loop's two measurable hot phases by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/900</li>
+<li>perf(verbs): --ensemble, --context-ratio and --hotspots skip the graph they never read by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/901</li>
+<li>ci(xplat): disable the git walk's CLOCK, which is what was actually cutting by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/907</li>
+<li>langfacts: five per-Lang predicates become kLangFacts columns (slice 6d, PR 1/2) by @pt-act in https://github.com/redhat-et/ripwire/pull/903</li>
+<li>ci: move the advisory clang-tidy out of style into its own tidy-advisory job by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/915</li>
+<li>fix(git): give prcontext.h's two diff reads a deadline of their own by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/913</li>
+<li>fix(build): AppleClang 16 failed on InternedTextOf formatter and ranges::find_last_if by @asxxb in https://github.com/redhat-et/ripwire/pull/854</li>
+<li>feat(cli): a flag with no &lt;dir&gt; runs on the current directory instead of refusing by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/908</li>
+<li>abi: spell the total its capped=&quot;1&quot; was a cut against, and reach that state in CI by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/917</li>
+<li>Session-start workflow text: README block + opt-in SessionStart hook (--hook-workflow) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/904</li>
+<li>clojure: extract the call that is the whole body of #(f %) (#548 second arm) (lands #747 by @IG-ABHINAV) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/927</li>
+<li>fuzz: run.sh sweeps every add_ripwire_fuzzer grammar, read from CMake (#765) (lands #771 by @Aadithya-kl) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/930</li>
+<li>perf(graph): the resolve loop runs on up to 8 workers — carve-out, parallel pool, and a memory-aware cap by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/906</li>
+<li>langfacts: delete the two duplicate predicates, survivors named (slice 6d, PR 2/2) by @pt-act in https://github.com/redhat-et/ripwire/pull/940</li>
+<li>workflow hook: an empty switch is off; spaced-path nudge count (CodeRabbit round 2 on #904) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/944</li>
+<li>test: audit regression battery — 8 attack rows with positive controls (lands #840 by @pt-act) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/948</li>
+<li>Add glama.json so the Glama MCP directory can verify the maintainer by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/958</li>
+<li>feat(lego): a Go interface printed methods=&quot;0&quot; while both of its methods sat in the index (#404) (lands #455 by @sharmis-tp) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/947</li>
+<li>READ-RANGE-HOOK: name a ripwire-ranged file's lines on its first whole-file Read by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/953</li>
+<li>Prefix diet: shorter skill descriptions and CLAUDE.md block by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/951</li>
+<li>docs: refresh the dated counts snapshot (19 totals, 2026-12-01) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/945</li>
+<li>Workflow text, skills, primer: read only the lines a range names (Read offset=L limit=E-L+1) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/925</li>
+<li>quality: key the dead kind's file-scope call evidence by language family (#939) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/955</li>
+<li>test: time scaling arms in CPU, not wall (TIMING-ARMS-CPU) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/959</li>
+<li>READ-HINT: RIPWIRE_READ_HINT=1 repeats the act line's ranges as Read parameters (off by default) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/952</li>
+<li>test: CUDA and Metal arms in five cross-language gate matrices by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/956</li>
+<li>test(memguard): strict arms no longer race the parse-line stop on slow hosts by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/950</li>
+<li>Land #516 (route.def captures, @SeddonShen) on main — supersedes #942 by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/964</li>
+<li>feat(mapinventory): Swift @main attribute as program entry (#452) (lands #486 by @SeddonShen) — supersedes #946 by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/966</li>
+<li>for: report-only answer grade on callers/definitions + where-defined class (ANSWER-GRADE) by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/968</li>
+<li>Workflow text: --exemplar before writing, --edit-check before changing a signature by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/949</li>
+<li>Train 0.7.1: #914 #909 #943 #924 #981 #919 #920 S4 #921 #980 #982 #977 #978 #979 #975 #974 #963 #973 by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/984</li>
+<li>Train 072 + int-071 + release 0.7.1: smaller answers, faster index, quality-delta, 216 commits by @joyful-ii-V-I in https://github.com/redhat-et/ripwire/pull/995</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li>@asxxb made their first contribution in https://github.com/redhat-et/ripwire/pull/854</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/redhat-et/ripwire/compare/v0.7.0...v0.7.1</p>
+
+    <p class="release-link"><a href="https://github.com/redhat-et/ripwire/releases/tag/v0.7.1" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="Graphify-Labs/graphify">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/Graphify-Labs/graphify" rel="noopener noreferrer">Graphify-Labs/graphify <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.9.127</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-05T17:45:46Z">2026-12-05T17:45:46Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>A new set of terse <code>file:line</code> lookup commands (with agent instructions that route precise lookups to them), plus twenty-five community pull requests across extractor accuracy, incremental correctness, same-output performance, and robustness. The C++, bash, JavaScript, Python, Dart and Rust extractor changes alter extraction output, so the AST cache schema bumps (62 to 63) and those inputs re-extract on the first build after upgrading; everything else needs no rebuild.</p>
+<h3>Features</h3>
+<ul>
+<li><strong>cli</strong> new terse lookup subcommands that return <code>file:line</code> answers in tens of tokens, a cheaper alternative to <code>graphify query</code> for precise structural lookups: <code>graphify def/callers/callees/chain/importers/tests/outline</code>. <code>callers</code> runs an rg cross-check and reports the call sites the graph has no edge for, so a lookup never silently under-reports. The install templates and skill now route precise lookups to these commands and keep <code>query</code> for broad &quot;how does this feature span files&quot; questions.</li>
+</ul>
+<h3>Extractor fixes</h3>
+<ul>
+<li><strong>cpp</strong> a project-qualified type reference (<code>ns::Clock::duration</code>) binds only to a matching definition instead of over-binding onto an unrelated same-named symbol (#5776, thanks @ishyverma).</li>
+<li><strong>bash</strong> a <code>source</code> resolves through a variable a loaded file itself sets, last-load-wins and fail-closed on unknown bases (#5775, thanks @ishyverma).</li>
+<li><strong>javascript</strong> a <code>require()</code> outside a declarator (nested in an expression, an array, or returned) emits an import edge attributed to its enclosing callable (#5799, thanks @ishyverma).</li>
+<li><strong>python</strong> a call no longer fabricates an <code>indirect_call</code> to an unrelated same-named nested function when an enclosing-function variable shadows the name (#5798, thanks @ishyverma).</li>
+<li><strong>csharp</strong> extension calls on a static member (<code>Category.Modifier.Probe()</code>) resolve again (#5767, thanks @JensD-git).</li>
+<li><strong>extract</strong> a code-referenced stub never binds to a YAML mapping key (#5778, thanks @ishyverma).</li>
+</ul>
+<h3>Incremental correctness</h3>
+<ul>
+<li><strong>build</strong> a carried-over external stub yields to the node a cold build resolves, so an incremental import does not stick to a stale stub after the file it names is added (#5768, thanks @0xkaushik-ai).</li>
+<li><strong>watch</strong> incremental widening re-extracts the right unchanged files when a Rust <code>use</code> item's module is added (#5751, thanks @ayushcodes10), a Python module or package joins or shadows a package (#5796, thanks @m3lonxd), and a co-indexed sourceless type stub must keep its salted id (#5800, thanks @0xkaushik-ai).</li>
+</ul>
+<h3>Performance (same output)</h3>
+<ul>
+<li><strong>resolution</strong> JS/TS symbol facts fan out to a process pool (#5786, thanks @Max17190); Python cross-file uses resolve without a full tree walk (#5782, thanks @Max17190).</li>
+<li><strong>java</strong> package and import declarations are found with a tree-sitter query (#5784, thanks @Max17190).</li>
+<li><strong>watch</strong> per-source lookups in the incremental-partner scan are memoized (#5792, thanks @Max17190).</li>
+<li><strong>cache</strong> large raw-content hashes are streamed (#5755, thanks @sdivyanshu90).</li>
+<li><strong>affected</strong> base-class methods are indexed by label (#5756, thanks @sdivyanshu90).</li>
+</ul>
+<h3>Robustness</h3>
+<ul>
+<li><strong>export</strong> null or empty <code>_src</code>/<code>_tgt</code> markers are ignored in <code>to_canvas</code> and <code>to_html</code> (#5789), and a hull toggle with <code>--no-hulls</code>, dense-graph auto-hide and alpha scaling are added (#5788). Thanks @Gaurav-meena95 and @m3lonxd.</li>
+<li><strong>analyze</strong> null or empty <code>_src</code>/<code>_tgt</code> markers are ignored in <code>graph_diff</code> (#5790, thanks @Gaurav-meena95).</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li>Translation link and LICENSE-badge fixes across the READMEs, plus accuracy fixes to the contributing, extractors and security docs (#5758, #5759, #5760, #5761, #5762, #5763, thanks @nothariharan).</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.127" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="rtk-ai/rtk">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/rtk-ai/rtk" rel="noopener noreferrer">rtk-ai/rtk <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 prerelease</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="true">
+  <summary>
+    <span class="release-title"><span class="release-tag">dev-1.4.0-rc.717</span></span>
+    <span class="release-meta"><span class="badge prerelease">Prerelease</span><time datetime="2026-12-05T15:03:41Z">2026-12-05T15:03:41Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p><em>No release notes provided.</em></p>
+    <p class="release-link"><a href="https://github.com/rtk-ai/rtk/releases/tag/dev-1.4.0-rc.717" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+    </div>
+  </main>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
