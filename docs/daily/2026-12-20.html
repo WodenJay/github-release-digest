@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GitHub Release Digest — 2026-12-20</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <a class="site-title" href="../index.html">GitHub Release Digest</a>
+      <h1>2026-12-20</h1>
+      <p class="totals">11 repositories · 29 releases</p>
+    </header>
+
+    <nav class="date-nav" aria-label="Daily reports">
+      <a class="nav-link" href="2026-12-19.html">← 2026-12-19</a>
+      <span class="nav-placeholder"></span>
+    </nav>
+
+    <div class="filters" role="group" aria-label="Release type filter">
+      <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-button" data-filter="stable" aria-pressed="false">Stable</button>
+      <button type="button" class="filter-button" data-filter="prerelease" aria-pressed="false">Prerelease</button>
+    </div>
+
+    <div id="repositories">
+<details class="repo-block" data-repo="heygen-com/hyperframes">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/heygen-com/hyperframes" rel="noopener noreferrer">heygen-com/hyperframes <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">5 releases · 5 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.10.57</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T14:10:58Z">2026-12-20T14:10:58Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>HyperFrames v0.10.57</h1>
+<p>Released on 2026-12-20.</p>
+<p>On iOS, jumping to the end of a paused clip could leave the screen black. The player now restarts loading if the first frame stalls.</p>
+<h2>Fixes</h2>
+<ul>
+<li><strong>Core:</strong> Resume loading on iOS if a paused video has loaded only its metadata when you seek (<a href="https://github.com/heygen-com/hyperframes/commit/9efb86903641a8e0c18a3874bdf3659e1bf30106">9efb869036</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10544">#10544</a>).</li>
+<li><strong>CLI:</strong> Show large sizes in GB. Use MB when rounding would make an oversized upload look the same size as the limit (<a href="https://github.com/heygen-com/hyperframes/commit/a06b2f699b83fe53d987c3158f31c94f91ee1a5c">a06b2f699b</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10543">#10543</a>).</li>
+</ul>
+<h2>Docs &amp; Examples</h2>
+<ul>
+<li>Document the 2 GB direct upload limit for cloud projects (<a href="https://github.com/heygen-com/hyperframes/commit/c28af4456f7b83746b27e0d858bd3c3ccd4e6fda">c28af4456f</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10542">#10542</a>).</li>
+</ul>
+<h2>Full changelog</h2>
+<p>https://github.com/heygen-com/hyperframes/compare/v0.10.56...v0.10.57</p>
+
+    <p class="release-link"><a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.57" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.10.56</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T06:39:08Z">2026-12-20T06:39:08Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>HyperFrames v0.10.56</h1>
+<p>Released on 2026-12-20.</p>
+<p>On iOS, the picture stays visible as you step through a paused clip and when playback ends.</p>
+<h2>Fixes</h2>
+<ul>
+<li><strong>Core:</strong> Keep the current frame visible on iOS until the next or previous frame is ready (<a href="https://github.com/heygen-com/hyperframes/commit/14c2fe8afdcccb983931e715e537f392cc127f9b">14c2fe8afd</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10535">#10535</a>).</li>
+<li><strong>Studio Server:</strong> Record external edits in project history after you replace a project folder and when you run Studio with Vite (<a href="https://github.com/heygen-com/hyperframes/commit/0d3311732fed7533ec5594e64daf9b20efc52fae">0d3311732f</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10537">#10537</a>).</li>
+<li><strong>Core:</strong> Apply motion blur to moving inline SVG graphics when motion blur is enabled (<a href="https://github.com/heygen-com/hyperframes/commit/6979e749d7ad8fc1bd45819f3c3afbaf20badd39">6979e749d7</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10532">#10532</a>).</li>
+<li><strong>Core:</strong> Keep the last frame visible when playback ends on iOS (<a href="https://github.com/heygen-com/hyperframes/commit/d48f4622f22542a1f20e76ad808de9d431f65e45">d48f4622f2</a>, <a href="https://github.com/heygen-com/hyperframes/pull/10531">#10531</a>).</li>
+</ul>
+<h2>Full changelog</h2>
+<p>https://github.com/heygen-com/hyperframes/compare/v0.10.55...v0.10.56</p>
+
+    <p class="release-link"><a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.56" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.10.55</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T00:54:07Z">2026-12-20T00:54:07Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>HyperFrames v0.10.55</h1>
+<p>Released on 2026-12-20.</p>
+<p>On iOS, paused videos could go blank after you scrubbed or switched apps. The player now keeps a copy of the paused frame behind the video.</p>
+<h2>Fixes</h2>
+<ul>
+<li>On iOS, the player keeps a paused video frame visible when WebKit stops drawing it after a seek or an app switch (<a href="https://github.com/heygen-com/hyperframes/commit/7733ec53f0abf7130a5a2bcdf7fcb3fe07b6a462">7733ec53f0</a>).</li>
+<li>Auto groups preset captions into one clip on the timeline (<a href="https://github.com/heygen-com/hyperframes/commit/056901199b77ad99387606b2bc94cd01ca0941c8">056901199b</a>).</li>
+<li>Snapshots now match the fonts in rendered videos when a project uses generic font families (<a href="https://github.com/heygen-com/hyperframes/commit/cb9a2f5097ebb545ec6f5f75d1f5296978c5c8bc">cb9a2f5097</a>).</li>
+<li>The SDK preserves trailing escapes in saved CSS values when you edit inline styles (<a href="https://github.com/heygen-com/hyperframes/commit/de739366dabfc51f20c199a6acead8c29080d1b2">de739366da</a>).</li>
+</ul>
+<h2>Full changelog</h2>
+<p>https://github.com/heygen-com/hyperframes/compare/v0.10.54...v0.10.55</p>
+
+    <p class="release-link"><a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.55" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.10.54</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T00:03:53Z">2026-12-20T00:03:53Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>HyperFrames v0.10.54</h1>
+<p>Released on 2026-12-19.</p>
+<p>Repeated snapshots start faster, and the player keeps the picture visible when you seek back to a clip. This release includes the changes from v0.10.53, which did not reach npm.</p>
+<h2>Features</h2>
+<ul>
+<li>The producer reports when a rendered video is one frame short (<a href="https://github.com/heygen-com/hyperframes/commit/59f0388f573eba910c8e624174395651c2cc64b7">59f0388f57</a>).</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li>Hidden clips stay silent when the player takes over audio playback from the browser (<a href="https://github.com/heygen-com/hyperframes/commit/88177073041c115cf61ee4cd93a26ef55df75c66">8817707304</a>).</li>
+<li>On WebKit, the player keeps the video visible if seeking while paused produces an empty preview frame (<a href="https://github.com/heygen-com/hyperframes/commit/538782bcee64bc12ba8e06ca9f1a852b87666fce">538782bcee</a>).</li>
+<li>When Auto requires sign-in and you used an API key, the CLI tells you to run <code>hyperframes auth login</code> (<a href="https://github.com/heygen-com/hyperframes/commit/588a02df7d350c4d61b9b38cae8fcef0ff1130de">588a02df7d</a>).</li>
+<li>When you seek back to a clip or replay a film, the player keeps the last picture visible until the video is ready (<a href="https://github.com/heygen-com/hyperframes/commit/cf5707f6d4964de7b55d8e87806265c673f34632">cf5707f6d4</a>).</li>
+<li>Semicolons in variable text no longer change styles on the root element (<a href="https://github.com/heygen-com/hyperframes/commit/6a8ce06310cd30d392000195d1c163d8fa3ffc26">6a8ce06310</a>).</li>
+<li>The SDK rejects style edits that would leave extra styles behind after undo (<a href="https://github.com/heygen-com/hyperframes/commit/8eecb402a501ffc7d9c77888d7678f806311f9c1">8eecb402a5</a>).</li>
+<li>The timeline now recognizes captions created by Auto’s style feature as captions (<a href="https://github.com/heygen-com/hyperframes/commit/2f7e58334859a5874d623cbc0a520761c40d85ad">2f7e583348</a>).</li>
+<li>You can use <code>render --start</code> without specifying <code>--end</code> (<a href="https://github.com/heygen-com/hyperframes/commit/61c291813bced11226577abcc6946e4118614b74">61c291813b</a>).</li>
+<li>The CLI saves the result of a paid HeyGen job even if it cannot write the log entry (<a href="https://github.com/heygen-com/hyperframes/commit/44b6efdabdaf4c536860676eb99a8e7298fff5e8">44b6efdabd</a>).</li>
+<li>Videos set to autoplay now start when you reach their slide (<a href="https://github.com/heygen-com/hyperframes/commit/0637709ee4c732022679be1b4e98582221dac3db">0637709ee4</a>).</li>
+</ul>
+<h2>Performance</h2>
+<ul>
+<li>Repeated snapshots in the same folder can reuse a running process, so you spend less time waiting for Chrome to start (<a href="https://github.com/heygen-com/hyperframes/commit/e5a63ffea7852dade8efb4f75e974b1546638846">e5a63ffea7</a>).</li>
+<li>The engine reuses its Chrome check while the files stay unchanged (<a href="https://github.com/heygen-com/hyperframes/commit/b596b82d5db6f94dd1c79b4eae13be698678d57d">b596b82d5d</a>).</li>
+<li>On iPhone, scrubbing follows your finger without flashing black (<a href="https://github.com/heygen-com/hyperframes/commit/0191c153aaab6cdffe7fed16f733fa6826879488">0191c153aa</a>).</li>
+</ul>
+<h2>Internal</h2>
+<ul>
+<li>The Studio test for undo in an idle tab now waits for its history to load (<a href="https://github.com/heygen-com/hyperframes/commit/475d6cb095544917c1ee6d0ab20c71a96581f765">475d6cb095</a>).</li>
+<li>The CLI upload test now allows for slower machines (<a href="https://github.com/heygen-com/hyperframes/commit/2fcf3e3907373fdfa05b2e9e1737cb95e2bbd552">2fcf3e3907</a>).</li>
+</ul>
+<h2>Full changelog</h2>
+<p>https://github.com/heygen-com/hyperframes/compare/v0.10.52...v0.10.54</p>
+
+    <p class="release-link"><a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.54" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.10.52</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T15:48:02Z">2026-12-19T15:48:02Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>HyperFrames v0.10.52</h1>
+<p>Released on 2026-12-19.</p>
+<p>Films play inside the page on iPhone, instead of opening a black full screen.</p>
+<h2>Fixes</h2>
+<ul>
+<li>On iPhone, pressing play on a film plays it inside the page. Before, a black full screen could open over the page (<a href="https://github.com/heygen-com/hyperframes/commit/ac5d0e45b7f17b723c753d292251d93a571c4a32">ac5d0e45b7</a>).</li>
+<li>A film whose first clip is trimmed at its start opens on the trimmed picture. Before, Chrome could show the start of the clip's file until you pressed play (<a href="https://github.com/heygen-com/hyperframes/commit/457b80b192730831b4168c23a818ff2840c07e65">457b80b192</a>).</li>
+<li>Moving or trimming a clip in Studio moves its animations in two more cases: next to a scene written in the same file, and without an <code>id</code> (<a href="https://github.com/heygen-com/hyperframes/commit/0d3239fdf425db480003702badee04cf60bb3897">0d3239fdf4</a>).</li>
+<li>Trimming the start of a clip with a speed ramp in Studio keeps its picture, sound and automation in place (<a href="https://github.com/heygen-com/hyperframes/commit/cb8bf2bc91cdd2e7aa77195adf3337df5562f2e3">cb8bf2bc91</a>).</li>
+<li>A drawing with an empty description keeps its shapes and text when the page is saved again (<a href="https://github.com/heygen-com/hyperframes/commit/8e72defed40b64b6b9ca97296865f2571d3415b4">8e72defed4</a>).</li>
+<li>Undoing an agent's turn keeps an edit you made after the turn went idle (<a href="https://github.com/heygen-com/hyperframes/commit/c96ad5b8ab821dca719a51891abf38d616dc047a">c96ad5b8ab</a>).</li>
+<li><code>hyperframes check</code> reads phone videos directly instead of making a full copy of each one first. It now finishes films with HDR or several 4K clips where it gave up before (<a href="https://github.com/heygen-com/hyperframes/commit/a0e2ff4e28e66dee98f0d8b67223310d55a8398f">a0e2ff4e28</a>).</li>
+<li>When a preview reload fails, an app that embeds Studio also learns whether the film's own script or Studio's threw first (<a href="https://github.com/heygen-com/hyperframes/commit/b1c7681ce1425e397f0da705496be092f88e618a">b1c7681ce1</a>).</li>
+</ul>
+<h2>Internal</h2>
+<ul>
+<li>The Google Cloud image builds again (<a href="https://github.com/heygen-com/hyperframes/commit/a23a63c4da791baf07b3dce003d1543b05b2331b">a23a63c4da</a>).</li>
+<li>A <code>check</code> test that hangs prints what the program it started had said (<a href="https://github.com/heygen-com/hyperframes/commit/ac9c73981209c5bb683ce13ebe97b4dc8f48b6c5">ac9c739812</a>).</li>
+</ul>
+<h2>Full changelog</h2>
+<p>https://github.com/heygen-com/hyperframes/compare/v0.10.51...v0.10.52</p>
+
+    <p class="release-link"><a href="https://github.com/heygen-com/hyperframes/releases/tag/v0.10.52" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="trycua/cua">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/trycua/cua" rel="noopener noreferrer">trycua/cua <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">9 releases · 6 stable · 3 prerelease</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">bench-v0.4.43</span><span class="release-name">cua-bench v0.4.43</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T13:58:36Z">2026-12-20T13:58:36Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Bench 0.4.43</h1>
+<h2>Summary</h2>
+<p>This release includes 1 fix.</p>
+<h2>Fixes</h2>
+<ul>
+<li>accept cua-driver 0.81. (<a href="https://github.com/trycua/cua/pull/9878">#9878</a>)</li>
+</ul>
+<h2>Contributors</h2>
+<p>This release contains maintainer changes only.</p>
+<h2>Install</h2>
+<pre><code class="language-bash">pip install &quot;cua-bench==0.4.43&quot;
+</code></pre>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/bench-v0.4.42...bench-v0.4.43">bench-v0.4.42...bench-v0.4.43</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/bench-v0.4.43" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">bench-v0.4.42</span><span class="release-name">cua-bench v0.4.42</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T07:17:19Z">2026-12-20T07:17:19Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Bench 0.4.42</h1>
+<h2>Summary</h2>
+<p>This release includes 1 fix.</p>
+<h2>Fixes</h2>
+<ul>
+<li>accept cua-driver 0.80. (<a href="https://github.com/trycua/cua/pull/9860">#9860</a>)</li>
+</ul>
+<h2>Contributors</h2>
+<p>This release contains maintainer changes only.</p>
+<h2>Install</h2>
+<pre><code class="language-bash">pip install &quot;cua-bench==0.4.42&quot;
+</code></pre>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/bench-v0.4.41...bench-v0.4.42">bench-v0.4.41...bench-v0.4.42</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/bench-v0.4.42" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="true">
+  <summary>
+    <span class="release-title"><span class="release-tag">cua-driver-rs-v0.79.3</span><span class="release-name">cua-driver-rs: v0.79.3</span></span>
+    <span class="release-meta"><span class="badge prerelease">Prerelease</span><time datetime="2026-12-20T06:49:10Z">2026-12-20T06:49:10Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Driver 0.79.3</h1>
+<h2>Summary</h2>
+<p>This release includes 1 fix.</p>
+<h2>Fixes</h2>
+<ul>
+<li>activate Chromium radios and scroll page controls by element on Linux. (<a href="https://github.com/trycua/cua/pull/9850">#9850</a>) Thanks @astrovm.</li>
+</ul>
+<h2>Contributors</h2>
+<p>Thanks to @astrovm for contributing to this release.</p>
+<h2>Install</h2>
+<p>macOS and Linux:</p>
+<pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://cua.ai/driver/install.sh)&quot;
+</code></pre>
+<p>Windows:</p>
+<pre><code class="language-powershell">irm https://cua.ai/driver/install.ps1 | iex
+</code></pre>
+<p>Cua Driver ships universal macOS binaries, x86_64 and arm64 Windows builds,
+and Linux preview builds. Release assets also include tag-pinned installer and
+uninstaller scripts.</p>
+<h2>Why GitHub says “Pre-release”</h2>
+<p>GitHub's label is used only to keep this monorepo's repository-wide “Latest”
+pointer from switching between independently released products. A plain Cua
+Driver SemVer is a stable release; npm and PyPI publish it on
+their normal stable channels, and the installers resolve the versioned
+<code>cua-driver-rs-v*</code> releases directly.</p>
+<h2>SHA256 Checksums</h2>
+<pre><code class="language-text">7e8a08794985735eef853fe3933d56032dfb042c1e84ab5e47d67e0a046877f5  SHA256SUMS
+4c05b1ceff47bef65552579b20ed8893f0bfe08145585f158ec545d5849bd2c6  SHA256SUMS.sigstore.json
+52bca2b8755ff270c3bd685c9d4189489091cff5c4f10aa1e2edd2bbe524eb53  _install-rust.sh
+e271a3cd5dfa797ca8e96564807a9f87837f4e242b8f58dca4f47d5391ab991e  _install-rust.sh.sigstore.json
+1a35bbf9f95f44b9c237c7f29e499e5e4bf42a2863748f6d7bcff052f3db01b6  checksums.txt
+9c9e7b97acdd25d3a5f524146fe13177899cff19b5ffe034ea03d8dc87cb585f  cua-driver-rs-0.79.3-darwin-arm64.tar.gz
+3cc39a056bd6b9acfc6fccb505ca7117bbae77412609ca4f9db0e6f631cc28b4  cua-driver-rs-0.79.3-darwin-arm64.tar.gz.sigstore.json
+0988f1818c5c0f1be0cb559123842f2721e19a8af76c01ec3bd7a3472c6a44e8  cua-driver-rs-0.79.3-darwin-universal-binary.tar.gz
+98247117fe0416e49f8c8a7c15df88c7e725fdbf4510b7519daaad96c3cd7fd0  cua-driver-rs-0.79.3-darwin-universal-binary.tar.gz.sigstore.json
+ecd38ff9dd8b08e4c972bb4d5aedc3c447c3792a5c89e5b2708428cc66a06e72  cua-driver-rs-0.79.3-darwin-universal.tar.gz
+9b9d2da613107f034759bf55e8e8656dcfc2878622c0f49678ca52e1bea8bbca  cua-driver-rs-0.79.3-darwin-universal.tar.gz.sigstore.json
+8d478996f6ad5eea5f31d871d5d10d9381fbf76a5fe5b87c632474bdc1ad72f3  cua-driver-rs-0.79.3-darwin-x86_64.tar.gz
+9658bcd8c0b3e217c5f9ee483da81a956fa29c800f6a03bf60da188dc3198d8f  cua-driver-rs-0.79.3-darwin-x86_64.tar.gz.sigstore.json
+eaf1479eb9804438527b3f0d614f5dd3b42fc2bce2946177081a31de293334d4  cua-driver-rs-0.79.3-linux-arm64-binary.tar.gz
+f1c7dcc0f6a2d343394828c550890b6e8d32ea8848b61ed32ce3456d56ecc124  cua-driver-rs-0.79.3-linux-arm64-binary.tar.gz.sigstore.json
+16c276de51c61eee1076d8ca35b0ffebed512155b5d9ec9bf9388d2d94373ee4  cua-driver-rs-0.79.3-linux-arm64.tar.gz
+7e9684d92e555f0404f427393210822dd4f9a3bfcb0b58393176c18e37f4e396  cua-driver-rs-0.79.3-linux-arm64.tar.gz.sigstore.json
+31b8f9d647087e6e6902b486f742610f17c8776c817e365085ddf71525389bb0  cua-driver-rs-0.79.3-linux-x86_64-binary.tar.gz
+85f0c6c8f0063af3b01679809793aab38274a4bb5a27be522974f0573f402b67  cua-driver-rs-0.79.3-linux-x86_64-binary.tar.gz.sigstore.json
+0a99ebd3ff31af0347b95e3c140b487c4de74600c837e1e8a9b5f5e337e67733  cua-driver-rs-0.79.3-linux-x86_64.tar.gz
+24addc62f8eb0aa453edee7578e23823b68aed5f15a31e6fcc270ba325564826  cua-driver-rs-0.79.3-linux-x86_64.tar.gz.sigstore.json
+a8d774c838ab3aae1858012cc6c5e22884d52e145801f28f1aa8b15b192bf508  cua-driver-rs-0.79.3-windows-arm64-binary.zip
+781c60c1b6bd31491a552a8b9a0f65029c15cb7fd75de2710703bd69b05d895b  cua-driver-rs-0.79.3-windows-arm64-binary.zip.sigstore.json
+6a3a83829c8b8812f9f0f9b564099a2236f416831e2ac7fbb7e606b9c5d51f5a  cua-driver-rs-0.79.3-windows-arm64.zip
+efe64a448aae7f63bbdfe4a3ba6b035aeceb1ccacb0107644ffd42e144bc06de  cua-driver-rs-0.79.3-windows-arm64.zip.sigstore.json
+667966bce189e6fe86032096f5a632bdc05508064a04062476e77a15aa01c10d  cua-driver-rs-0.79.3-windows-x86_64-binary.zip
+6d87d26d4bbc709d223b22e821d2ee90f2f5bf14aa920c503b95e161d53802b5  cua-driver-rs-0.79.3-windows-x86_64-binary.zip.sigstore.json
+fc981e59473ee4027bd2bf5b723fa6d5d4933940cc7b55d49640081076b04706  cua-driver-rs-0.79.3-windows-x86_64.zip
+151de605098eeee4873efb1e35f9616316374904e0006a02b0ba77f9118178d7  cua-driver-rs-0.79.3-windows-x86_64.zip.sigstore.json
+e5b04c884a66fc0d07d29f15d6aa7f292be0293c9b3fe6a95dcd5684245c0c1f  cua-driver-rs-v0.79.3-skills.tar.gz
+dedea82415efa90e61062096a2fb5a49b13e4d7526760e96bdfc7e2026fc1d68  cua-driver-rs-v0.79.3-skills.tar.gz.sigstore.json
+d86c5e1f76d0a36e35d39bc406ef14c03fd72f9e9d7ea53c1d94212a5fa03cf3  cua-hyprland-plugin-0.79.3-eef1c31fdd28bd0d842539c8e2a903ccd8b0619c-build-kit.tar.gz
+90bd8e0ae688f830ce38aa8792dae689566793c445649ef7a3218927c8e76222  cua-hyprland-plugin-0.79.3-eef1c31fdd28bd0d842539c8e2a903ccd8b0619c-build-kit.tar.gz.sigstore.json
+bc0ca123200140a5712c26106ff0f6a3f7f555b5b3526fe27cfa7ad34e1f2f7b  cua-hyprland-plugin-0.79.3-eef1c31fdd28bd0d842539c8e2a903ccd8b0619c.tar.gz
+5de807de7ce7fc6a95c91b22ab04b8c35513c794b095827f29fab726ec2f8fe4  cua-hyprland-plugin-0.79.3-eef1c31fdd28bd0d842539c8e2a903ccd8b0619c.tar.gz.sigstore.json
+4894348e75b49b43b6fc99858c80a509c4a6232702881d98065994718ad28873  install.ps1
+645f35f7d7e14d4ea9b613453ac717243f6edf1aed9c234eec8687331cc8b06c  install.ps1.sigstore.json
+c9056eea6dbbb11749059d5eb506ea800ec761d5337685ec9b307baf72399c51  install.sh
+539aca7bc0af93c8eebd4d53c7af6f4944d692b21c2390a6c2e98594016a63d1  install.sh.sigstore.json
+1bde1d55e0220fda853c262b5732ecd9b9bd9b181c7db3ee4013ca4be70a93ce  uninstall.ps1
+7150d02ba013ac881ff1e58039882bc72441d22ab64c71d134521416617e8c71  uninstall.ps1.sigstore.json
+ecb2cb7af6b40c0fc9bf218a803d6d2cb667e08f9b35739813ce9dc5481d820f  uninstall.sh
+3c34d713674cd6bcfac71c940354f8d58619a896aed4b22c3ac07191a4e7e771  uninstall.sh.sigstore.json
+</code></pre>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/cua-driver-rs-v0.79.2...cua-driver-rs-v0.79.3">cua-driver-rs-v0.79.2...cua-driver-rs-v0.79.3</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.79.3" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">cua-sdk-v0.32.0</span><span class="release-name">cua SDK 0.32.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T03:42:13Z">2026-12-20T03:42:13Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>cua SDK 0.32.0 release assets.</p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/cua-sdk-v0.32.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">cua-spaces-v0.42.0</span><span class="release-name">Cua Spaces v0.42.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T01:38:17Z">2026-12-20T01:38:17Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Spaces 0.42.0</h1>
+<h2>Summary</h2>
+<p>This release adds 1 feature.</p>
+<h2>Features</h2>
+<ul>
+<li>prepare installers for cua-spaces CLI and cua-spaces-app GUI. (<a href="https://github.com/trycua/cua/pull/9831">#9831</a>)</li>
+</ul>
+<h2>Contributors</h2>
+<p>This release contains maintainer changes only.</p>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/cua-spaces-v0.41.79...cua-spaces-v0.42.0">cua-spaces-v0.41.79...cua-spaces-v0.42.0</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/cua-spaces-v0.42.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="true">
+  <summary>
+    <span class="release-title"><span class="release-tag">cua-driver-rs-v0.79.0</span><span class="release-name">cua-driver-rs: v0.79.0</span></span>
+    <span class="release-meta"><span class="badge prerelease">Prerelease</span><time datetime="2026-12-20T00:26:42Z">2026-12-20T00:26:42Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Driver 0.79.0</h1>
+<h2>Summary</h2>
+<p>This release adds 1 feature.</p>
+<h2>Features</h2>
+<ul>
+<li>unify local daemon transport with two-lane control stream and shared-memory frame ring. (<a href="https://github.com/trycua/cua/pull/9829">#9829</a>)</li>
+</ul>
+<h2>Contributors</h2>
+<p>This release contains maintainer changes only.</p>
+<h2>Install</h2>
+<p>macOS and Linux:</p>
+<pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://cua.ai/driver/install.sh)&quot;
+</code></pre>
+<p>Windows:</p>
+<pre><code class="language-powershell">irm https://cua.ai/driver/install.ps1 | iex
+</code></pre>
+<p>Cua Driver ships universal macOS binaries, x86_64 and arm64 Windows builds,
+and Linux preview builds. Release assets also include tag-pinned installer and
+uninstaller scripts.</p>
+<h2>Why GitHub says “Pre-release”</h2>
+<p>GitHub's label is used only to keep this monorepo's repository-wide “Latest”
+pointer from switching between independently released products. A plain Cua
+Driver SemVer is a stable release; npm and PyPI publish it on
+their normal stable channels, and the installers resolve the versioned
+<code>cua-driver-rs-v*</code> releases directly.</p>
+<h2>SHA256 Checksums</h2>
+<pre><code class="language-text">0a0f463147e284b7a115c2478210199669a5b70895a87bcb49eaa1bc275442ef  SHA256SUMS
+756068fb137157b7094b49b60531390c482997214bf490dbbe430385467ddcf9  SHA256SUMS.sigstore.json
+37696f856b8a57f1b729537663253434092a993204eb843952bf5f07dff262a4  _install-rust.sh
+787330298f0e0dea9cd0f0eade9d9a877617ab07fe17565a9d7a53da346ca19d  _install-rust.sh.sigstore.json
+4d5f4169ec10a93a6a017d039c02132a8d5d4f89c012c1c11fb4f4787a6ffa2a  checksums.txt
+4fc117930114d4098247f41a2b0d99ec87d2680283d6af7349b5727ff7ab2a61  cua-driver-rs-0.79.0-darwin-arm64.tar.gz
+ccbd962ceae3e55ec6b7561fb21b8f103414c9375ec875be018f846d1173de67  cua-driver-rs-0.79.0-darwin-arm64.tar.gz.sigstore.json
+46d11a0f95e3e98d5292c381924e0eb1f767860f20eaf36cae9de8387f22d852  cua-driver-rs-0.79.0-darwin-universal-binary.tar.gz
+be190a94edc2e3e45d3f279b43af93ed6c8bda902ce217474d897078d832093b  cua-driver-rs-0.79.0-darwin-universal-binary.tar.gz.sigstore.json
+e2e63f1008d9877112b16562821212583a136b47df2a56a007ba6d20fffbe9b9  cua-driver-rs-0.79.0-darwin-universal.tar.gz
+126d341e12f3a59b66d4c2d86ae50c84e840d802d8a3bb723ba7d299970de9bd  cua-driver-rs-0.79.0-darwin-universal.tar.gz.sigstore.json
+df31022e7c6a7134fac332a0d29ccf39939e6599a59c3a378aba31a5c2033ac4  cua-driver-rs-0.79.0-darwin-x86_64.tar.gz
+945815a331baa67cee7dee5cc2ec8273ee4905a9a3a138b52c626913688ccf31  cua-driver-rs-0.79.0-darwin-x86_64.tar.gz.sigstore.json
+ea2c7b8a7405b21b2f09565be9c16f4233e2bee3efaee2efed65780323e1e7fb  cua-driver-rs-0.79.0-linux-arm64-binary.tar.gz
+034d22299979b2aea7306ef07ef8e6810baaa67946b1aab6bad4b8eb44a8b26c  cua-driver-rs-0.79.0-linux-arm64-binary.tar.gz.sigstore.json
+4cebf9966756bd4bbe94e5f149c4b09d01ff8fb04b4a8125ba47f9cc6dfe33a7  cua-driver-rs-0.79.0-linux-arm64.tar.gz
+00932edfcea9a553c2b7b77402902d01d399d1aca04f45ebdd1ec82f0af33016  cua-driver-rs-0.79.0-linux-arm64.tar.gz.sigstore.json
+dc78cedc199c7f5361f25da5e11563f4227f969245f566e9c4218c121ee58f7b  cua-driver-rs-0.79.0-linux-x86_64-binary.tar.gz
+99baec5c009e57467c18d8f8d793c75ab530ea24e9df6c4abc07fbb5900c4132  cua-driver-rs-0.79.0-linux-x86_64-binary.tar.gz.sigstore.json
+da0344c8a9853b84635ac703bb8765cd0c9644be5c0f19854266683454aff705  cua-driver-rs-0.79.0-linux-x86_64.tar.gz
+fe7f016e0d04e1845212c74e3aa7e300b439851467baff0f73e172143ce7f377  cua-driver-rs-0.79.0-linux-x86_64.tar.gz.sigstore.json
+f406d758d635fe29ea776669ebd7a7055953ef30e2812880973850e93c0d230e  cua-driver-rs-0.79.0-windows-arm64-binary.zip
+59b693b0a59896426c4f6db3659d662356797ea8b16fa1c33a4cf35288a09012  cua-driver-rs-0.79.0-windows-arm64-binary.zip.sigstore.json
+7e86591ad52b51bc657853a354fe9830abe9a21cf86e87183c7b3a2a6dc3d2fd  cua-driver-rs-0.79.0-windows-arm64.zip
+7a25981f6d568dfa2e93429c75faa59a8c350dd85cd54e792bf6eb4d0252d397  cua-driver-rs-0.79.0-windows-arm64.zip.sigstore.json
+90f281daa5f7b0af4817233fb9eb6f00161305ce5e21a73fa8d6ed3a25e39ea8  cua-driver-rs-0.79.0-windows-x86_64-binary.zip
+8eb13e1c2acaee395f6990d842f91e9e1d1165142251d8c48a500de9d4ef828f  cua-driver-rs-0.79.0-windows-x86_64-binary.zip.sigstore.json
+80f4a6728589a6f9a3343229d843ea450329ef61a90cc421e7c4f59ada56a406  cua-driver-rs-0.79.0-windows-x86_64.zip
+7249e391e6513410fdc4910a55525344e5e5553d38647df3ea5f388e59668690  cua-driver-rs-0.79.0-windows-x86_64.zip.sigstore.json
+b062d56755d580a57b66a69d6695711a487325349e13d34ef3a228ecc4b66d21  cua-driver-rs-v0.79.0-skills.tar.gz
+0036c05abe527ba2b994dd025a0015370eecff6c67e9992267446da68d7ed641  cua-driver-rs-v0.79.0-skills.tar.gz.sigstore.json
+29dccbb6645ec75a814cc2c9bce34c0d8cb6f000f27d22fa066136275de385f9  cua-hyprland-plugin-0.79.0-04de46ae4e3cba2807b107f4cf40903d6aba5bd8-build-kit.tar.gz
+fd8e70991e01b53523e29bab81d62a313da2f6ff17224f9d62708b5a26c1fcfd  cua-hyprland-plugin-0.79.0-04de46ae4e3cba2807b107f4cf40903d6aba5bd8-build-kit.tar.gz.sigstore.json
+9ffc8420564c052375eabb7df248e9037dad1ac6ae821f2a0919d28b025a76bd  cua-hyprland-plugin-0.79.0-04de46ae4e3cba2807b107f4cf40903d6aba5bd8.tar.gz
+41c1a01fea47be3eb23ed155baafbe5e06903c377f3cae13a3f1f3ccf1089968  cua-hyprland-plugin-0.79.0-04de46ae4e3cba2807b107f4cf40903d6aba5bd8.tar.gz.sigstore.json
+220fc25b70079e5b6bf5bf7a6de01cedb9c2131e1707a8374118c31644464d4e  install.ps1
+fa4df4be594a3d370b3f0c48d5bf93adbfb21ff8955bc78483220e1f7c7a7a70  install.ps1.sigstore.json
+c9056eea6dbbb11749059d5eb506ea800ec761d5337685ec9b307baf72399c51  install.sh
+7d18a6a2268fd95665d75f7f528d425e5613f3cc20a491840b552b529228f2f3  install.sh.sigstore.json
+1bde1d55e0220fda853c262b5732ecd9b9bd9b181c7db3ee4013ca4be70a93ce  uninstall.ps1
+c655acece4ea2d062231e7bf9d09ff8e5ac4cc3596455fa581cb26f6e09f9d40  uninstall.ps1.sigstore.json
+ecb2cb7af6b40c0fc9bf218a803d6d2cb667e08f9b35739813ce9dc5481d820f  uninstall.sh
+f5a8efcb9a47bd7b17169098ecf004bf70ebcb23cbb95e14a458088d03d6696c  uninstall.sh.sigstore.json
+</code></pre>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/cua-driver-rs-v0.78.1...cua-driver-rs-v0.79.0">cua-driver-rs-v0.78.1...cua-driver-rs-v0.79.0</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.79.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">cua-spacesd-v0.20.0</span><span class="release-name">cua-spacesd 0.20.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T23:18:03Z">2026-12-19T23:18:03Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>cua-spacesd 0.20.0 release assets.</p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.20.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">bench-v0.4.41</span><span class="release-name">cua-bench v0.4.41</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T23:11:55Z">2026-12-19T23:11:55Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Bench 0.4.41</h1>
+<h2>Summary</h2>
+<p>This release includes 1 fix.</p>
+<h2>Fixes</h2>
+<ul>
+<li>accept cua-driver 0.79. (<a href="https://github.com/trycua/cua/pull/9835">#9835</a>)</li>
+</ul>
+<h2>Contributors</h2>
+<p>This release contains maintainer changes only.</p>
+<h2>Install</h2>
+<pre><code class="language-bash">pip install &quot;cua-bench==0.4.41&quot;
+</code></pre>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/bench-v0.4.40...bench-v0.4.41">bench-v0.4.40...bench-v0.4.41</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/bench-v0.4.41" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="true">
+  <summary>
+    <span class="release-title"><span class="release-tag">cua-driver-rs-v0.78.0</span><span class="release-name">cua-driver-rs: v0.78.0</span></span>
+    <span class="release-meta"><span class="badge prerelease">Prerelease</span><time datetime="2026-12-19T15:13:41Z">2026-12-19T15:13:41Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h1>Cua Driver 0.78.0</h1>
+<h2>Summary</h2>
+<p>This release adds 1 feature.</p>
+<h2>Features</h2>
+<ul>
+<li>add native Umbriel Wayland IPC backend. (<a href="https://github.com/trycua/cua/pull/9797">#9797</a>) Thanks @kozer.</li>
+</ul>
+<h2>Contributors</h2>
+<p>Thanks to @kozer for contributing to this release.</p>
+<h2>Install</h2>
+<p>macOS and Linux:</p>
+<pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://cua.ai/driver/install.sh)&quot;
+</code></pre>
+<p>Windows:</p>
+<pre><code class="language-powershell">irm https://cua.ai/driver/install.ps1 | iex
+</code></pre>
+<p>Cua Driver ships universal macOS binaries, x86_64 and arm64 Windows builds,
+and Linux preview builds. Release assets also include tag-pinned installer and
+uninstaller scripts.</p>
+<h2>Why GitHub says “Pre-release”</h2>
+<p>GitHub's label is used only to keep this monorepo's repository-wide “Latest”
+pointer from switching between independently released products. A plain Cua
+Driver SemVer is a stable release; npm and PyPI publish it on
+their normal stable channels, and the installers resolve the versioned
+<code>cua-driver-rs-v*</code> releases directly.</p>
+<h2>SHA256 Checksums</h2>
+<pre><code class="language-text">1026a69fede5bfa8cd1ae6db5d8b7dcdabbbbb3503d27899bd17020c575ae840  SHA256SUMS
+fb7fa8f652816281cc7d693bb222bb2c0fceb7b0ae050a3d50b0d3d3c76d20a5  SHA256SUMS.sigstore.json
+8caef681c0411d76cd63c58b1dd19426ae52890e85c55614cf45cc18eb5a9ece  _install-rust.sh
+5fecf8e845de25345d79aaf38c16c1f470e525f232707527901dcde672666a36  _install-rust.sh.sigstore.json
+35c69e36f101eb845f4069207f3be203a3ad57343585ee37145d003c433a97c9  checksums.txt
+7cca59128218335745028025620b73bebbb9acd065d66389852dc634bebf064d  cua-driver-rs-0.78.0-darwin-arm64.tar.gz
+20f9a4d4a3f3478e9e83e2b4ce39a644852bff75760d090734ec7e1324b2dc41  cua-driver-rs-0.78.0-darwin-arm64.tar.gz.sigstore.json
+efafb502ad8ce6925eedf49ce375eb626673ca2716e9d69fedb8f2c164a24d26  cua-driver-rs-0.78.0-darwin-universal-binary.tar.gz
+e978ba2b4159136aa31943c030f38634ca77413a4b9582dea70b1e333dff9cbf  cua-driver-rs-0.78.0-darwin-universal-binary.tar.gz.sigstore.json
+546c5d851bb98229ad40180dc990d00951d51564fa1e5c45d88b89d1216a8248  cua-driver-rs-0.78.0-darwin-universal.tar.gz
+d1c828fe0a9c41c6c2aefd35e6cc23e53e7717e8abd4ccdf7e3e86bc06bf1415  cua-driver-rs-0.78.0-darwin-universal.tar.gz.sigstore.json
+b1570557125acd0c85f6e516c888b5da09c347ff94d88b747e80a809f2cd2a6b  cua-driver-rs-0.78.0-darwin-x86_64.tar.gz
+0e6be727127c826918eade007fa4356556369f899e403d5f57406a392761a6f9  cua-driver-rs-0.78.0-darwin-x86_64.tar.gz.sigstore.json
+0b9a591bda3c0cc1747c5690110e4aafd774deb9fa77dcdefbac6b7a9b1cbb6d  cua-driver-rs-0.78.0-linux-arm64-binary.tar.gz
+9b6b6b49c32a643f27de704d54ab6816a74a7571380278726ae6587f2b92ee06  cua-driver-rs-0.78.0-linux-arm64-binary.tar.gz.sigstore.json
+5e575e366a616588f8373526781d0669ca9037e4d096ac8848ee918009408ceb  cua-driver-rs-0.78.0-linux-arm64.tar.gz
+0d62276f96b66f380bc7970f105efcfbc7976e024ed105ba76b011de67727f95  cua-driver-rs-0.78.0-linux-arm64.tar.gz.sigstore.json
+c8ae7c3c0214aac1e62a3359b42dde22d3592e1ba0befa24258f3fe21ca37888  cua-driver-rs-0.78.0-linux-x86_64-binary.tar.gz
+00d8522aba8abdeae2b36887c7f8a2a9d293c8f8ab60a9feec862dced81fd848  cua-driver-rs-0.78.0-linux-x86_64-binary.tar.gz.sigstore.json
+349e4da3b9cd5c54725000c1e5334b1d24485c696bedfd34c7294bb88a82d24e  cua-driver-rs-0.78.0-linux-x86_64.tar.gz
+bb25e29fdd3edeed282f558ddfab981cfd51c5569a2fedfd15f79ac2e0001d93  cua-driver-rs-0.78.0-linux-x86_64.tar.gz.sigstore.json
+2eb4bf8f7556852d76dd8116d8755f803a754771b08695c5a160da9793c6d72f  cua-driver-rs-0.78.0-windows-arm64-binary.zip
+6f8cd14f2758a8e1ca19578f70c7c0e03d39c448edc4f8ee0df88118b7a8210e  cua-driver-rs-0.78.0-windows-arm64-binary.zip.sigstore.json
+7d433c6dd617f77e643699795a6a9c6c3866531e01699359663adb55dad9d7f5  cua-driver-rs-0.78.0-windows-arm64.zip
+0b477cf7466306cbc709ec9658b06aafb8464dd2b7fa86eb7ac3dec53c56bc21  cua-driver-rs-0.78.0-windows-arm64.zip.sigstore.json
+905f6b643f97ce0398e5193cf16018a88119ad081eb2a47c357488cb95b8a540  cua-driver-rs-0.78.0-windows-x86_64-binary.zip
+7e1186a08a1f40dc48d8cb19a73ebd5adf41666ae04ed6734302bb15a388f93b  cua-driver-rs-0.78.0-windows-x86_64-binary.zip.sigstore.json
+086c7010014e777df977ecd592b45334f8f019ac9377a445235015ef018a5d68  cua-driver-rs-0.78.0-windows-x86_64.zip
+ec5ca25fb0ae21c10e031274f1c53c6b768055f09534f441e685b1ada2a95a78  cua-driver-rs-0.78.0-windows-x86_64.zip.sigstore.json
+da638706450acd5e6157e160ee734cc12b5a1f1ecb01f560130e170ad22d5a6e  cua-driver-rs-v0.78.0-skills.tar.gz
+9b749f1234291d1b783715403c9fb7ebcd7eedd00fe6eedc2b755ef4a97197ef  cua-driver-rs-v0.78.0-skills.tar.gz.sigstore.json
+d21af34c980443787976a93be4a22ca8c16c5488dcb8f115d4bfbcc2161a0a78  cua-hyprland-plugin-0.78.0-d7c182f4d8b3c8adba82927a1d61797c23802313-build-kit.tar.gz
+23ff2c1df715f0991792e40f4f446ec08fcfa3411790dfc6a54079744e2fa933  cua-hyprland-plugin-0.78.0-d7c182f4d8b3c8adba82927a1d61797c23802313-build-kit.tar.gz.sigstore.json
+3ed2d3828da9cd9f035de1a22e74fae491e22f05642af0130568519dcb39919b  cua-hyprland-plugin-0.78.0-d7c182f4d8b3c8adba82927a1d61797c23802313.tar.gz
+282453fe6a36279cc90d55dcfc9407f61b209d1bc768c5427b689fec559abf3c  cua-hyprland-plugin-0.78.0-d7c182f4d8b3c8adba82927a1d61797c23802313.tar.gz.sigstore.json
+0bfdedf8ff5685a684a9e603a891c3bacabbaab556c43cef9b33ee77791767bc  install.ps1
+4deb70332b38b9c68915cca80ee75011b51c28fc326c52c29ea44e1c77672055  install.ps1.sigstore.json
+c9056eea6dbbb11749059d5eb506ea800ec761d5337685ec9b307baf72399c51  install.sh
+c884b64a1483c91112e78e6540f49b888639f353302c282dd85a475217c721e0  install.sh.sigstore.json
+1bde1d55e0220fda853c262b5732ecd9b9bd9b181c7db3ee4013ca4be70a93ce  uninstall.ps1
+802cc052002833478ce27d6c2bfebe85e23d9a9a2df685fd79eefcf5f998ef59  uninstall.ps1.sigstore.json
+ecb2cb7af6b40c0fc9bf218a803d6d2cb667e08f9b35739813ce9dc5481d820f  uninstall.sh
+5eb7c50d4312d461acbd7201e125707ce943b3cb4d8be0f6614bf76eddad63a3  uninstall.sh.sigstore.json
+</code></pre>
+<h2>Full changelog</h2>
+<p><a href="https://github.com/trycua/cua/compare/cua-driver-rs-v0.77.2...cua-driver-rs-v0.78.0">cua-driver-rs-v0.77.2...cua-driver-rs-v0.78.0</a></p>
+
+    <p class="release-link"><a href="https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.78.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="hugohe3/ppt-master">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/hugohe3/ppt-master" rel="noopener noreferrer">hugohe3/ppt-master <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v7.4.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T09:39:06Z">2026-12-20T09:39:06Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>This minor release adds procedural vector drafting (<code>svg_draft.py</code>) with Booleans, Excalidraw-style rough sketches, and unified isometric projection; a pure-Python Mermaid-to-native-PowerPoint compiler (<code>mermaid_to_svg.py</code>); global and regional administrative maps (<code>geo_map.py</code>) with per-region native-editable fragments and thematic fills; isolated LibreOffice preview bundles and contact sheets (<code>pptx_preview.py</code>, <code>visual_review.py --contact-sheet</code>); ODP round-trip motion and animation-ergonomics delivery checks (<code>pptx_delivery_check.py</code>); authoritative archival URL ingestion (<code>image_search.py --from-url</code>); endpoint-bound native connectors; and comprehensive prompt streamlining across all routes.</p>
+<h2>Procedural Vector Drafting (<code>svg_draft.py</code>), Booleans &amp; Mermaid Compiler (<code>mermaid_to_svg.py</code>)</h2>
+<ul>
+<li><strong>Procedural vector drafting &amp; file components</strong>: added <code>svg_draft.py</code> with <code>svg_draft.py preview</code>, two-stage drafting support, project-local <code>svg_components.py expand</code> (supporting <code>&quot;file&quot;</code> fragments and non-empty <code>data-pptx-shape-name</code> on ordinary shape elements), pure-Python Excalidraw-style rough sketch / hachure primitives, <code>Draft.boolean(...)</code> (<code>skia-pathops</code>), and unified <code>angle_deg</code>/<code>scale</code>/<code>z_scale</code> across <code>iso_project</code>, <code>iso_box</code>, and <code>iso_slab</code> (<code>4d6a4257</code>, <code>4d57f023</code>, <code>0d29da9c</code>, <code>7196d2ce</code>, <code>b8a96cca</code>, <code>b912e295</code>).</li>
+<li><strong>Pure-Python Mermaid subset compiler</strong>: added <code>mermaid_to_svg.py</code> (<code>describe</code>, <code>render</code>, <code>expand</code>) compiling flowcharts, sequences, and architectures directly into editable Office preset shapes and endpoint-bound native connectors (<code>554971cf</code>).</li>
+<li><strong>Expressive native presets &amp; endpoint-bound connectors</strong>: activated expressive Office preset shapes across planning, Draft, and <code>preset_shape_svg.py expand</code>, fixed <code>lineInv</code> connectors and preset text-layout semantics, and added authored SVG endpoint-bound native connector support (<code>a:stCxn</code>/<code>a:endCxn</code>) across <code>svg_to_pptx</code>, <code>diagram_layout</code>, and delivery checks (<code>6c85fbf0</code>, <code>de4d0172</code>, <code>90cb3ab8</code>, <code>220aa19b</code>).</li>
+</ul>
+<h2>Geographic Basemaps &amp; Native-Editable Regional Maps (<code>geo_map.py</code>)</h2>
+<ul>
+<li><strong>Zero-key global &amp; regional sources</strong>: expanded <code>geo_map.py</code> and <code>geo_map_sources.py</code> with OpenFreeMap city vector tiles + Esri Light/Dark raster fallback, Nominatim geocoding, DataV China administrative divisions (<code>china-admin</code>), geoBoundaries <code>gbOpen</code> foreign administrative divisions (<code>ADM0</code>–<code>ADM2</code>), pinned Natural Earth 50m <code>ADM0</code> countries (<code>ne-admin</code>), and international GeoJSON property auto-detection (<code>--name-field</code>/<code>--id-field</code>) (<code>8497d348</code>, <code>24f3d8f0</code>, <code>866eab93</code>).</li>
+<li><strong>Thematic fills, native region fragments &amp; compact projection</strong>: added multi-color <code>--fills</code>, pre-viewport <code>--only &lt;KEYS&gt;</code> subset selection, <code>--fragment-out</code> emitting one compound <code>&lt;path&gt;</code> per region with <code>data-pptx-shape-name</code> for individually clickable PowerPoint freeforms, and read-only <code>geo_map.py project --regions &lt;KEYS&gt;</code> (<code>5e731c49</code>, <code>866eab93</code>, <code>b912e295</code>).</li>
+</ul>
+<h2>Preview Bundles, Contact Sheets &amp; Hardened Delivery Checks</h2>
+<ul>
+<li><strong>Isolated PPTX preview &amp; slide contact sheets</strong>: added <code>pptx_preview.py</code> (isolated temporary LibreOffice profile safe under concurrent runs, PDF with per-slide TOC bookmarks, numbered slide PNGs with PyMuPDF fallback, framed contact sheet, and optional <code>--odp</code>) plus shared <code>contact_sheet.py</code> and <code>visual_review.py --contact-sheet [PATH]</code> (<code>019be537</code>).</li>
+<li><strong>Comprehensive delivery verification (<code>pptx_delivery_check.py</code>)</strong>: added OPC relationship checks, Chart XML ↔ embedded <code>.xlsx</code> cross-checks, slide/timing OOXML audits, fallback-font-order-independent <code>--pdf</code> rendered text/bounds checks, <code>--odp</code> Impress round-trip transition &amp; animation verification, and read-only <code>animation_click_overload</code> / <code>animation_target_fragmentation</code> advisories (<code>048d37b2</code>, <code>76eee170</code>, <code>019be537</code>).</li>
+<li><strong>Quality &amp; visual health checks</strong>: added non-blocking consumption-mode readability warnings, <code>visual_review.py</code> pixel health checks, safe <code>--fix-mechanical</code>, and compact <code>--receipt json</code> with structured <code>warning_summary</code> (<code>56b673fc</code>, <code>db2ec722</code>, <code>7c303280</code>, <code>362e975b</code>).</li>
+</ul>
+<h2>Agent Efficiency, Image Acquisition &amp; CLI Ergonomics</h2>
+<ul>
+<li><strong>Batching &amp; reduced CLI round-trips</strong>: added <code>data_visual_svg.py</code> / <code>diagram_fragment_svg.py</code> batch fragment solving, multi-type <code>describe</code> (single-arg output unchanged), dict and array <code>frame</code> compatibility, independent chart geometry <code>verify</code>, <code>icon_sync.py search-batch</code>, <code>image_search.py --promote-batch</code>, <code>animation_config.py scaffold --auto-plan</code>, and <code>project_manager.py next-commands</code> (<code>56b673fc</code>, <code>88bb4123</code>, <code>4d6a4257</code>, <code>7c303280</code>, <code>019be537</code>).</li>
+<li><strong>Authoritative archival URL ingestion &amp; SSRF hardening</strong>: extracted shared <code>public_http.py</code> (public-host DNS/IP and redirect checks) and added <code>--referer</code>, <code>--source-page</code>, <code>--attribution</code>, and <code>--archival</code> (<code>320×240</code> floor) to <code>image_search.py --from-url</code>, plus stricter zero-match <code>required_terms</code> rejection and selective <code>web_to_md</code> image fallback (<code>5286e184</code>, <code>5e731c49</code>, <code>019be537</code>).</li>
+</ul>
+<h2>Prompt Streamlining &amp; Route Hardening</h2>
+<ul>
+<li><strong>Loosened aesthetic restrictions &amp; pruned Generate runtime</strong>: relaxed Strategist-to-Executor projection to cross-page identity anchors, replaced verbose AI rendering prefixes with concise medium/material anchors, pruned redundant runtime prose, and hardened non-Generate routes, subtitle roster ordering, and Confirm UI locks (<code>4a4af763</code>, <code>f0bc98e2</code>, <code>24b62a16</code>, <code>73ced775</code>, <code>a1373815</code>).</li>
+<li><strong>Showcase &amp; documentation</strong>: added 6 DeepSeek-Flash showcase decks to README (<code>ecda09f0</code>).</li>
+</ul>
+<h2>Release Packaging</h2>
+<ul>
+<li>Bumped <code>skills/ppt-master/SKILL.md</code> and <code>.claude-plugin/marketplace.json</code> to <code>7.4.0</code> (<code>54e7cf09</code>) and attached <code>ppt-master-skill-v7.4.0.zip</code> (packaging tracked <code>skills/ppt-master/</code> without <code>scripts/tests/**</code>).</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/hugohe3/ppt-master/releases/tag/v7.4.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="DEEIX-AI/cpui">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/DEEIX-AI/cpui" rel="noopener noreferrer">DEEIX-AI/cpui <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v0.4.1</span><span class="release-name">CPUI 0.4.1</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T08:07:45Z">2026-12-20T08:07:45Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <p>Grid column and row stretch weights, stepper-free time and number inputs, springs, OpenType font features, per-effect motion controls and <code>Ui::reveal</code>, batched ASCII cell drawing and background font preloading, lazy file drags and runtime window decorations, plus Wayland, X11, Windows DXGI, rich text, menu and input fixes.</p>
+<h3>Added</h3>
+<ul>
+<li><code>col_weights</code> and <code>row_weights</code> on grid containers distribute column widths and (when the grid has a definite height) row heights by relative stretch factors, working with <code>col_span</code> and allocating nothing per frame. (#562)</li>
+<li><code>no_steppers</code> on <code>time_input</code> and <code>number_input</code> omits the − and + buttons beside the field while keeping typing and arrow-key stepping. (#558)</li>
+<li><code>Frame::cell_ascii_run</code> draws a run of ASCII text in cells with the font, color, clip and baseline set up once, and <code>FontPreload</code> loads fonts on any thread for <code>FontSystem::from_preload</code>, <code>Renderer::with_preload</code> and <code>Renderer::offscreen_with_preload</code> so startup can overlap font discovery with other work. (#553)</li>
+<li><code>Ui::spring</code> and <code>Ui::spring_with</code> give custom widgets a keyed scalar spring in logical units that keeps its velocity when the target changes mid-flight, with <code>Spring::critically_damped</code>, <code>Spring</code> tuning and <code>Ui::snap_spring</code> to reset it at rest; redraws are requested only until it settles, and motion off snaps to the target. (#561)</li>
+<li><code>FontSet::features</code> and <code>FontStack::features</code> turn OpenType features such as stylistic sets, character variants and slashed zeros on or off for interface, monospaced and custom text with <code>FontFeature</code>; features that replace a character with one glyph also apply to cell glyphs, and fonts without requested features draw as before. (#545)</li>
+<li>A theme can turn built-in motion off by effect while the rest keeps moving: <code>MotionEffect</code> and <code>MotionEffects</code> with <code>Theme::with_motion_effect</code>, <code>Theme::with_motion_effects</code> and <code>Theme::motion_enabled</code> cover wheel and list scrolling, reorder movement, popups and control feedback, while <code>motion</code> at 0 still disables everything and turning it back on restores the choices. (#542)</li>
+<li><code>Ui::reveal</code> fades a subtree of your own out like a popup while keeping it inert, removing it from pointer input, keyboard traversal and assistive technology at once, clearing focus inside it, optionally restoring focus to a trigger, and stopping its build once hidden. (#542)</li>
+<li><code>TableRow::response</code> gives the response of a whole row, so a table row can be a <code>Ui::drag_out</code> source without its cells taking the press from the table. (#543)</li>
+<li><code>DragOut::files_later</code> drags files whose paths are made only when the program they are dropped on asks for them, so files that first have to be extracted need no button held until they exist. (#543)</li>
+<li><code>Ui::set_decorations</code> shows or hides the system's title bar and border without reopening the window. (#549)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Selects and comboboxes inside a scaled container open their option list at the field's unscaled local width rather than the transformed width, so lists keep consistent 1× proportions at every subtree scale. (#552)</li>
+<li>On Wayland, windows present through <code>wl_shm</code> buffers with rows padded to 256 bytes, so KWin with nouveau no longer shears or corrupts frames at widths such as 1366 pixels, and a resize no longer reuses the buffer age of an old-size buffer. (#563)</li>
+<li>A continuous trackpad gesture keeps scrolling the area it began in when the pointer moves over a sibling scroll area and through the momentum after the fingers lift, instead of handing the rest to the sibling; a closed or covered area drops its remaining momentum, while each mouse-wheel notch still scrolls under the pointer. (#561)</li>
+<li>A middle-button drag repaints as it moves and keeps the pointer past the window edge, so panning a canvas from over a button or a card follows the drag instead of jumping on release or stopping at the edge. (#556)</li>
+<li>Tab and Shift+Tab now reach a toast's corner close button even when the toast has no action and the button stays transparent until focused, so persistent toasts can be dismissed from the keyboard. (#554)</li>
+<li>Adjacent runs of non-ASCII text in different colors no longer overlap in rich text. (#551)</li>
+<li>Measuring or drawing wrapped bidirectional rows through a reused string buffer no longer panics or reuses the previous paragraph's levels. (#547)</li>
+<li>On X11, the candidate window of an input method such as IBus follows the caret, and the composition stays inline in the field on servers whose libX11 cannot place candidates through preedit callbacks; Wayland and X11 without an input method keep the previous path. (#545)</li>
+<li>An opaque window on Windows presents through a DXGI flip-model swap chain in step with desktop composition, so frames repainted every refresh no longer tear at high refresh rates. (#545)</li>
+<li>A submenu stays open while the pointer travels diagonally across another row toward its panel, while a straight move to another row takes over at once and a click, pause or the end of the travel still switches. (#541)</li>
+<li>Menus, selects and comboboxes draw the active row with one background that slides to the row that takes over when the arrows, pointer or a scroll change it, instead of each row fading its own highlight in and out. (#541)</li>
+<li>A text area remembers the caret's preferred column while moving up and down through short rows, including with Shift, instead of drifting left until a horizontal move, edit or pointer placement sets it aside. (#536)</li>
+<li>An X11 window presents its frame again on every redraw the system asks for, so the first frame shows at startup instead of staying black until something changes the UI. (#535)</li>
+<li>A configured color emoji font draws the emoji it has in every kind of text, ahead of the system's emoji font, so flags show on Windows, whose own emoji font has none, once a font that has them is listed. (#533)</li>
+<li>A reorderable list drops the carried item at the slot of the release point in the list as it is then, even when the app removed or reordered items while it was carried, and no longer panics when the list shrinks. (#524)</li>
+<li>A floating panel keeps its place against the window's margin when the window narrows, instead of jumping a panel width across; a context menu still opens up or left of the pointer where it would run past the edge. (#524)</li>
+<li>A combobox applies typed or pasted text before the list keys that came with it, so Enter and the arrows act on the options the text leaves. (#524)</li>
+<li>A text input and a combobox ignore editing keys while an input method composes, so the committed caret and chosen options stay where they were. (#524)</li>
+<li>A tab bar scrolls the selected tab into view again when a rename or a close changes the tabs around it, while leaving a scroll of the user's own where it is. (#524)</li>
+<li>End in a soft-wrapped row of a text area puts the caret at the end of that row, and Home returns to its start, instead of moving to the next row's start. (#524)</li>
+<li>A rounded clipping container draws its border at the effective scale under a subtree scale, as it does at the same display scale. (#524)</li>
+<li>A rounded clipping container with children keeps its inset focus ring at the window edge. (#524)</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/DEEIX-AI/cpui/releases/tag/v0.4.1" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="xpzouying/xiaohongshu-mcp">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/xpzouying/xiaohongshu-mcp" rel="noopener noreferrer">xpzouying/xiaohongshu-mcp <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v2.8.1</span><span class="release-name">Release v2.8.1</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T08:04:09Z">2026-12-20T08:04:09Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>🚀 新版本发布: v2.8.1</h2>
+<h3>📋 更新内容</h3>
+<ul>
+<li>修复带表情评论的发布确认 (#862) (7f0fe84)</li>
+<li>按评论 ID 核对带表情评论的发布结果 (f43d5e7)</li>
+<li>同步 main 上的评论发送修复 (40b680d)</li>
+<li>修复评论提交按钮的定位与点击 (#950) (b921ee5)</li>
+<li>致谢 eeeggplant 的缺陷报告贡献 (#952) (e10c540)</li>
+<li>Read browser platform versions from the release manifest (#949) (25cead6)</li>
+<li>Track bundled browser versions by platform (#948) (b9ad664)</li>
+<li>更新 Windows 安全软件拦截指引 (#943) (9aa8366)</li>
+<li>升级 Go 1.27.5 和 x/net 安全修复 (#944) (78c6476)</li>
+<li>致谢 BukeLy 的缺陷报告贡献 (#939) (9d5ce63)</li>
+<li>修复页面关闭卡住导致浏览器无法退出 (#933) (5d9054f)</li>
+<li>docs: Update WeChat QR code image in README (986581f)</li>
+<li>完善 Agent 开发走查和文档规范 (#937) (60118a9)</li>
+<li>fix(comment): 渲染校验剥离表情码，修复带表情必报未确认成功 (e5d9f9b)</li>
+</ul>
+<hr />
+<h3>📦 下载说明</h3>
+<p><strong>主程序（MCP 服务）：</strong></p>
+<ul>
+<li><strong>macOS Apple Silicon</strong>: <code>xiaohongshu-mcp-darwin-arm64</code></li>
+<li><strong>Windows x64</strong>: <code>xiaohongshu-mcp-windows-amd64.exe</code></li>
+<li><strong>Linux x64</strong>: <code>xiaohongshu-mcp-linux-amd64</code></li>
+</ul>
+<p><strong>登录工具：</strong></p>
+<ul>
+<li><strong>macOS Apple Silicon</strong>: <code>xiaohongshu-login-darwin-arm64</code></li>
+<li><strong>Windows x64</strong>: <code>xiaohongshu-login-windows-amd64.exe</code></li>
+<li><strong>Linux x64</strong>: <code>xiaohongshu-login-linux-amd64</code></li>
+</ul>
+<h3>🔧 使用方法</h3>
+<pre><code class="language-bash"># 1. 首先运行登录工具获取 cookie
+./xiaohongshu-login-darwin-arm64
+
+# 2. 然后启动 MCP 服务
+./xiaohongshu-mcp-darwin-arm64
+
+# 或指定参数
+./xiaohongshu-mcp-darwin-arm64 -headless=false
+</code></pre>
+<h3>⚠️ 注意事项</h3>
+<ul>
+<li>首次运行时会自动下载无头浏览器（约 150MB），请确保网络连接正常</li>
+<li>后续运行无需重复下载浏览器</li>
+<li>登录工具生成的 cookie 保存在 <code>~/.xiaohongshu/cookies.json</code></li>
+</ul>
+<h3>📊 构建信息</h3>
+<ul>
+<li><strong>Commit</strong>: 7f0fe84a319b66d4226d9a71373406b663ffe67c</li>
+<li><strong>Go Version</strong>: 1.27.5</li>
+<li><strong>Build Time</strong>: 2026-12-20T07:54:54Z</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/xpzouying/xiaohongshu-mcp/releases/tag/v2.8.1" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="anomalyco/opencode">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/anomalyco/opencode" rel="noopener noreferrer">anomalyco/opencode <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">2 releases · 2 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v2.6.6</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T07:28:46Z">2026-12-20T07:28:46Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h3>Highlights</h3>
+<ul>
+<li><strong>GUI plugins on Web and remote servers</strong>: Experimental GUI plugins now work in OpenCode Web and with remote servers in Desktop, isolated per server while your host server's plugins stay loaded. (<a href="https://github.com/anomalyco/opencode/pull/73679">#73679</a>, <a href="https://github.com/anomalyco/opencode/pull/73713">#73713</a>)</li>
+<li><strong>Refined sidebar headers and grouping</strong>: Collapsible <strong>Pinned</strong> and <strong>Projects</strong> headers, indented rows with a subtle guide rail, cleaner headers without inline chevrons, and <strong>Show on row</strong> shortened to <strong>Show</strong>. (<a href="https://github.com/anomalyco/opencode/pull/73717">#73717</a>)</li>
+<li><strong>Infinite scroll in the Media panel</strong>: Browse large sessions in one continuous list instead of clicking Newer and Older. Pages load as you scroll and stay cached when you scroll back up. (<a href="https://github.com/anomalyco/opencode/pull/73639">#73639</a>)</li>
+</ul>
+<h3>Core</h3>
+<h4>Improvements</h4>
+<ul>
+<li>Add optional <code>include=files</code> and conditional <code>revision</code> query parameters to <code>GET /api/plugin/gui</code> (plus <code>files</code> and <code>filesError</code> fields and updated <code>@opencode/client</code> bindings) so remote and Web clients fetch GUI plugin bundles once with extension, symlink, and size checks (512 files / 2 MiB per file / 16 MiB total) and skip re-downloading unchanged bundles. (<a href="https://github.com/anomalyco/opencode/pull/73679">#73679</a>)</li>
+</ul>
+<h3>Desktop</h3>
+<h4>Improvements</h4>
+<ul>
+<li>Run third-party experimental GUI plugins in OpenCode Web and against remote <code>opencode serve</code> instances in Desktop, scoping discovery, secrets, live refreshes, and reconnect resyncs to each server while keeping your host server's plugins loaded across server switches, preserving <code>local</code> access for host-server plugins, and filtering <strong>Settings → Extensions → Plugins</strong> to the selected server. (<a href="https://github.com/anomalyco/opencode/pull/73679">#73679</a>, <a href="https://github.com/anomalyco/opencode/pull/73713">#73713</a>)</li>
+<li>Replace the <strong>Media</strong> panel's 24-item <strong>Newer</strong> / <strong>Older</strong> pagination with infinite scroll and windowed thumbnails, loading 48 files at a time and keeping loaded pages cached as you scroll back up. (<a href="https://github.com/anomalyco/opencode/pull/73639">#73639</a>)</li>
+<li>Refine sidebar section headers and project grouping: add collapsible <strong>Pinned</strong> and <strong>Projects</strong> headers, indent rows with a subtle vertical guide rail under grouped headers, remove inline chevrons and project-badge dimming, match header height and spacing to session rows so toggling grouping does not jump, restore hover highlights, move <strong>List options</strong> onto the first automatic section header in <strong>Recent</strong> sort instead of a permanent <strong>Sessions</strong> header, and rename <strong>Show on row</strong> to <strong>Show</strong>. (<a href="https://github.com/anomalyco/opencode/pull/73717">#73717</a>)</li>
+<li>Enable SVG <code>&lt;text&gt;</code> rendering inside the desktop image cache with pre-validated default fonts. (<a href="https://github.com/anomalyco/opencode/pull/73632">#73632</a>)</li>
+<li>Speed up Desktop startup by streaming initial project and active-session lists off the UI thread, seeding pre-baked metadata for built-in plugins instead of booting them on launch, settling updater release-notes checks natively when nothing needs to be shown, reading a pre-merged default theme payload without scanning the full bundled catalog, and compiling secondary disk-plugin modules on demand with fewer filesystem scans. (<a href="https://github.com/anomalyco/opencode/pull/73704">#73704</a>, <a href="https://github.com/anomalyco/opencode/pull/73705">#73705</a>, <a href="https://github.com/anomalyco/opencode/pull/73714">#73714</a>, <a href="https://github.com/anomalyco/opencode/pull/73746">#73746</a>)</li>
+<li>Speed up scrolling, side-pane resizing, and rendering across the timeline, viewers, sidebar, and panel menus—including at fractional display scaling—with GPU-accelerated scroll updates that stay active while a sticky timeline header is pinned, offscreen paint culling, lighter side-pane motion, partial redraws for looping animations, precompiled Metal pipelines on macOS, cached text and code-block rendering, compact glyph runs, leaner text and plugin-boot allocations, and a fluid <strong>Context</strong> panel layout. (<a href="https://github.com/anomalyco/opencode/pull/73658">#73658</a>, <a href="https://github.com/anomalyco/opencode/pull/73668">#73668</a>, <a href="https://github.com/anomalyco/opencode/pull/73671">#73671</a>, <a href="https://github.com/anomalyco/opencode/pull/73680">#73680</a>, <a href="https://github.com/anomalyco/opencode/pull/73718">#73718</a>, <a href="https://github.com/anomalyco/opencode/pull/73726">#73726</a>, <a href="https://github.com/anomalyco/opencode/pull/73727">#73727</a>, <a href="https://github.com/anomalyco/opencode/pull/73737">#73737</a>)</li>
+<li>Lower idle and background CPU and GPU usage by releasing GPU resources when minimized or closed, pausing hidden server-health and automations polling, skipping streaming wakes for hidden, covered, minimized, or sleeping sibling windows, lowering idle polling for settled browser tabs, and sharing a single event-driven poller across remote-browser tunnels removing idle keepalive pings on loopback MCP App streams and 4 Hz polling on paused file previews, skipping unchanged remote cookie-mirror diffs, replacing 10 Hz polling on plugin-embedded web views with event-driven waits, retiring the idle storage JSON writer thread (skipping temporary DOM builds for smaller storage writes), and sharing cached/revalidated HTTP response bodies instead of cloning them. (<a href="https://github.com/anomalyco/opencode/pull/73688">#73688</a>, <a href="https://github.com/anomalyco/opencode/pull/73690">#73690</a>, <a href="https://github.com/anomalyco/opencode/pull/73696">#73696</a>, <a href="https://github.com/anomalyco/opencode/pull/73709">#73709</a>, <a href="https://github.com/anomalyco/opencode/pull/73721">#73721</a>, <a href="https://github.com/anomalyco/opencode/pull/73724">#73724</a>, <a href="https://github.com/anomalyco/opencode/pull/73732">#73732</a>, <a href="https://github.com/anomalyco/opencode/pull/73740">#73740</a>, <a href="https://github.com/anomalyco/opencode/pull/73741">#73741</a>, <a href="https://github.com/anomalyco/opencode/pull/73748">#73748</a>, <a href="https://github.com/anomalyco/opencode/pull/73749">#73749</a>, <a href="https://github.com/anomalyco/opencode/pull/73744">#73744</a>, <a href="https://github.com/anomalyco/opencode/pull/73752">#73752</a>)</li>
+<li>Speed up sidebar navigation and tab switching by skipping offscreen sidebar sections, redundant closed-project and theme scans, and unnecessary tab-order copies, caching tab-strip session state and per-tab metadata across switches, deduplicating project worktrees faster, rendering only the newest screenful first when opening an unvisited session tab while older messages load in the background, and reducing row-height cache churn so switching between long sessions or viewing timelines in split panes and alternate reading widths avoids repeatedly decompressing full messages. (<a href="https://github.com/anomalyco/opencode/pull/73683">#73683</a>, <a href="https://github.com/anomalyco/opencode/pull/73686">#73686</a>, <a href="https://github.com/anomalyco/opencode/pull/73687">#73687</a>, <a href="https://github.com/anomalyco/opencode/pull/73710">#73710</a>, <a href="https://github.com/anomalyco/opencode/pull/73715">#73715</a>, <a href="https://github.com/anomalyco/opencode/pull/73723">#73723</a>, <a href="https://github.com/anomalyco/opencode/pull/73733">#73733</a>)</li>
+<li>Keep the composer and interactive views responsive by preserving the composer across empty draft switches, revealing the <strong>Default</strong> effort button on hover without rebuilding it, caching unchanged plain-text prompts, skipping work for closed overlays, dropping redundant hover-transition allocations, and avoiding duplicate renders when plugin panels and views first mount or change dependencies. (<a href="https://github.com/anomalyco/opencode/pull/73689">#73689</a>, <a href="https://github.com/anomalyco/opencode/pull/73707">#73707</a>, <a href="https://github.com/anomalyco/opencode/pull/73728">#73728</a>, <a href="https://github.com/anomalyco/opencode/pull/73729">#73729</a>)</li>
+<li>Reduce live session and streaming overhead by coalescing interleaved tool-progress updates across sessions and skipping parent-session redraws for child tool progress, formatting streaming Markdown tables incrementally by reusing settled rows and verified prefixes, tracking media flags, table widths, and reasoning headings without full rescans, detecting reply heading levels without reparsing full Markdown, keeping prefix caching active when math syntax appears only inside code blocks, skipping ANSI stripping on collapsed execute calls, and accelerating JSON string decoding on ARM64. (<a href="https://github.com/anomalyco/opencode/pull/73660">#73660</a>, <a href="https://github.com/anomalyco/opencode/pull/73681">#73681</a>, <a href="https://github.com/anomalyco/opencode/pull/73697">#73697</a>, <a href="https://github.com/anomalyco/opencode/pull/73698">#73698</a>, <a href="https://github.com/anomalyco/opencode/pull/73700">#73700</a>, <a href="https://github.com/anomalyco/opencode/pull/73701">#73701</a>, <a href="https://github.com/anomalyco/opencode/pull/73720">#73720</a>, <a href="https://github.com/anomalyco/opencode/pull/73731">#73731</a>)</li>
+</ul>
+<h4>Bug fixes</h4>
+<ul>
+<li>Fix a crash when rendering compact glyphs after idle shadow-buffer trimming. (<a href="https://github.com/anomalyco/opencode/pull/73682">#73682</a>)</li>
+<li>Sharpen text and fix smeared bold text in OpenCode Web by removing double-gamma correction on browser-rendered glyphs on Windows and Linux, re-enabling TrueType font hinting, and enabling WebGPU dual-source blending when supported. (<a href="https://github.com/anomalyco/opencode/pull/73727">#73727</a>)</li>
+<li>Expose bold <strong>PingFang</strong> weights on macOS (supporting PingFang variation tables) so bold Chinese text renders with the right weight. (<a href="https://github.com/anomalyco/opencode/pull/73737">#73737</a>)</li>
+<li>Render stock inverted (XOR) cursors on Windows with a contrasting halo so they stay visible against dark and light backgrounds. (<a href="https://github.com/anomalyco/opencode/pull/73737">#73737</a>)</li>
+<li>Add native KDE Wallet support for importing Chromium and Electron browser cookies on Linux, reporting missing or invalid encryption keys instead of failing silently. (<a href="https://github.com/anomalyco/opencode/pull/73670">#73670</a>)</li>
+<li>Clear the saved reading position when returning to the bottom of a timeline or replacing evicted history, so switching back to a session no longer jumps up to an old spot. (<a href="https://github.com/anomalyco/opencode/pull/73638">#73638</a>)</li>
+<li>Fix uploading a project icon by clicking or dropping an image in <strong>Project Settings</strong> on OpenCode Web. (<a href="https://github.com/anomalyco/opencode/pull/73630">#73630</a>)</li>
+<li>Stop truncating the active sidebar session title early at rest in <strong>Manual</strong> sort when the close button is hidden. (<a href="https://github.com/anomalyco/opencode/pull/73627">#73627</a>)</li>
+<li>Keep sidebar session title weight steady on selection so selecting a row no longer shifts its text horizontally. (<a href="https://github.com/anomalyco/opencode/pull/73717">#73717</a>)</li>
+<li>Smooth high-resolution mouse-wheel scrolling on Linux X11 and Wayland. (<a href="https://github.com/anomalyco/opencode/pull/73680">#73680</a>)</li>
+<li>Keep macOS Core Animation caret offload disabled by default and out of fullscreen, and keep lost focus on the modal container in OpenCode Web. (<a href="https://github.com/anomalyco/opencode/pull/73680">#73680</a>)</li>
+<li>Defer within-app promised-file drag writes on Linux until a drop is accepted. (<a href="https://github.com/anomalyco/opencode/pull/73632">#73632</a>)</li>
+<li>Scope the OpenCode Web split-loader state to the active hook to avoid stale-loader conflicts, and preserve in-flight enter animations when a hold is extended. (<a href="https://github.com/anomalyco/opencode/pull/73668">#73668</a>)</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.6" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v2.6.5</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T21:22:27Z">2026-12-19T21:22:27Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h3>Highlights</h3>
+<ul>
+<li><strong>Configurable Prompt Shortcuts</strong>: In <strong>Settings › Shortcuts › Prompt</strong>, you can rebind all five send and newline actions, including using <code>Mod+Enter</code> to send and <code>Enter</code> for a newline. (<a href="https://github.com/anomalyco/opencode/pull/73023">#73023</a>)</li>
+<li><strong>Project Sidebar Actions</strong>: Hover a project group’s header to start a session in that project, or right-click it for bulk actions such as marking sessions read, hiding them, or closing tabs. (<a href="https://github.com/anomalyco/opencode/pull/72958">#72958</a>)</li>
+<li><strong>Full-Width File Previews</strong>: Use the new <strong>Full width</strong> toolbar button in rendered Markdown and HTML previews to fill the file panel; your choice persists across restarts. (<a href="https://github.com/anomalyco/opencode/pull/72826">#72826</a>)</li>
+<li><strong>Gemini Helium by Default</strong>: New Google AI plan sessions and native TUI sign-ins now select Gemini Helium at <code>high</code> effort by default, while preserving your configured default. (<a href="https://github.com/anomalyco/opencode/pull/73058">#73058</a>)</li>
+</ul>
+<h3>Core</h3>
+<h4>Improvements</h4>
+<ul>
+<li>Made Gemini Helium the default Google AI plan model while retaining Hydrogen and the other supported models. (<a href="https://github.com/anomalyco/opencode/pull/73058">#73058</a>)</li>
+<li>Continue model execution after an empty stop response instead of prematurely ending the session. (<a href="https://github.com/anomalyco/opencode/pull/73539">#73539</a>)</li>
+<li>Made Code Mode <code>llm()</code> calls stateless so they no longer create temporary session history, while still recording usage against the parent session. (<a href="https://github.com/anomalyco/opencode/pull/73209">#73209</a>)</li>
+</ul>
+<h4>Bug fixes</h4>
+<ul>
+<li>Publish the first streamed model delta immediately instead of waiting for another event. (<a href="https://github.com/anomalyco/opencode/pull/72486">#72486</a>)</li>
+<li>Accept bare tool names from Claude Agent integrations. (<a href="https://github.com/anomalyco/opencode/pull/73106">#73106</a>)</li>
+<li>Send configured MCP headers during same-origin OAuth requests. (<a href="https://github.com/anomalyco/opencode/pull/72662">#72662</a>)</li>
+<li>Avoid activating idle locations merely to list pending permissions. (<a href="https://github.com/anomalyco/opencode/pull/72908">#72908</a>)</li>
+</ul>
+<h3>TUI</h3>
+<h4>Improvements</h4>
+<ul>
+<li>Select Gemini Helium at <code>high</code> effort after signing into a Google AI plan. (<a href="https://github.com/anomalyco/opencode/pull/73079">#73079</a>)</li>
+<li>Added cache telemetry to the native TUI and Mini views. (<a href="https://github.com/anomalyco/opencode/pull/71897">#71897</a>)</li>
+</ul>
+<h4>Bug fixes</h4>
+<ul>
+<li>Open the current session timeline immediately while older prompts load, and show a delayed loading overlay while <code>--continue</code> resolves. (<a href="https://github.com/anomalyco/opencode/pull/71471">#71471</a>, <a href="https://github.com/anomalyco/opencode/pull/71459">#71459</a>)</li>
+<li>Complete nested files correctly in configured prompt references. (<a href="https://github.com/anomalyco/opencode/pull/71427">#71427</a>)</li>
+<li>Skip empty permission and form writes while synchronizing a session family. (<a href="https://github.com/anomalyco/opencode/pull/72910">#72910</a>)</li>
+</ul>
+<h3>Desktop</h3>
+<h4>Improvements</h4>
+<ul>
+<li>Added configurable send, alternate-send, queue-first, send-in-place, and newline shortcuts under <strong>Settings › Shortcuts › Prompt</strong>. (<a href="https://github.com/anomalyco/opencode/pull/73023">#73023</a>)</li>
+<li>Added new-session and bulk-action menus to project group headers. (<a href="https://github.com/anomalyco/opencode/pull/72958">#72958</a>)</li>
+<li>Added a persistent <strong>Full width</strong> toggle to rendered Markdown and HTML file previews. (<a href="https://github.com/anomalyco/opencode/pull/72826">#72826</a>)</li>
+<li>Reworked the sidebar around a permanent <strong>Sessions</strong> header, optional session counts, project grouping for Recent sessions, and a bottom <strong>Hidden</strong> section. (<a href="https://github.com/anomalyco/opencode/pull/72954">#72954</a>, <a href="https://github.com/anomalyco/opencode/pull/72957">#72957</a>, <a href="https://github.com/anomalyco/opencode/pull/73373">#73373</a>, <a href="https://github.com/anomalyco/opencode/pull/73477">#73477</a>)</li>
+<li>Added <strong>Pin</strong> to the session header menu, session renaming and pinned sessions in narrow layouts, and drag reordering for pinned chats. (<a href="https://github.com/anomalyco/opencode/pull/72819">#72819</a>, <a href="https://github.com/anomalyco/opencode/pull/72851">#72851</a>, <a href="https://github.com/anomalyco/opencode/pull/72854">#72854</a>, <a href="https://github.com/anomalyco/opencode/pull/73334">#73334</a>)</li>
+<li>Added Kabyle (Taqbaylit) to the language picker. (<a href="https://github.com/anomalyco/opencode/pull/72821">#72821</a>)</li>
+<li>Added <strong>File › Quit</strong> and <code>Ctrl+Q</code> on Linux. (<a href="https://github.com/anomalyco/opencode/pull/73501">#73501</a>)</li>
+<li>Added native MP4 recording support to <code>rune-drive</code>. (<a href="https://github.com/anomalyco/opencode/pull/73078">#73078</a>)</li>
+<li>Improved responsiveness across large timelines, file search, browser history, model pickers, sidebar navigation, tab switching, plugin startup, and browser rendering.</li>
+</ul>
+<h4>Bug fixes</h4>
+<ul>
+<li>Fixed shortcut overrides across the composer, terminal, menus, browser pane, and settings search; also preserved Return and IME behavior and prevented printable shortcuts from firing while typing. Thanks <a href="https://github.com/CasualDeveloper">@CasualDeveloper</a> for the Return/IME fix. (<a href="https://github.com/anomalyco/opencode/pull/73015">#73015</a>, <a href="https://github.com/anomalyco/opencode/pull/55313">#55313</a>, <a href="https://github.com/anomalyco/opencode/pull/72830">#72830</a>)</li>
+<li>Fixed pasted images for non-vision models, failed slash-command draft preservation, queued question handlers, timeline pinning during composer edits, and macOS text replacements. (<a href="https://github.com/anomalyco/opencode/pull/72907">#72907</a>, <a href="https://github.com/anomalyco/opencode/pull/73257">#73257</a>, <a href="https://github.com/anomalyco/opencode/pull/72865">#72865</a>, <a href="https://github.com/anomalyco/opencode/pull/72967">#72967</a>, <a href="https://github.com/anomalyco/opencode/pull/73085">#73085</a>)</li>
+<li>Fixed WSL launching a second sidecar, sidecar plugin discovery outside active locations, and cold-start GUI plugin synchronization races. (<a href="https://github.com/anomalyco/opencode/pull/73537">#73537</a>, <a href="https://github.com/anomalyco/opencode/pull/73328">#73328</a>, <a href="https://github.com/anomalyco/opencode/pull/73592">#73592</a>)</li>
+<li>Fixed file trees disappearing after many handle allocations or location shutdowns, binary preview downloads, preview reload position, and scroll position after closing search. (<a href="https://github.com/anomalyco/opencode/pull/73371">#73371</a>, <a href="https://github.com/anomalyco/opencode/pull/73394">#73394</a>, <a href="https://github.com/anomalyco/opencode/pull/73133">#73133</a>, <a href="https://github.com/anomalyco/opencode/pull/73441">#73441</a>, <a href="https://github.com/anomalyco/opencode/pull/73491">#73491</a>)</li>
+<li>Fixed browser file URLs containing percent-encoded UTF-8, browser reloads, resumed RPC attachment, pinch zoom, right-click dragging, Linux browser pumping, and macOS select popups. (<a href="https://github.com/anomalyco/opencode/pull/73582">#73582</a>, <a href="https://github.com/anomalyco/opencode/pull/73437">#73437</a>, <a href="https://github.com/anomalyco/opencode/pull/73316">#73316</a>, <a href="https://github.com/anomalyco/opencode/pull/72861">#72861</a>, <a href="https://github.com/anomalyco/opencode/pull/73234">#73234</a>, <a href="https://github.com/anomalyco/opencode/pull/73065">#73065</a>, <a href="https://github.com/anomalyco/opencode/pull/72911">#72911</a>)</li>
+<li>Fixed hidden-session search and resurfacing, project ordering and matching, draft grouping, new-session running status, and Home behavior after closing all tabs. (<a href="https://github.com/anomalyco/opencode/pull/73528">#73528</a>, <a href="https://github.com/anomalyco/opencode/pull/72906">#72906</a>, <a href="https://github.com/anomalyco/opencode/pull/72964">#72964</a>, <a href="https://github.com/anomalyco/opencode/pull/73497">#73497</a>, <a href="https://github.com/anomalyco/opencode/pull/73001">#73001</a>, <a href="https://github.com/anomalyco/opencode/pull/73352">#73352</a>, <a href="https://github.com/anomalyco/opencode/pull/73393">#73393</a>)</li>
+<li>Fixed model picker scrolling on mobile, free-model search, effort ordering, and keyboard navigation. (<a href="https://github.com/anomalyco/opencode/pull/72989">#72989</a>, <a href="https://github.com/anomalyco/opencode/pull/73218">#73218</a>, <a href="https://github.com/anomalyco/opencode/pull/73468">#73468</a>, <a href="https://github.com/anomalyco/opencode/pull/72985">#72985</a>, <a href="https://github.com/anomalyco/opencode/pull/73323">#73323</a>)</li>
+<li>Fixed Chinese regional font shaping, custom and plugin theme token resolution, Windows touch-keyboard layout, and narrow drawers on short viewports. (<a href="https://github.com/anomalyco/opencode/pull/73476">#73476</a>, <a href="https://github.com/anomalyco/opencode/pull/73479">#73479</a>, <a href="https://github.com/anomalyco/opencode/pull/73037">#73037</a>, <a href="https://github.com/anomalyco/opencode/pull/72997">#72997</a>, <a href="https://github.com/anomalyco/opencode/pull/73590">#73590</a>)</li>
+<li>Improved accessibility for timeline headings and diffs, message navigation, permissions, browser dialogs, docks, code and diff viewers, tabs, notices, shortcuts, and terminal search. (<a href="https://github.com/anomalyco/opencode/pull/72806">#72806</a>, <a href="https://github.com/anomalyco/opencode/pull/72832">#72832</a>, <a href="https://github.com/anomalyco/opencode/pull/73285">#73285</a>, <a href="https://github.com/anomalyco/opencode/pull/73289">#73289</a>, <a href="https://github.com/anomalyco/opencode/pull/73311">#73311</a>, <a href="https://github.com/anomalyco/opencode/pull/73320">#73320</a>, <a href="https://github.com/anomalyco/opencode/pull/73322">#73322</a>)</li>
+</ul>
+<h3>Extensions</h3>
+<h4>Bug fixes</h4>
+<ul>
+<li><code>Composer.IsEmpty()</code> now treats files that are still loading or uploading as attachments. (<a href="https://github.com/anomalyco/opencode/pull/72827">#72827</a>)</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.5" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="thedotmack/claude-mem">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/thedotmack/claude-mem" rel="noopener noreferrer">thedotmack/claude-mem <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">5 releases · 5 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v17.16.1</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T05:58:55Z">2026-12-20T05:58:55Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>Starting a Cloud Sync trial connects this computer in the same step</h2>
+<ul>
+<li><strong>Choosing the free Cloud Sync trial on the setup page now brings this computer along</strong> (#7548 by @thedotmack). Since 17.3.1 the trial opened in a separate tab, and you had to come back to setup and press Connect your device afterwards; most people stopped in between. Now the installer opens the trial with this computer attached: start the trial, type the code the setup page shows when cmem.ai asks, and this computer syncs.
+<ul>
+<li>The trial never depends on the connection. If the installer can't attach this computer, or no new tab opens within 15 seconds, the setup page offers the direct trial link as before.</li>
+</ul>
+</li>
+</ul>
+
+    <p class="release-link"><a href="https://github.com/thedotmack/claude-mem/releases/tag/v17.16.1" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v17.16.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T02:52:08Z">2026-12-20T02:52:08Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>A Cloud Sync status line at the top of every session</h2>
+<ul>
+<li><strong>Every session now opens with one line about Cloud Sync</strong> (#7516 by @thedotmack), where the free-trial pitch used to be. It shows whether sync is on, how many memories and computers you have, and when this computer last synced.
+<ul>
+<li><strong>On a Cloud Sync trial</strong>, the line shows the days left. Without a saved card it links to https://cmem.ai/add-card, where you can add one for $0 today.</li>
+<li><strong>When sync is behind or stuck</strong>, the line says how many records are waiting to upload, or how many need attention.</li>
+<li><strong>Without Cloud Sync</strong>, the line offers a 30-day free trial at https://cmem.ai/try-sync. A stopped plan links to https://cmem.ai/restart-sync.</li>
+<li>The line costs your session no wait: claude-mem asks cmem.ai for your plan at most every 15 minutes, in the background, and never asks any other server.</li>
+</ul>
+</li>
+</ul>
+<h2>Search</h2>
+<ul>
+<li><strong>You can now rank relevance search by meaning alone</strong> (#7542 by @LuckVd, reported by @Sceletor in #7538). Turn off Settings → Search → Hybrid fusion (<code>CLAUDE_MEM_SEARCH_HYBRID_FUSION=false</code>) when questions worded differently from your memories put the right one below its first place. Fusion with keyword matches stays on by default.</li>
+</ul>
+<h2>Auto-update</h2>
+<ul>
+<li><strong>Auto-update works when claude-mem's worker cannot find <code>npx</code></strong> (#7544 by @thedotmack). A worker started by an app or a service can miss Node.js on its PATH. On macOS and Linux the updater now looks where Node.js usually lives (nvm, Volta, fnm, mise, <code>~/.local/bin</code>, Homebrew and <code>/usr/local/bin</code>). Windows is unchanged.</li>
+</ul>
+<p>Thanks to everyone who contributed: @LuckVd and @Sceletor.</p>
+
+    <p class="release-link"><a href="https://github.com/thedotmack/claude-mem/releases/tag/v17.16.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v17.15.2</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T01:58:29Z">2026-12-20T01:58:29Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>Fixes search by meaning on many Intel and AMD computers</h2>
+<ul>
+<li><strong>Search by meaning finds the right memories again on x86 processors without VNNI</strong> (#7543 by @thedotmack, reported by @Sceletor in #7537). Since 17.5.0, these computers gave nearly every memory the same fingerprint, so the right one often did not come up. This affects AMD Ryzen up to the 5000 series and most Intel desktop processors before the 12th generation. Apple Silicon and other ARM computers were not affected.
+<ul>
+<li><strong>Your search index is rebuilt for you</strong> on every Intel and AMD computer, on your own machine and at low priority. It uses no model tokens, and your memories do not change. With a large history it can take a while; until it finishes, some older memories are found by keyword only.</li>
+</ul>
+</li>
+</ul>
+<h2>Auto-update</h2>
+<ul>
+<li><strong>A Mac that goes to sleep during an update no longer has that update cancelled when it wakes</strong> (#7541 by @thedotmack).</li>
+</ul>
+<h2>Other fixes</h2>
+<ul>
+<li><strong>The first-memory date in stats is right</strong> for histories that mix older and newer time formats (#7535 by @Boulea7).</li>
+<li><strong>Less Git work in repositories with branches Git cannot compare</strong>: Claude-mem waits a minute before asking again (#7539 by @LuckVd).</li>
+</ul>
+<p>Thanks to everyone who contributed: @Boulea7, @LuckVd and @Sceletor.</p>
+
+    <p class="release-link"><a href="https://github.com/thedotmack/claude-mem/releases/tag/v17.15.2" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v17.15.1</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T00:41:07Z">2026-12-20T00:41:07Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>Fixes temp folders that could fill a Windows drive</h2>
+<ul>
+<li><strong>Claude-mem no longer fills the Windows temp folder</strong> (#7533 by @thedotmack, reported by @DamienLaw in #7531). Since 17.14.0, in a large Git repository with unmerged branches, reads could leave <code>claude-mem-merge-tree-*</code> folders behind. One computer collected 96 GB in 22 hours. A Git check that ran over its 5-second limit was never fully stopped, so its folder couldn't be deleted, and the next read started another one.
+<ul>
+<li><strong>The leftover folders are deleted for you.</strong> The worker starts removing them 5 minutes after the update. A large backlog can take hours.</li>
+<li>A slow check is now stopped completely and not repeated on every read. This also ends the extra disk and processor use.</li>
+</ul>
+</li>
+</ul>
+<h2>New</h2>
+<ul>
+<li><strong>QwenCloud preset for the OpenAI-compatible provider</strong> (#7526 by @kwy404). Pick <code>qwencloud</code> and add your key; the address and model are filled in.</li>
+</ul>
+<h2>Search and context</h2>
+<ul>
+<li><strong>Titles in Chinese, Japanese and other languages without spaces rank properly</strong> in quick search (#7520 by @JennyMa11).</li>
+<li><strong>Transcript search finds words that were split in storage</strong> (#7521 by @Boulea7).</li>
+<li><strong>The note shown after compaction keeps long requests with many lines</strong> (#7524 by @Boulea7). This note is off unless you turned it on.</li>
+</ul>
+<h2>Excluded projects</h2>
+<ul>
+<li><strong>Windows project paths match whatever their upper and lower case</strong> (#7527 by @kwy404), and <strong>Hermes and OMP follow the same rules as everything else in hosted mode</strong> (#7530 by @thedotmack).</li>
+</ul>
+<h2>Your 2026 year in review</h2>
+<ul>
+<li><strong>On macOS, the reminder sits above the message box</strong> (#7525 by @ajsai47).</li>
+<li><strong>The free trial link opens on the 30-day trial with no card</strong> (#7528 by @ajsai47), as the recap says.</li>
+<li><strong>Anonymous telemetry now counts the reminder, the button that closed it</strong> (#7532 by @ajsai47), <strong>and whether a recap was made</strong> (#7536 by @ajsai47). It never includes your stats, titles or paths, and it follows your <a href="https://docs.claude-mem.ai/telemetry">telemetry setting</a>.</li>
+</ul>
+<h2>Integrations</h2>
+<ul>
+<li><strong>OpenCode: shortened tool output keeps whole characters and emoji</strong> (#7523 by @kwy404).</li>
+<li><strong>Hermes: the plugin declares every hook it uses</strong>, so it passes the catalog's check (#7529 by @ajsai47).</li>
+<li><strong>Hermes recall trial results are published</strong> (#7522 by @ajsai47).</li>
+</ul>
+<p>Thanks to everyone who contributed: @ajsai47, @Boulea7, @DamienLaw, @JennyMa11 and @kwy404.</p>
+
+    <p class="release-link"><a href="https://github.com/thedotmack/claude-mem/releases/tag/v17.15.1" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v17.15.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T20:21:00Z">2026-12-19T20:21:00Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>Cloud Sync starts the moment you connect, plus better search and about 40 fixes</h2>
+<ul>
+<li><strong>Cloud Sync starts as soon as your computer is connected</strong> (#7514 by @thedotmack). Setup said &quot;connected&quot;, but the worker only picked up the connection once every remaining setup screen was finished. If you closed the page or the terminal first, nothing synced until the worker next restarted. Now it starts within seconds.
+<ul>
+<li><strong>Already connected and seeing nothing sync?</strong> Updating restarts the worker, which picks up your saved connection. You can also run <code>npx claude-mem restart</code>.</li>
+</ul>
+</li>
+</ul>
+<h2>New</h2>
+<ul>
+<li><strong>Your 2026 year in review gets an invitation</strong> (#7438 by @ajsai47). Until January 13, Claude Code and Codex sessions can show a small reminder with your own counts, at most four times and no more than once a day. The recap opens on your computer, and nothing is posted for you. To stop it for good, click × or run <code>npx claude-mem@latest 2026 --dismiss</code>. To never see it, set <code>CLAUDE_MEM_ANNOUNCEMENTS</code> to <code>off</code> in <code>~/.claude-mem/settings.json</code>.</li>
+<li><strong>Record Goose sessions</strong> (#7457, #7461 and #7462 by @ajsai47). A Goose plugin saves your sessions, including tool calls that fail, and searches your memories. See the <a href="https://docs.claude-mem.ai/goose-integration">Goose guide</a>.</li>
+<li><strong>Connect more agents to your memories with CC Switch</strong> (#7456 and #7461 by @ajsai47). One-click links add memory search to MCP-capable agents. They add search only; they don't record sessions. See the <a href="https://docs.claude-mem.ai/cc-switch-integration">CC Switch guide</a>.</li>
+<li><strong>The startup timeline and memory instructions are in Chinese for Chinese modes</strong> (#7473 by @Boulea7).</li>
+<li><strong>Use your own embedding service for search by meaning</strong> (#7500 by @DEAN-Cherry). It is off unless you set it up in a private file, works with OpenAI-compatible services, and can cost money there: it sends your saved memories and prompts from every project to the service you choose.</li>
+<li><strong>New examples:</strong> Paperclip (#7483), TealTiger (#7495), Omnigent (#7496) and Amazon Bedrock AgentCore (#7517), and a recall check for Copilot in VS Code (#7482), all by @priy-anshugupta.</li>
+</ul>
+<h2>Search</h2>
+<ul>
+<li><strong>Searching a date uses your local calendar day</strong> (#7481 by @xinxuxin, fixes #7480). In Los Angeles, a search for December 18 used to return the evening of December 17.</li>
+<li><strong>Transcript results show the part that matched</strong> (#7515 by @JennyMa11), and the text is no longer cut in the middle of a character (#7458 by @HEOJUNFO).</li>
+<li><strong>File and folder searches find more of what's there:</strong> paths that mix slashes and backslashes (#7472 by @kremnyi), repeated slashes (#7478 by @JennyMa11) and Windows paths recorded with different casing (#7513 by @JennyMa11).</li>
+<li><strong>Deep search finds punctuation and emoji</strong> such as <code>-&gt;</code> or <code>&amp;&amp;</code> (#7509 by @rtmalikian, fixes #7508).</li>
+<li><strong>Transcript search keeps vowel marks</strong> in languages that use them (#7503 by @kremnyi), and <strong>the viewer's filters match accented text</strong> however it was typed (#7504 by @kremnyi).</li>
+<li><strong>Text after a NUL character can be found</strong> (#7475 by @kremnyi).</li>
+</ul>
+<h2>The newest item really is the newest</h2>
+<p>Some older records store time in seconds and newer ones in milliseconds, which could put old items first. This is fixed in:</p>
+<ul>
+<li>the startup context's recent sessions (#7479 by @JennyMa11)</li>
+<li>My Work's latest activity (#7489 by @JennyMa11)</li>
+<li>the session list's titles (#7487 by @kremnyi)</li>
+<li>file history (#7484 by @Wrestle7)</li>
+<li>Drex exports (#7486 by @kremnyi)</li>
+<li>knowledge corpora (#7518 by @JennyMa11)</li>
+</ul>
+<h2>Privacy</h2>
+<ul>
+<li><strong>Secrets are removed from two more log entries:</strong> tool inputs in the observer audit (#7467) and the observer reply preview (#7464), both by @DeryFerd.</li>
+</ul>
+<h2>Windows</h2>
+<ul>
+<li><strong>Claude-mem no longer mistakes unrelated processes for its own when it stops one</strong> (#7497 by @thedotmack). Windows reuses process numbers, so it could try to stop a system process.</li>
+<li><strong>iMessage setup can run npm and npx</strong> (#7488 by @yehonatanshalit).</li>
+</ul>
+<h2>Fixes</h2>
+<ul>
+<li><strong>OpenCode: My Work refreshes no longer pay for a title request</strong> (#7460 by @nanami7777777).</li>
+<li><strong>The previous Claude reply still shows after you save a manual note</strong> (#7510 by @JennyMa11).</li>
+<li><strong>Project rules match more file paths in your prompts:</strong> paths followed by a line and column (#7474 by @kremnyi), paths between contractions like <code>don't</code> (#7505 by @kremnyi) and paths with <code>[id]</code> or <code>(group)</code> folders (#7498 by @JennyMa11).</li>
+<li><strong>My Work finds the project when a folder path has <code>&amp;</code> or parentheses</strong> (#7506 by @kremnyi).</li>
+<li><strong>Git remotes with an IPv6 address get the right project name</strong> (#7507 by @kremnyi).</li>
+<li><strong>A memory that contains context tags no longer ends the saved block early</strong> (#7463 by @DeryFerd), and <strong>folder timelines keep titles that look like token counts</strong> (#7476 by @kremnyi).</li>
+<li><strong>The timeline's days are in order</strong> (#7469 by @Boulea7).</li>
+<li><strong>Prompt histories that start with a byte-order mark import</strong> (#7490 by @kremnyi), and <strong>compressed transcripts with skippable frames are read</strong> (#7454 by @rtmalikian).</li>
+<li><strong>Retry dates without a time zone are read as UTC</strong> (#7493 by @kremnyi).</li>
+<li><strong>Shortened text keeps whole characters and emoji</strong> in code outlines (#7502), GBrain exports (#7477) and Hindsight exports (#7492) by @kremnyi, iMessage tapbacks (#7511 by @kstanghere) and integration errors (#7485 by @z1-0).</li>
+<li><strong>Notion exports count each concept once, whatever its casing</strong> (#7494 by @kremnyi).</li>
+<li><strong>A malformed attachment ID is refused before any cloud request</strong> (#7447 by @DeryFerd).</li>
+<li><strong>The UberLLM preset has its new name, MartLLM</strong> (#7455 by @al-global-tech).</li>
+</ul>
+<h2>Tests</h2>
+<ul>
+<li>#7449, #7450 and #7451 by @DeryFerd; #7499 by @JennyMa11; #7491 and #7501 by @thedotmack.</li>
+</ul>
+<p>Thanks to everyone who contributed: @ajsai47, @al-global-tech, @Boulea7, @DEAN-Cherry, @DeryFerd, @HEOJUNFO, @JennyMa11, @kremnyi, @kstanghere, @nanami7777777, @priy-anshugupta, @rtmalikian, @Wrestle7, @xinxuxin, @yehonatanshalit and @z1-0.</p>
+
+    <p class="release-link"><a href="https://github.com/thedotmack/claude-mem/releases/tag/v17.15.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="can1357/oh-my-pi">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/can1357/oh-my-pi" rel="noopener noreferrer">can1357/oh-my-pi <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v19.8.6</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T03:48:12Z">2026-12-20T03:48:12Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>@oh-my-pi/pi-agent-core</h2>
+<h3>Added</h3>
+<ul>
+<li><code>AgentTelemetryConfig.userId</code> and <code>AgentTelemetryConfig.sessionId</code> stamp every span with the semconv <code>user.id</code> and <code>session.id</code>; <code>session.id</code> defaults to the conversation, so a host can keep subagent and advisor spans in the root session. Attribute resolvers and span hooks receive both, and <code>telemetrySessionId()</code> derives a child's session (<a href="https://github.com/can1357/oh-my-pi/pull/23053">#23053</a> by <a href="https://github.com/arg3t">@arg3t</a>)</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed <code>planProgressiveShake</code> with <code>targetTokens</code> so it now drops thinking content immediately after dead weight, and drops protected-tail thinking before compacting tail tool results, regardless of any relevance score assigned by a ranker.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>Changed</h3>
+<ul>
+<li>OpenAI GPT-5.6+ requests cache the tools and static system prompt as one head that every session, subagent and fork reads, and no longer send a per-session <code>prompt_cache_key</code>, which kept sessions from reading each other's cached prompt.</li>
+<li><code>cacheRetention: &quot;long&quot;</code> on OpenAI GPT-5.6+ now keeps only that system-prompt head for 12 hours. Conversation writes stay at the 30-minute rate instead of the 12-hour rate, which costs twice as much.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed Google AI Ultra showing an upgrade-your-subscription error when Google requires account verification; the error now keeps Google's verification link (<a href="https://github.com/can1357/oh-my-pi/issues/23483">#23483</a>).</li>
+<li>Fixed relay errors reading <code>upstream_http2_stream_error: Upstream HTTP/2 stream failed</code> ending the turn; they now auto-retry. Codex turns cut by a gateway's <code>upstream_stream_truncated</code> error event now retry instead of failing outright (<a href="https://github.com/can1357/oh-my-pi/issues/23444">#23444</a>, <a href="https://github.com/can1357/oh-my-pi/issues/23487">#23487</a>).</li>
+<li>Fixed in-band tool calls stopping after one is refused as incomplete. The refused call and its parse error are now shown to the model as written, without a zero-width space after <code>&lt;</code> that the model previously copied into later calls (<a href="https://github.com/can1357/oh-my-pi/issues/23472">#23472</a>).</li>
+</ul>
+<h2>@oh-my-pi/pi-catalog</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Stencil Cloud requests now carry up to 90 images instead of 5, and inline images stay under Cloud's 64 MiB request limit. Long sessions with screenshots no longer drop an early image on every new one and pay to re-cache the whole conversation.</li>
+<li>Fixed DeepSeek V4 thinking-level mapping on hosts that use the low/high/max effort scale: Medium now runs at <code>high</code> instead of <code>low</code>, and XHigh runs at <code>high</code>. Hosts that publish their own medium or xhigh levels keep them.</li>
+</ul>
+<h2>@oh-my-pi/pi-coding-agent</h2>
+<h3>Added</h3>
+<ul>
+<li>With <code>task.promptCacheFanout</code> on (off by default), subagents started together on OpenAI GPT-5.6+ write their shared system prompt to the prompt cache once and read it from there, instead of each paying to write it.</li>
+<li><code>/live</code> calls now end after 10 minutes without speech or agent work, so a forgotten or muted call stops billing by the minute. Set <code>live.idleStopMinutes</code> to change the wait, or <code>0</code> to keep calls open (<a href="https://github.com/can1357/oh-my-pi/pull/23409">#23409</a> by <a href="https://github.com/camjac251">@camjac251</a>).</li>
+<li><code>/live</code> calls end after 10 minutes without speech or agent work, so a forgotten or muted call stops billing by the minute; set <code>live.idleStopMinutes</code> to change the wait or <code>0</code> to keep calls open (<a href="https://github.com/can1357/oh-my-pi/pull/23409">#23409</a> by <a href="https://github.com/camjac251">@camjac251</a>)</li>
+<li><code>OMP_OTEL_JUDGMENT_ATTRIBUTES=1</code> makes exported traces readable by Judgment Labs: model calls carry cached and non-cached input separately plus omp's cost when it knows one, and every span carries the root session and user, so a run with subagents stays one Judgment session (<a href="https://github.com/can1357/oh-my-pi/pull/23053">#23053</a> by <a href="https://github.com/arg3t">@arg3t</a>)</li>
+<li><code>OMP_OTEL_USER_ID</code> stamps exported spans with who they belong to (<code>user.id</code>), so several people can share one tracing project (<a href="https://github.com/can1357/oh-my-pi/pull/23053">#23053</a> by <a href="https://github.com/arg3t">@arg3t</a>)</li>
+<li><code>modelOverrides</code> keys accept <code>*</code> wildcards (e.g. <code>codex/gpt-6*</code>), so one entry can cover a family of models; matching entries layer in file order under the model's exact key, merging nested settings field by field</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The line that explains a stalled reply's request (waiting for a response, retrying, no data) now waits a minute instead of twenty seconds before it shows. Set <code>display.requestStatusDelaySeconds</code> to change the wait.</li>
+<li>The subagent tray and the Tape now list running and queued agents newest first. Rows still never move as agents work.</li>
+<li>Subagents never think harder than the agent that spawned them. The parent's current thinking level (its resolved level under <code>auto</code>) caps the child's <code>auto</code> turns, agent-definition and <code>:level</code> selections, <code>effort</code> hints and later effort changes, including after a revive. A parent thinking <code>off</code> spawns subagents with thinking off. A subagent model whose lowest effort is above the parent's runs at that lowest effort. A model you tag with a level (<code>^model:level</code>) keeps that level.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Images dropped to fit a provider's image count or size limit stay dropped for the rest of the session while that model's prompt cache stays warm, so pruning a result or removing an attachment no longer brings an old image back and rewrites the whole cached prompt.</li>
+<li>Snapcompact no longer switches an already-sent tool result between frames and text when an earlier image is pruned or a new one arrives, so the provider prompt cache stays warm until the session rewrites its prefix anyway</li>
+<li>Passing a URL from <code>browser.targets()</code> back as <code>target</code> now adopts that tab, not an earlier-listed tab whose longer URL contains it (e.g. <code>/docs/1</code> picked <code>/docs/10</code>) (<a href="https://github.com/can1357/oh-my-pi/issues/23563">#23563</a>).</li>
+<li>Bash and other streamed tool output no longer reorders text when a multi-byte character lands on the edge of the retained head window (<a href="https://github.com/can1357/oh-my-pi/issues/23559">#23559</a>)</li>
+<li><code>read</code> on a SQLite database now shows INTEGER values beyond 2^53 (e.g. 64-bit IDs) exactly instead of rounding adjacent IDs to the same number (<a href="https://github.com/can1357/oh-my-pi/issues/23556">#23556</a>)</li>
+<li><code>lsp rename</code> no longer writes the new name onto stale lines of a file the language server had not opened when that file was edited outside OMP just before the rename (<a href="https://github.com/can1357/oh-my-pi/issues/23553">#23553</a>)</li>
+<li><code>OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT</code> (and its <code>OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT</code> fallback) now truncates exported span attribute values; it was ignored before, so captured prompts and tool results could exceed a backend's span size limit (<a href="https://github.com/can1357/oh-my-pi/pull/23053">#23053</a> by <a href="https://github.com/arg3t">@arg3t</a>)</li>
+<li>After you switch to a model with a different tokenizer (e.g. GPT to Claude), the context meter now shows the history as the new model counts it, instead of the previous model's count until the next reply. A switch that pushes the session past its compaction point no longer looks half-full right before compacting.</li>
+<li>Spotlight compaction now drops old thinking blocks before it compacts or elides any file reads. Before, it could keep reasoning that Spotlight ranked as relevant while dropping the files that reasoning led to.</li>
+<li>Importing <code>@oh-my-pi/pi-coding-agent</code> no longer overwrites <code>Buffer.prototype.toBase64</code> or fails the type-check with TS2345 in <code>session-move-notice.ts</code>, so programs that embed it build with Bun 1.5's <code>bun compile</code> (<a href="https://github.com/can1357/oh-my-pi/issues/23507">#23507</a>, <a href="https://github.com/can1357/oh-my-pi/issues/23512">#23512</a>).</li>
+<li><code>omp browser-relay chill</code> now always restarts the browser. A browser that does not quit within 15s is force-quit and its tabs are restored, instead of the command failing with &quot;did not quit within 20s&quot;.</li>
+<li>In Tern, links in the <code>ask</code> card's option labels and descriptions are now clickable, both bare <code>http(s)://</code> and <code>tern://</code> URLs and Markdown links.</li>
+<li>In Tern, an SVG image in an <code>ask</code> form the model is still writing now draws on shape by shape as it grows, instead of blanking and redrawing from scratch on every update.</li>
+<li>In Tern, commenting on a plan under review no longer resets its scroll position when the Contents sidebar hides to make room for comments.</li>
+<li><code>/restart</code>, and Tern restoring a session, no longer rerun the last turn with &quot;Previous OMP process exited before completing the turn.&quot; when your last action was a <code>!</code> or <code>$</code> command such as <code>!omp update</code>.</li>
+<li><code>-p --wait-async</code> no longer ends the run and cancels a backgrounded eval cell that is waiting with <code>wait()</code> on a subagent it started. A <code>wait</code> called from inside an eval cell or bash command no longer waits on that cell or command itself.</li>
+<li>Turns on Codex models such as GPT-6.3 Astra no longer fail with <code>undefined is not an object (evaluating 'r.thinking')</code> when the provider retries a request after an empty reasoning block while secret redaction is active (<a href="https://github.com/can1357/oh-my-pi/issues/22707">#22707</a>).</li>
+<li>Auto-retry now retries the same model once when a gateway reports <code>upstream_stream_truncated</code> after the model streamed reasoning, instead of switching to the fallback chain on the first attempt (<a href="https://github.com/can1357/oh-my-pi/issues/23487">#23487</a>).</li>
+<li><code>/guided-goal</code>, <code>/goal</code>, a resumed goal and RPC goal mode now make the <code>goal</code> tool callable right away, even mid-conversation on a model whose prompt cache is warm. Before, the interview could not finish with <code>goal create</code> until the next context refresh (<a href="https://github.com/can1357/oh-my-pi/issues/23504">#23504</a>).</li>
+<li>Cancelling a tool call while a shared language server is still starting no longer breaks that server for the rest of the session. Before, every later LSP call failed with the original &quot;The operation was aborted.&quot; and <code>rename_file</code> moved files without rewriting their imports (<a href="https://github.com/can1357/oh-my-pi/issues/23558">#23558</a>).</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed <code>renderHtml</code> and <code>Reader</code> crashing or dropping text when emphasis tags are nested around a symbol, such as <code>Core&lt;i&gt;&lt;b&gt;™&lt;/b&gt;&lt;/i&gt; i9</code> (<a href="https://github.com/can1357/oh-my-pi/issues/23479">#23479</a>).</li>
+</ul>
+<h2>@oh-my-pi/snapcompact</h2>
+<h3>Changed</h3>
+<ul>
+<li><code>providerFrameBudget()</code> now caps a compaction archive at half the provider's image budget (at least one frame), leaving the other half for live images, so new screenshots no longer push archive frames out one at a time and re-cache the conversation.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Changed</h3>
+<ul>
+<li>Updated the working spinner to a three-dot snake around the full Braille cell, so it is vertically centered instead of sitting high.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed fullscreen wheel scrolling stopping after the terminal pane lost focus in multiplexers that still deliver the wheel to unfocused panes, such as Herdr (<a href="https://github.com/can1357/oh-my-pi/issues/23494">#23494</a>).</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/can1357/oh-my-pi/compare/v19.8.5...v19.8.6</p>
+
+    <p class="release-link"><a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.8.6" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="pbakaus/impeccable">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/pbakaus/impeccable" rel="noopener noreferrer">pbakaus/impeccable <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">loop-v0.3.2</span><span class="release-name">Impeccable Loop 0.3.2</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-20T03:18:05Z">2026-12-20T03:18:05Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>Impeccable Loop 0.3.2</h2>
+<p>Everything in 0.3.1, plus:</p>
+<h3>New in 0.3.2</h3>
+<ul>
+<li><strong>Loop is no longer labelled Beta.</strong></li>
+<li><strong>First run:</strong> Setup's last step lets you choose how Loop starts (small, docked or a window) and on which side. A new Loop starts on the side with the most room, and stays in sight until your first card arrives.</li>
+<li><strong>Artifact cards</strong> open at their final height instead of growing as they load. Hovering comment pins is smoother, and comments look and behave like the rest of Loop.</li>
+<li><strong>Long cards</strong> open at a comfortable width, and their full notes are shown.</li>
+<li><strong>Cards in a conversation</strong> show inline, and the shelf handle is easier to grab.</li>
+<li><strong>Findings</strong> crop and open in a lightbox.</li>
+</ul>
+<h3>From 0.3.1</h3>
+<ul>
+<li>Loop no longer asks for Keychain access while you're away, so updates don't sign you out overnight.</li>
+<li>A clear &quot;Can't reach Impeccable&quot; message with Retry, and a plan prompt instead of Offline when a subscription lapses.</li>
+<li>Better Codex and Antigravity setup, and more accurate agent status.</li>
+<li>Tick-to-fix critique findings, Send to agent from Share, Markdown in chat replies, and lower idle CPU.</li>
+<li>Bundled Impeccable CLI engine <code>0.1.53</code>.</li>
+</ul>
+<blockquote>
+<p><strong>One macOS Keychain prompt after updating:</strong> until our Apple Developer ID is active, expect one Keychain prompt the first time Loop 0.3.2 opens. Click <strong>Always Allow</strong> to stay signed in.</p>
+</blockquote>
+<h3>Install or update</h3>
+<pre><code class="language-bash">npx impeccable loop update
+</code></pre>
+<p>(First-time install: <code>npx impeccable loop install</code>)</p>
+<p><strong>SHA-256 (<code>impeccable-loop-0.3.2.zip</code>):</strong> <code>7b08184ce480cd3f3c7913f9784c2f5f5460f5c822c826b2a65eaf991d609337</code></p>
+
+    <p class="release-link"><a href="https://github.com/pbakaus/impeccable/releases/tag/loop-v0.3.2" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="blader/humanizer">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/blader/humanizer" rel="noopener noreferrer">blader/humanizer <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">2 releases · 2 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v5.0.2</span><span class="release-name">Humanizer v5.0.2</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T23:47:49Z">2026-12-19T23:47:49Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>What changed</h2>
+<ul>
+<li>Replaced the hero Undo Send Before/After example in <code>assets/undo-send.svg</code> and <code>README.md</code> with a more recognizable AI draft and a plain rewrite that works directly with <code>Humanize this:</code> (#393).</li>
+</ul>
+<p>Full changes since v5.0.1: https://github.com/blader/humanizer/compare/v5.0.1...v5.0.2</p>
+
+    <p class="release-link"><a href="https://github.com/blader/humanizer/releases/tag/v5.0.2" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v5.0.1</span><span class="release-name">Humanizer v5.0.1</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T22:56:32Z">2026-12-19T22:56:32Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h2>What changed</h2>
+<ul>
+<li>Tightened prose in <code>README.md</code> and <code>SKILL.md</code> to remove staged setups, aphoristic closers, forced triads, and mixed curly/straight apostrophes (#391).</li>
+<li>Replaced contrived Before/After and writing-sample examples across <code>README.md</code> and <code>SKILL.md</code> with grounded drafts and plain rewrites (#391).</li>
+<li>Folded the Codex plugin marketplace install commands under the <code>Codex</code> heading in <code>README.md</code> (#391).</li>
+</ul>
+<p>Full changes since v5.0.0: https://github.com/blader/humanizer/compare/v5.0.0...v5.0.1</p>
+
+    <p class="release-link"><a href="https://github.com/blader/humanizer/releases/tag/v5.0.1" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+<details class="repo-block" data-repo="mvanhorn/last30days-skill">
+  <summary class="repo-header">
+    <span class="repo-title" role="heading" aria-level="2"><a class="repo-link" href="https://github.com/mvanhorn/last30days-skill" rel="noopener noreferrer">mvanhorn/last30days-skill <span class="external-link-indicator" aria-hidden="true">↗</span></a></span>
+    <span class="repo-counts">1 release · 1 stable</span>
+  </summary>
+  <div class="release-list">
+<details class="release" data-prerelease="false">
+  <summary>
+    <span class="release-title"><span class="release-tag">v5.1.0</span></span>
+    <span class="release-meta"><span class="badge stable">Stable</span><time datetime="2026-12-19T21:20:20Z">2026-12-19T21:20:20Z</time></span>
+  </summary>
+  <div class="release-body markdown-body">
+    <h3>Added</h3>
+<ul>
+<li>
+<p>Track current GitHub repository momentum in research and discovery with <code>--search trendshift</code> or <code>INCLUDE_SOURCES=trendshift</code>. No key is required. Default and deep runs include the configured source when a host plan leaves it unnamed, unless explicitly excluded. (<a href="https://github.com/mvanhorn/last30days-skill/issues/861">#861</a>)</p>
+</li>
+<li>
+<p>Opt into Bilibili, Douyin, Weibo, and Zhihu by name with <code>INCLUDE_SOURCES</code> or <code>--search</code>. Douyin uses DuckDuckGo and Startpage and skips undated videos for historical requests. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1841">#1841</a>)</p>
+</li>
+<li>
+<p>Set <code>DATAFORTOK_API_KEY</code> to send discovered TikTok video URLs to DataForTok for metered reads before local extraction. Preflight shows the optional reader. Unusable replies fall back to <code>yt-dlp</code>. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1954">#1954</a>)</p>
+</li>
+<li>
+<p>Add a one-time post-value GitHub star prompt (after 5+ interactive runs across 2+ days, with a read-only <code>gh</code> pre-check, explicit-consent <code>--star-repo</code> / <code>--dismiss-star-prompt</code> commands, and <code>LAST30DAYS_NO_STAR_PROMPT=1</code> opt-out), static repository attribution links in exported HTML and library briefs, and live GitHub Stars badges across all localized READMEs.</p>
+</li>
+<li>
+<p>Added FXMacroData as an opt-in source for currency, central-bank and economy topics. With <code>INCLUDE_SOURCES=fxmacrodata</code>, a topic such as &quot;Fed rate cut&quot; or &quot;Japan inflation&quot; adds the official releases published in the last 30 days and the headline releases scheduled next. USD works without a key; other currencies use <code>FXMACRODATA_API_KEY</code>.</p>
+<p>Preserve distinct macro releases during text deduplication, detect lowercase currency pairs after ordinary words, and honor source opt-in in host-generated plans.</p>
+</li>
+<li>
+<p>Set <code>LAST30DAYS_SEARXNG_FIRST=1</code> to try your SearXNG instance first in keyless web search. The engine now uses publication dates when available and omits relative time filters for historical searches.</p>
+</li>
+<li>
+<p>Without a ScrapeCreators key, Threads can also use the official Threads API when you hold Meta tokens: <code>THREADS_ACCESS_TOKEN</code> adds Graph <code>keyword_search</code> results within the research window (merged with the browser search, whose copies keep like and reply counts), and <code>THREADS_APP_TOKEN</code> reports a matching US or JP trending topic and, with advanced access, its posts. Both are optional; the keyless browser search remains the default.</p>
+</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Threads keeps using ScrapeCreators when configured. Otherwise, install Chrome or Chromium to search without a key. A headless browser (Playwright, run through <code>uv run --with playwright</code> when the interpreter lacks it) reads the public, logged-out threads.com search page, both the fresh and the top result lists. It stays opt-in (<code>INCLUDE_SOURCES=threads</code> or <code>--search threads</code>); <code>LAST30DAYS_THREADS_BROWSER=off</code> turns it off and <code>LAST30DAYS_THREADS_PYTHON</code> picks the interpreter. Queries are capped at three words with shorter fallbacks, since Threads answers &quot;No results.&quot; to longer ones.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Entity grounding now matches an ASCII name only as a whole word, so &quot;Stripe&quot; no longer grounds on &quot;striped&quot;, while a name next to Chinese or Japanese text and non-ASCII names still match. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1676">#1676</a>)</li>
+<li>The Rust core now accepts the same whitespace as the Python parser around &quot;- Evidence:&quot; and &quot;What I learned&quot; (non-breaking spaces, form feeds and other Unicode spaces), so both engines index the same summary. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1729">#1729</a>)</li>
+<li>The library no longer skips a saved report whose Date range or file name holds an impossible date such as 2026-02-30; it uses the next date source (file name, then modification time), as the Rust core already did. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1730">#1730</a>)</li>
+<li>Saved reports and finished briefs whose topic contains &quot; · &quot; (for example &quot;US · China trade&quot;) keep their full topic and slug in the library instead of the first fragment, in both the Python parser and the Rust core, including badges that end in <code>v?</code>. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1742">#1742</a>)</li>
+<li>DripStack keeps usable articles when other rows have malformed fields and recognizes numeric publication dates during search. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1746">#1746</a>)</li>
+<li>Pinterest now filters pins by their creation date in UTC and keeps undated pins. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1748">#1748</a>)</li>
+<li>The employer-site lane now matches a person's name across accents and apostrophe styles (&quot;José Álvarez&quot; and &quot;Jose Alvarez&quot;, &quot;O’Connor&quot; and &quot;O'Connor&quot;), and the bio comes from the text around that person on long team pages. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1754">#1754</a>)</li>
+<li>Instagram keyword searches keep reels with unreadable timestamps alongside dated matches and use the UTC day for valid timestamps. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1755">#1755</a>)</li>
+<li>Threads now counts replies, reposts and quotes from nested post data. An explicit zero on the post still takes precedence. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1789">#1789</a>)</li>
+<li>GitHub account and repository lookups now ignore platform links such as Apps, Marketplace, Sponsors and Notifications. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1793">#1793</a>)</li>
+<li>Job board searches limit how far they read ahead while a page is slow and stop requesting later pages when a request or parser fails. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1885">#1885</a>)</li>
+<li>Patent applicants and company names now match when one spells a leading &quot;The&quot; and the other omits it (&quot;The Boeing Company&quot; and &quot;Boeing&quot;), and the official-site lookup accepts the domain with or without the article. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1886">#1886</a>)</li>
+<li>The setup wizard's Grok Bot X summary now matches <code>grok-bot-x.md</code>: it lists the envelope's <code>schema</code> and <code>provider</code> fields, allows one <code>topic</code> call per planned X query (at most 2), limits <code>related</code> calls to handles the user passed, and points to the recipe file. The modal flow summary now makes the Reddit session offer after either X answer, as the Skip X branch already did. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1927">#1927</a>)</li>
+<li>Person topics at <code>--quick</code> depth no longer get contradictory instructions: the runbook checkpoints and the root report check now require <code>--x-handle</code> and <code>--github-user</code> only above <code>--quick</code>, matching the lookup skips and the engine's own exemption. <code>--subreddits</code> stays required at every depth, and a skipped lookup is not reported as a missing account. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1928">#1928</a>)</li>
+<li>The runbook now lists <code>PROMPTING</code> among the stored <code>QUERY_TYPE</code> values in place of the undefined <code>HOW-TO</code>, so prompting topics follow the prompting status line, report body, follow-up searches and invitation. (<a href="https://github.com/mvanhorn/last30days-skill/issues/1929">#1929</a>)</li>
+<li>Avoid counting carried-over podcast caption lines as separate topic mentions, so a single mention cannot admit an unrelated episode. A new line after that carried prefix is still counted, even when it repeats a word from the line that was removed.</li>
+<li>Competitor discovery can find Vue from a single “React VS Vue” headline when researching React.</li>
+<li>Count a YouTube privacy-enhanced embed and the corresponding watch link as one video when combining podcast and YouTube results.</li>
+<li>FXMacroData now refreshes releases and calendars for each research run, even when multiple runs share a Python process.</li>
+<li>Fixed the watchlist examples in the configuration guide to run from the repository root.</li>
+<li>Hyphenated hiring departments and titles such as <code>Machine-Learning</code> and <code>Data-Center</code> now match the same theme keywords as their space-separated forms, so they land under AI and infrastructure instead of a literal department theme or data and analytics.</li>
+<li>Keep undated search results when a provider returns a long numeric ID whose first ten digits resemble a Unix timestamp.</li>
+<li>The MCP server's report badge now shows the version the server was built with instead of <code>v?</code>.</li>
+<li>The Rust core now treats combining marks (Devanagari, Hebrew, Arabic, and Thai vowel signs and diacritics) and circled letters as separators, as the Python engine does, so near-duplicate dedupe, relevance tokens, and clustering give the same result whichever engine handles a run.</li>
+<li>The offline test suite can reach its local test servers when a contributor's environment configures an HTTP proxy.</li>
+<li>The planner and web search instructions now tell agents to keep guesses about prices, sentiment, or winners out of queries while preserving constraints you specify.</li>
+<li>Threads now reports partial coverage when a search fails but another search returns posts.</li>
+<li>Trendshift now fetches the current listing for ordinary research windows, reports unavailable snapshots and fetch failures as source failures, and does not mislabel live rankings as historical evidence.</li>
+</ul>
+<p><strong>Full Changelog</strong>: https://github.com/mvanhorn/last30days-skill/compare/v5.0.1...v5.1.0</p>
+
+    <p class="release-link"><a href="https://github.com/mvanhorn/last30days-skill/releases/tag/v5.1.0" rel="noopener noreferrer">View release →</a></p>
+  </div>
+</details>
+  </div>
+</details>
+    </div>
+  </main>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>
